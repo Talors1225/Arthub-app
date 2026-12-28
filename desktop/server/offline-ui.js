@@ -1272,10 +1272,42 @@
     iconField.appendChild(iconRow);
     form.appendChild(iconField);
 
-    // 5. 光晕强调色
+    // 5. 光晕强调色（预设 + 自定义取色）
     let selectedAccent = ACCENT_PRESETS[0];
     const colorField = el('div', { class: 'lib-field' }, [el('span', { text: '卡片氛围色' })]);
     const swatches = el('div', { class: 'lib-swatches' });
+    const customColorInput = el('input', {
+      type: 'color',
+      class: 'lib-swatch-color-input',
+      value: '#8b5cf6',
+      'aria-label': '选择自定义卡片氛围色',
+    });
+    const customSw = el('button', {
+      type: 'button',
+      class: 'lib-swatch lib-swatch-custom',
+      title: '自定义颜色',
+      'aria-label': '自定义颜色',
+      'data-color': '#8b5cf6',
+    }, [customColorInput]);
+    customSw.style.setProperty('--swatch', '#8b5cf6');
+    const syncSwatchActive = (color) => {
+      const normalized = String(color || ACCENT_PRESETS[0]).toLowerCase();
+      let matchedPreset = false;
+      $all('.lib-swatch', swatches).forEach(b => {
+        if (b === customSw) return;
+        const isHit = String(b.dataset.color || '').toLowerCase() === normalized;
+        b.classList.toggle('is-active', isHit);
+        if (isHit) matchedPreset = true;
+      });
+      if (!matchedPreset && /^#[0-9a-f]{6}$/i.test(normalized)) {
+        customColorInput.value = normalized;
+        customSw.dataset.color = normalized;
+        customSw.style.setProperty('--swatch', normalized);
+        customSw.classList.add('is-active');
+      } else {
+        customSw.classList.remove('is-active');
+      }
+    };
     ACCENT_PRESETS.forEach((color, idx) => {
       const sw = el('button', {
         type: 'button',
@@ -1286,10 +1318,25 @@
       });
       sw.addEventListener('click', () => {
         selectedAccent = color;
-        $all('.lib-swatch', swatches).forEach(b => b.classList.toggle('is-active', b === sw));
+        syncSwatchActive(color);
       });
       swatches.appendChild(sw);
     });
+    const applyCustomColor = () => {
+      selectedAccent = customColorInput.value;
+      customSw.dataset.color = selectedAccent;
+      customSw.style.setProperty('--swatch', selectedAccent);
+      syncSwatchActive(selectedAccent);
+    };
+    customColorInput.addEventListener('input', applyCustomColor);
+    customColorInput.addEventListener('change', applyCustomColor);
+    customSw.addEventListener('click', e => {
+      if (e.target !== customColorInput) {
+        try { customColorInput.click(); } catch {}
+      }
+      applyCustomColor();
+    });
+    swatches.appendChild(customSw);
     colorField.appendChild(swatches);
     form.appendChild(colorField);
 
@@ -1619,7 +1666,7 @@
       updateCustomIconPreview();
 
       selectedAccent = lib?.accent || preset?.accent || ACCENT_PRESETS[0];
-      $all('.lib-swatch', swatches).forEach(b => b.classList.toggle('is-active', b.dataset.color === selectedAccent));
+      syncSwatchActive(selectedAccent);
 
       if (typeof dlg.showModal === 'function') dlg.showModal();
       else dlg.setAttribute('open', '');
@@ -1638,7 +1685,7 @@
       customIconData = entry.customIcon || '';
       updateCustomIconPreview();
       selectedAccent = entry.accent || ACCENT_PRESETS[0];
-      $all('.lib-swatch', swatches).forEach(b => b.classList.toggle('is-active', b.dataset.color === selectedAccent));
+      syncSwatchActive(selectedAccent);
       if (typeof dlg.showModal === 'function') dlg.showModal();
       else dlg.setAttribute('open', '');
       window.setTimeout(() => nameInput.focus(), 40);

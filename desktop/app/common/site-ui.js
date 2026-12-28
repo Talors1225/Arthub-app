@@ -27,7 +27,23 @@
     const savedPrefs = JSON.parse(localStorage.getItem('arthub.sitePrefs') || '{}');
     if (savedPrefs?.minimalMode) document.documentElement.classList.add('minimal-mode');
     if (savedPrefs?.panelGlass === false) document.documentElement.classList.add('solid-tools');
-    if (savedPrefs?.accent && savedPrefs.accent !== 'amber') document.documentElement.dataset.siteAccent = savedPrefs.accent;
+    if (savedPrefs?.accent === 'custom' && /^#[0-9a-f]{6}$/i.test(savedPrefs.accentCustom || '')) {
+      const hex = savedPrefs.accentCustom;
+      const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+      const toHex = (rr, gg, bb) => '#' + [rr, gg, bb].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+      const mix = (tr, tg, tb, t) => toHex(r + (tr - r) * t, g + (tg - g) * t, b + (tb - b) * t);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      const rt = document.documentElement;
+      rt.dataset.siteAccent = 'custom';
+      rt.style.setProperty('--ui-accent-light', lum > 0.72 ? mix(0, 0, 0, 0.34) : hex);
+      rt.style.setProperty('--ui-accent-dark', lum < 0.32 ? mix(255, 255, 255, 0.30) : hex);
+      rt.style.setProperty('--ui-accent-text-light', mix(0, 0, 0, 0.22));
+      rt.style.setProperty('--ui-accent-text-dark', mix(255, 255, 255, 0.36));
+      rt.style.setProperty('--ui-accent-ink-light', '#ffffff');
+      rt.style.setProperty('--ui-accent-ink-dark', lum > 0.55 ? '#111111' : '#ffffff');
+    } else if (savedPrefs?.accent && savedPrefs.accent !== 'amber') {
+      document.documentElement.dataset.siteAccent = savedPrefs.accent;
+    }
     if (window.parent && window.parent !== window) {
       const pDoc = window.parent.document;
       if (pDoc?.documentElement?.classList?.contains('has-desktop-exit') || pDoc?.getElementById?.('workspace-exit-btn')) {

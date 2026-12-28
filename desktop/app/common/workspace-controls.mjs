@@ -152,6 +152,7 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     panelGlass: true,
     colorScheme: 'dark',
     accent: 'amber',
+    accentCustom: '#8b5cf6',
     language: 'zh-CN',
     gameEntry: 'play',
     libraryEntry: 'browse',
@@ -191,6 +192,8 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
   const settings = $('settings'),
     form = settings.querySelector('form'),
     custom = $('custom-bg'),
+    accentCustomInput = $('accent-custom-color'),
+    accentCustomLabel = $('accent-custom-label'),
     backupStatus = $('backup-status'),
     localTexturesStatus = $('local-textures-status'),
     schemeHint = $('color-scheme-hint');
@@ -248,6 +251,11 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     catalogFields.density.closest('label').classList.toggle('setting-disabled', isList);
   }
   function fillSettings() {
+    if (event?.target === accentCustomInput && accentCustomInput) {
+      const customRadio = form.querySelector('input[name="accent"][value="custom"]');
+      if (customRadio) customRadio.checked = true;
+      if (accentCustomLabel) accentCustomLabel.style.setProperty('--swatch', accentCustomInput.value);
+    }
     for (const key of Object.keys(defaults)) {
       const el = form.elements[key];
       if (!el) continue;
@@ -270,6 +278,10 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     if ($('vol-bgm-value')) $('vol-bgm-value').value = prefs.volBgm + '%';
     if ($('vol-fx-value')) $('vol-fx-value').value = prefs.volFx + '%';
     if ($('vol-voice-value')) $('vol-voice-value').value = prefs.volVoice + '%';
+    if (accentCustomInput && /^#[0-9a-f]{6}$/i.test(prefs.accentCustom || '')) {
+      accentCustomInput.value = prefs.accentCustom;
+      if (accentCustomLabel) accentCustomLabel.style.setProperty('--swatch', prefs.accentCustom);
+    }
     custom.hidden = form.elements.stageBg.value !== 'custom';
     syncDependentFields();
     fillCatalogEditor();
@@ -285,12 +297,21 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     if (event?.target === form.elements.master && form.elements.muted?.checked) {
       form.elements.muted.checked = false;
     }
+    if (event?.target === accentCustomInput && accentCustomInput) {
+      const customRadio = form.querySelector('input[name="accent"][value="custom"]');
+      if (customRadio) customRadio.checked = true;
+      if (accentCustomLabel) accentCustomLabel.style.setProperty('--swatch', accentCustomInput.value);
+    }
     for (const key of Object.keys(defaults)) {
       const el = form.elements[key];
       if (!el) continue;
       if (el instanceof RadioNodeList) prefs[key] = el.value || defaults[key];
       else if (el.type === 'checkbox') prefs[key] = !!el.checked;
       else prefs[key] = el.value;
+    }
+    if (accentCustomInput && /^#[0-9a-f]{6}$/i.test(accentCustomInput.value)) {
+      prefs.accentCustom = accentCustomInput.value;
+      if (accentCustomLabel) accentCustomLabel.style.setProperty('--swatch', prefs.accentCustom);
     }
     custom.hidden = prefs.stageBg !== 'custom';
     if (!custom.hidden) prefs.stageBg = custom.value;

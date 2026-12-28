@@ -1231,8 +1231,11 @@ body.in-workspace:has(#workspace.in-library) #settings {
   opacity: 0;
   cursor: pointer;
 }
-#settings .accent-swatch:has(input:checked) {
+#settings .accent-swatch:has(input[type="radio"]:checked) {
   box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--swatch);
+}
+#settings .accent-swatch-custom input[type="radio"] {
+  pointer-events: none;
 }
 #settings .accent-swatch:has(input:focus-visible) {
   outline: 2px solid var(--ui-ink);

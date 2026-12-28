@@ -1951,9 +1951,9 @@ dialog#settings .offline-updater-badge {
   border-radius: 999px;
   font-size: 0.74rem;
   font-weight: 600;
-  color: var(--accent, #f2a663);
-  background: color-mix(in srgb, var(--accent, #f2a663) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent, #f2a663) 34%, transparent);
+  color: var(--ui-accent-text, var(--ui-accent, #f2a663));
+  background: color-mix(in srgb, var(--ui-accent, #f2a663) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ui-accent, #f2a663) 34%, transparent);
 }
 dialog#settings .offline-updater-actions {
   display: flex;
@@ -1968,22 +1968,22 @@ dialog#settings .offline-updater-btn {
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #f4f4f6;
+  border: 1px solid var(--ui-line, rgba(255, 255, 255, 0.14));
+  background: var(--ui-field, rgba(255, 255, 255, 0.06));
+  color: var(--ui-ink, #f4f4f6);
   transition: background 140ms ease, border-color 140ms ease, opacity 140ms ease;
 }
 dialog#settings .offline-updater-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.11);
+  background: color-mix(in srgb, var(--ui-ink, #fff) 10%, var(--ui-field, transparent));
 }
 dialog#settings .offline-updater-btn:disabled {
   opacity: 0.55;
   cursor: default;
 }
 dialog#settings .offline-updater-btn.is-primary {
-  background: var(--accent, #f2a663);
+  background: var(--ui-accent, #f2a663);
   border-color: transparent;
-  color: #161412;
+  color: var(--ui-accent-ink, #161412);
 }
 dialog#settings .offline-updater-btn.is-primary:hover:not(:disabled) {
   filter: brightness(1.06);

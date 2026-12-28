@@ -53,6 +53,11 @@
       button.setAttribute('aria-label', button.title);
     });
     swatches.querySelectorAll('.lib-swatch').forEach((button, index) => {
+      if (button.classList.contains('lib-swatch-custom')) {
+        button.title = '自定义颜色';
+        button.setAttribute('aria-label', '自定义颜色');
+        return;
+      }
       button.style.setProperty('--swatch', button.dataset.color);
       button.title = colors[index] || button.dataset.color;
       button.setAttribute('aria-label', button.title);

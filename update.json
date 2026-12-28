@@ -1,17 +1,18 @@
 {
     "schemaVersion":  1,
-    "publishedAt":  "2026-12-28T06:50:19Z",
+    "publishedAt":  "2026-12-28T07:27:30Z",
     "appVersion":  "1.0 正式版",
     "minNativeVersionCode":  21,
     "notes":  [
-                  "将「软件更新」拆分为设置页独立标签，查看版本与检查更新更直观"
+                  "界面强调色与资源库卡片氛围色均新增自定义取色器（日间/夜间自适应）",
+                  "独立「软件更新」设置标签页同步适配自定义强调色与日间模式"
               ],
     "webBundle":  {
-                      "version":  "20261228.2",
-                      "size":  1707834,
-                      "sha256":  "A760DC77D528ADB9D92ED0CC70BE8CB4D6F8CA9F4D179DFCAC05CADE2F61E38D",
-                      "url":  "https://arthub.skin/releases/arthub-web-20261228.2.zip",
-                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.2.zip"
+                      "version":  "20261228.3",
+                      "size":  1709651,
+                      "sha256":  "C151E73E63F8986F7ACA5A54125EF5EA018F98ACEDB046633EDC11A9F94233D4",
+                      "url":  "https://arthub.skin/releases/arthub-web-20261228.3.zip",
+                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.3.zip"
                   },
     "windows":  {
                     "version":  "1.0 正式版",
