@@ -62,7 +62,7 @@ function Assert-Path {
 # 自动发现桌面源目录：桌面上最新修改、且确实包含 app\index.html + server\offline-ui.js 的 arthub* 文件夹
 function Resolve-DefaultDesktopSource {
     $desktop = [Environment]::GetFolderPath('Desktop')
-    if (-not $desktop -or -not (Test-Path -LiteralPath $desktop)) { $desktop = 'C:\Users\Talors\Desktop' }
+    if (-not $desktop -or -not (Test-Path -LiteralPath $desktop)) { $desktop = Join-Path $env:USERPROFILE 'Desktop' }
     if (-not (Test-Path -LiteralPath $desktop)) { return '' }
     $project = $script:ProjRoot.TrimEnd('\', '/')
     $candidates = @(Get-ChildItem -LiteralPath $desktop -Directory -ErrorAction SilentlyContinue |
