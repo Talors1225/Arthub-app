@@ -269,18 +269,20 @@
     .pack-library.is-selecting #modList { padding-bottom: 84px; }
   }
 
-  /* ===== 手机资源目录：搜索折叠成图标、排序与导入合理排布 ===== */
+  /* ===== 手机资源目录：搜索折叠成图标，工具按钮与首页右对齐 ===== */
   @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
     .pack-head-right {
-      grid-template-columns: auto minmax(150px, 200px) minmax(0, 1fr) auto !important;
-      grid-template-areas: "search sort gap import" !important;
+      display: flex !important;
+      flex-flow: row nowrap !important;
       align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 8px !important;
+      width: 100% !important;
     }
     .pack-head-right #btnSearchToggle {
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      grid-area: search !important;
       width: 40px !important;
       height: 40px !important;
       min-width: 40px !important;
@@ -289,20 +291,23 @@
       border: 1px solid var(--pv-border) !important;
       background: var(--pv-surface2) !important;
       color: var(--pv-text) !important;
+      flex: 0 0 auto !important;
     }
     .pack-head-right #btnSearchToggle svg { width: 18px !important; height: 18px !important; }
     .pack-head-right .pv-search-wrap { display: none !important; }
     .pack-head-right.search-open {
-      grid-template-columns: minmax(0, 1fr) auto !important;
-      grid-template-areas: "search import" "sort import" !important;
-      row-gap: 8px !important;
+      display: flex !important;
+      flex-flow: row nowrap !important;
+      align-items: center !important;
+      gap: 8px !important;
     }
     .pack-head-right.search-open #btnSearchToggle { display: none !important; }
     .pack-head-right.search-open .pv-search-wrap {
       display: flex !important;
-      grid-area: search !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
       position: relative !important;
-      width: 100% !important;
+      width: auto !important;
     }
     .pv-search-close {
       display: inline-flex !important;

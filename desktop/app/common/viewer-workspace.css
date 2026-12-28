@@ -238,16 +238,6 @@
       background: color-mix(in srgb, var(--tool-surface) 86%, transparent) !important;
       backdrop-filter: blur(16px);
     }
-    html.offline-handheld.studio-viewer #toolStrip {
-      top: 50% !important;
-      transform: translateY(-50%) !important;
-      height: auto !important;
-      max-height: calc(100dvh - 24px) !important;
-      padding: 10px 6px !important;
-      border-bottom: 1px solid color-mix(in srgb, var(--tool-edge) 76%, transparent) !important;
-      border-radius: 14px !important;
-      background: color-mix(in srgb, var(--tool-surface, #16171b) 88%, transparent) !important;
-    }
     @supports (animation-timeline: scroll()) {
       .studio-viewer #toolStrip {
         --rail-fade-size: 18px;
@@ -925,10 +915,12 @@
        align both edges with the drawer, and distribute the seven targets. */
     --workspace-utilities-height:0px;
     top:max(12px,env(safe-area-inset-top))!important;bottom:max(12px,env(safe-area-inset-bottom))!important;
+    height:auto!important;transform:none!important;
     min-height:0!important;max-height:none!important;box-sizing:border-box!important;
-    border-bottom:1px solid color-mix(in srgb,var(--tool-edge) 76%,transparent)!important;border-radius:12px!important;
+    border-bottom:1px solid color-mix(in srgb,var(--tool-edge) 76%,transparent)!important;border-radius:14px!important;
+    background:color-mix(in srgb,var(--tool-surface) 88%,transparent)!important;
     gap:clamp(1px,calc((100dvh - 304px) / 22),8px)!important;
-    padding-block:4px!important;justify-content:space-evenly!important;
+    padding-block:6px!important;justify-content:space-evenly!important;
     @media (max-height:319px) {padding-block:1px!important;gap:0!important}
   }
   html.studio-viewer.offline-handheld body #toolStrip > button:not([hidden],.kit-secondary-tool){

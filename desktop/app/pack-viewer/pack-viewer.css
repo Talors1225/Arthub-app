@@ -1129,7 +1129,7 @@ html.studio-viewer #btnNextAnimation {
 /* ==================== 响应式布局 ==================== */
 @media (max-width: 768px) {
   .pack-wrap {
-    padding: calc(68px + env(safe-area-inset-top, 0px)) 14px calc(32px + env(safe-area-inset-bottom, 0px));
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(32px + env(safe-area-inset-bottom, 0px));
   }
   .pack-head {
     gap: 12px;
