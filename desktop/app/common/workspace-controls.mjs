@@ -111,7 +111,8 @@ const darkSchemeMedia = matchMedia('(prefers-color-scheme: dark)');
 function readColorScheme() {
   try {
     const value = localStorage.getItem('color-scheme');
-    return value === 'light' || value === 'dark' ? value : ((localStorage.getItem('arthub.theme-system') === '1' ? null : 'dark') || 'system');
+    if (value === 'light' || value === 'dark' || value === 'custom') return value;
+    return (localStorage.getItem('arthub.theme-system') === '1' ? null : 'dark') || 'system';
   } catch {
     return 'dark';
   }
@@ -119,7 +120,7 @@ function readColorScheme() {
 
 function writeColorScheme(value) {
   try {
-    if (value === 'light' || value === 'dark') {
+    if (value === 'light' || value === 'dark' || value === 'custom') {
       localStorage.setItem('color-scheme', value);
       localStorage.removeItem('arthub.theme-system');
     } else {
@@ -151,6 +152,9 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     minimalMode: false,
     panelGlass: true,
     colorScheme: 'dark',
+    customThemeBg: '#1a1625',
+    customThemeDim: 40,
+    customThemeBlur: 4,
     accent: 'amber',
     accentCustom: '#8b5cf6',
     language: 'zh-CN',
@@ -177,6 +181,10 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     volFx: 100,
     volVoice: 100,
     exportQuality: 'high',
+    exportPngEdge: 4096,
+    exportVideoEdge: 2560,
+    exportVideoFps: 60,
+    exportVideoBitrate: 16,
     exportTransparent: true,
   };
   const prefsKey = 'arthub.sitePrefs';
@@ -194,6 +202,17 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     custom = $('custom-bg'),
     accentCustomInput = $('accent-custom-color'),
     accentCustomLabel = $('accent-custom-label'),
+    customThemePanel = $('custom-theme-panel'),
+    customThemeBgInput = $('custom-theme-bg'),
+    customThemeBgHex = $('custom-theme-bg-hex'),
+    customThemeImgPick = $('custom-theme-img-pick'),
+    customThemeImgClear = $('custom-theme-img-clear'),
+    customThemeImgInput = $('custom-theme-img-input'),
+    customThemeImgStatus = $('custom-theme-img-status'),
+    customThemeImgOpts = $('custom-theme-img-opts'),
+    customThemeDimVal = $('custom-theme-dim-val'),
+    customThemeBlurVal = $('custom-theme-blur-val'),
+    customExportPanel = $('custom-export-panel'),
     backupStatus = $('backup-status'),
     localTexturesStatus = $('local-textures-status'),
     schemeHint = $('color-scheme-hint');
@@ -211,7 +230,68 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     if (!schemeHint) return;
     if (prefs.colorScheme === 'light') schemeHint.textContent = '固定日间浅色';
     else if (prefs.colorScheme === 'dark') schemeHint.textContent = '固定夜间深色';
+    else if (prefs.colorScheme === 'custom') schemeHint.textContent = '自定义底色与图片背景';
     else schemeHint.textContent = darkSchemeMedia.matches ? '跟随系统（当前深色）' : '跟随系统（当前浅色）';
+  }
+  function syncCustomThemeUi() {
+    const isCustom = prefs.colorScheme === 'custom';
+    if (customThemePanel) customThemePanel.hidden = !isCustom;
+    if (customThemeBgHex) customThemeBgHex.textContent = String(prefs.customThemeBg || '#1a1625').toUpperCase();
+    if (customThemeDimVal) customThemeDimVal.textContent = `${Number(prefs.customThemeDim ?? 40)}%`;
+    if (customThemeBlurVal) customThemeBlurVal.textContent = `${Number(prefs.customThemeBlur ?? 4)}px`;
+    let hasImg = false;
+    try { hasImg = !!localStorage.getItem('arthub.customThemeBgImage'); } catch {}
+    if (customThemeImgClear) customThemeImgClear.hidden = !hasImg;
+    if (customThemeImgOpts) customThemeImgOpts.hidden = !hasImg;
+    if (customThemeImgStatus) customThemeImgStatus.textContent = hasImg ? '已设置背景图片' : '未设置图片';
+  }
+  if (customThemeImgPick && customThemeImgInput) {
+    customThemeImgPick.addEventListener('click', () => customThemeImgInput.click());
+    customThemeImgInput.addEventListener('change', () => {
+      const file = customThemeImgInput.files && customThemeImgInput.files[0];
+      customThemeImgInput.value = '';
+      if (!file) return;
+      if (customThemeImgStatus) customThemeImgStatus.textContent = '正在处理图片…';
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxW = 1920, maxH = 1080;
+            const scale = Math.min(1, maxW / img.width, maxH / img.height);
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const cv = document.createElement('canvas');
+            cv.width = w; cv.height = h;
+            cv.getContext('2d').drawImage(img, 0, 0, w, h);
+            let dataUrl = cv.toDataURL('image/webp', 0.84);
+            if (!dataUrl || !dataUrl.startsWith('data:image/webp')) dataUrl = cv.toDataURL('image/jpeg', 0.84);
+            localStorage.setItem('arthub.customThemeBgImage', dataUrl);
+            prefs.colorScheme = 'custom';
+            const r = form.querySelector('input[name="colorScheme"][value="custom"]');
+            if (r) r.checked = true;
+            writeStorage(localStorage, prefsKey, prefs);
+            writeColorScheme('custom');
+            syncDependentFields();
+            onChange(new Set(['colorScheme']));
+          } catch {
+            if (customThemeImgStatus) customThemeImgStatus.textContent = '图片保存失败（体积过大）';
+          }
+        };
+        img.onerror = () => {
+          if (customThemeImgStatus) customThemeImgStatus.textContent = '无法读取该图片';
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  if (customThemeImgClear) {
+    customThemeImgClear.addEventListener('click', () => {
+      try { localStorage.removeItem('arthub.customThemeBgImage'); } catch {}
+      syncCustomThemeUi();
+      onChange(new Set(['colorScheme']));
+    });
   }
   function syncDependentFields() {
     const muted = !!form.elements.muted?.checked;
@@ -219,6 +299,8 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
       form.elements[key]?.closest('label')?.classList.toggle('setting-disabled', muted);
     }
     updateSchemeHint();
+    syncCustomThemeUi();
+    if (customExportPanel) customExportPanel.hidden = prefs.exportQuality !== 'custom';
   }
   function syncSharedStores(changed) {
     if (!changed || changed.has('colorScheme')) {
@@ -230,9 +312,24 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     if (!changed || changed.has('autoOpeningMotion')) {
       try { localStorage.setItem('arthub.autoOpeningMotion', prefs.autoOpeningMotion ? '1' : '0'); } catch {}
     }
-    if (!changed || changed.has('exportQuality')) {
-      writeStorage(localStorage, 'export-preferences:pngQuality', prefs.exportQuality);
-      writeStorage(localStorage, 'export-preferences:animationQuality', prefs.exportQuality === 'lossless' ? 'ultra' : prefs.exportQuality);
+    if (!changed || changed.has('exportQuality') || changed.has('exportPngEdge') || changed.has('exportVideoEdge') || changed.has('exportVideoFps') || changed.has('exportVideoBitrate')) {
+      if (prefs.exportQuality === 'custom') {
+        const pngEdge = Math.max(256, Math.min(16384, Number(prefs.exportPngEdge) || 4096));
+        const vidEdge = Math.max(320, Math.min(7680, Number(prefs.exportVideoEdge) || 2560));
+        const vidFps = Math.max(1, Math.min(120, Math.round(Number(prefs.exportVideoFps) || 60)));
+        const vidMbps = Math.max(1, Math.min(200, Number(prefs.exportVideoBitrate) || 16));
+        writeStorage(localStorage, 'export-preferences:pngQuality', 'high');
+        writeStorage(localStorage, 'png-export:sizeMode', 'custom');
+        writeStorage(localStorage, 'png-export:edge', pngEdge);
+        writeStorage(localStorage, 'export-preferences:animationQuality', 'custom');
+        writeStorage(localStorage, 'video-export:videoEdge', vidEdge);
+        writeStorage(localStorage, 'video-export:videoFps', vidFps);
+        writeStorage(localStorage, 'video-export:videoBitrate', vidMbps);
+      } else {
+        writeStorage(localStorage, 'png-export:sizeMode', 'preset');
+        writeStorage(localStorage, 'export-preferences:pngQuality', prefs.exportQuality);
+        writeStorage(localStorage, 'export-preferences:animationQuality', prefs.exportQuality === 'lossless' ? 'ultra' : prefs.exportQuality);
+      }
     }
     if (!changed || changed.has('exportTransparent')) {
       writeStorage(localStorage, 'export-preferences:pngTransparent', !!prefs.exportTransparent);
@@ -251,11 +348,6 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     catalogFields.density.closest('label').classList.toggle('setting-disabled', isList);
   }
   function fillSettings() {
-    if (event?.target === accentCustomInput && accentCustomInput) {
-      const customRadio = form.querySelector('input[name="accent"][value="custom"]');
-      if (customRadio) customRadio.checked = true;
-      if (accentCustomLabel) accentCustomLabel.style.setProperty('--swatch', accentCustomInput.value);
-    }
     for (const key of Object.keys(defaults)) {
       const el = form.elements[key];
       if (!el) continue;
@@ -319,6 +411,12 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     prefs.volBgm = Number(prefs.volBgm);
     prefs.volFx = Number(prefs.volFx);
     prefs.volVoice = Number(prefs.volVoice);
+    prefs.customThemeDim = Number(prefs.customThemeDim ?? 40);
+    prefs.customThemeBlur = Number(prefs.customThemeBlur ?? 4);
+    prefs.exportPngEdge = Number(prefs.exportPngEdge) || 4096;
+    prefs.exportVideoEdge = Number(prefs.exportVideoEdge) || 2560;
+    prefs.exportVideoFps = Number(prefs.exportVideoFps) || 60;
+    prefs.exportVideoBitrate = Number(prefs.exportVideoBitrate) || 16;
     $('volume-value').value = prefs.muted ? '已静音' : prefs.master + '%';
     if ($('vol-bgm-value')) $('vol-bgm-value').value = prefs.volBgm + '%';
     if ($('vol-fx-value')) $('vol-fx-value').value = prefs.volFx + '%';

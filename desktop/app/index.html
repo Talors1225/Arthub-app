@@ -321,6 +321,27 @@
             <label><input type="radio" name="exportQuality" value="medium"><span><strong>标准</strong><small>PNG 长边 1024 px · 视频 30 帧/秒</small></span></label>
             <label><input type="radio" name="exportQuality" value="high" checked><span><strong>高清</strong><small>PNG 长边最多 4096 px · 视频 60 帧/秒</small></span></label>
             <label><input type="radio" name="exportQuality" value="lossless"><span><strong>原图 / 超清</strong><small>PNG 原始尺寸 · 视频长边最多 3840 px</small></span></label>
+            <label><input type="radio" name="exportQuality" value="custom"><span><strong>自定义数值</strong><small>自由指定 PNG / 视频像素、帧率与码率</small></span></label>
+          </div>
+          <div id="custom-export-panel" class="custom-export-panel" hidden>
+            <div class="custom-export-grid">
+              <label class="custom-export-field">
+                <span>PNG 长边 (px)</span>
+                <input type="number" name="exportPngEdge" id="export-png-edge" min="256" max="16384" step="64" value="4096" inputmode="numeric" />
+              </label>
+              <label class="custom-export-field">
+                <span>视频长边 (px)</span>
+                <input type="number" name="exportVideoEdge" id="export-video-edge" min="320" max="7680" step="64" value="2560" inputmode="numeric" />
+              </label>
+              <label class="custom-export-field">
+                <span>视频帧率 (fps)</span>
+                <input type="number" name="exportVideoFps" id="export-video-fps" min="1" max="120" step="1" value="60" inputmode="numeric" />
+              </label>
+              <label class="custom-export-field">
+                <span>视频码率 (Mbps)</span>
+                <input type="number" name="exportVideoBitrate" id="export-video-bitrate" min="1" max="200" step="1" value="16" inputmode="numeric" />
+              </label>
+            </div>
           </div>
           <label class="setting-toggle">
             <span>PNG 默认透明背景</span>
@@ -347,6 +368,34 @@
               <label class="theme-mode-option"><input type="radio" name="colorScheme" value="system" /><span>系统</span></label>
               <label class="theme-mode-option"><input type="radio" name="colorScheme" value="light" /><span>日间</span></label>
               <label class="theme-mode-option"><input type="radio" name="colorScheme" value="dark" checked /><span>夜间</span></label>
+              <label class="theme-mode-option"><input type="radio" name="colorScheme" value="custom" /><span>自定义</span></label>
+            </div>
+          </div>
+          <div id="custom-theme-panel" class="custom-theme-panel" hidden>
+            <div class="custom-theme-row">
+              <span>自定义底色</span>
+              <div class="custom-theme-color-wrap">
+                <input type="color" name="customThemeBg" id="custom-theme-bg" value="#1a1625" aria-label="选择自定义主题底色" />
+                <code id="custom-theme-bg-hex">#1A1625</code>
+              </div>
+            </div>
+            <div class="custom-theme-row">
+              <span class="setting-copy">自定义背景图<small id="custom-theme-img-status">未设置图片</small></span>
+              <div class="custom-theme-img-actions">
+                <button type="button" id="custom-theme-img-pick" class="custom-theme-btn">选择图片</button>
+                <button type="button" id="custom-theme-img-clear" class="custom-theme-btn" hidden>清除</button>
+                <input type="file" id="custom-theme-img-input" accept="image/*" hidden />
+              </div>
+            </div>
+            <div class="custom-theme-row custom-theme-slider-row" id="custom-theme-img-opts" hidden>
+              <label class="custom-theme-slider">
+                <span>遮罩浓度 <output id="custom-theme-dim-val">40%</output></span>
+                <input type="range" name="customThemeDim" id="custom-theme-dim" min="0" max="85" step="5" value="40" />
+              </label>
+              <label class="custom-theme-slider">
+                <span>背景模糊 <output id="custom-theme-blur-val">4px</output></span>
+                <input type="range" name="customThemeBlur" id="custom-theme-blur" min="0" max="24" step="2" value="4" />
+              </label>
             </div>
           </div>
           <div class="setting-row setting-accent">

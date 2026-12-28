@@ -232,18 +232,81 @@ function syncColorSchemeMeta(doc, scheme) {
 function applyThemeSurface(doc) {
   const root = doc?.documentElement;
   if (!root) return;
-  const scheme = preferences.colorScheme === 'light' || preferences.colorScheme === 'dark' ? preferences.colorScheme : 'system';
+  const scheme = preferences.colorScheme === 'light' || preferences.colorScheme === 'dark' || preferences.colorScheme === 'custom'
+    ? preferences.colorScheme
+    : 'system';
   if (!root.dataset.userBackground) root.style.removeProperty('color-scheme');
-  syncColorSchemeMeta(doc, scheme);
-  if (scheme === 'light' || scheme === 'dark') {
-    root.dataset.siteTheme = scheme;
+  const surfaceVars = [
+    '--ui-canvas-light', '--ui-canvas-dark',
+    '--ui-panel-light', '--ui-panel-dark',
+    '--ui-field-light', '--ui-field-dark',
+    '--ui-selected-light', '--ui-selected-dark',
+    '--ui-line-light', '--ui-line-dark',
+    '--ui-edge-light', '--ui-edge-dark',
+  ];
+  let effectiveDark = scheme === 'dark' || (scheme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  if (scheme === 'custom') {
+    const hex = /^#[0-9a-f]{6}$/i.test(preferences.customThemeBg || '') ? preferences.customThemeBg : '#1a1625';
+    const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    const toHex = (rr, gg, bb) => '#' + [rr, gg, bb].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+    const mix = (tr, tg, tb, t) => toHex(r + (tr - r) * t, g + (tg - g) * t, b + (tb - b) * t);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    effectiveDark = lum < 0.52;
+    const mode = effectiveDark ? 'dark' : 'light';
+    syncColorSchemeMeta(doc, mode);
+    root.dataset.siteTheme = mode;
+    root.dataset.siteCustomTheme = '1';
+    const panel = effectiveDark ? mix(255, 255, 255, 0.06) : mix(255, 255, 255, 0.55);
+    const field = effectiveDark ? mix(255, 255, 255, 0.11) : mix(0, 0, 0, 0.05);
+    const selected = effectiveDark ? mix(255, 255, 255, 0.16) : mix(0, 0, 0, 0.09);
+    const line = effectiveDark ? mix(255, 255, 255, 0.14) : mix(0, 0, 0, 0.13);
+    const edge = effectiveDark ? mix(255, 255, 255, 0.22) : mix(0, 0, 0, 0.22);
+    root.style.setProperty(`--ui-canvas-${mode}`, hex);
+    root.style.setProperty(`--ui-panel-${mode}`, panel);
+    root.style.setProperty(`--ui-field-${mode}`, field);
+    root.style.setProperty(`--ui-selected-${mode}`, selected);
+    root.style.setProperty(`--ui-line-${mode}`, line);
+    root.style.setProperty(`--ui-edge-${mode}`, edge);
   } else {
-    delete root.dataset.siteTheme;
+    surfaceVars.forEach(v => root.style.removeProperty(v));
+    delete root.dataset.siteCustomTheme;
+    syncColorSchemeMeta(doc, scheme);
+    if (scheme === 'light' || scheme === 'dark') {
+      root.dataset.siteTheme = scheme;
+    } else {
+      delete root.dataset.siteTheme;
+    }
   }
   if (doc === document) {
-    const effectiveDark = scheme === 'dark' || (scheme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.content = effectiveDark ? '#141414' : '#f3f4f6';
+    if (themeColor) themeColor.content = scheme === 'custom' ? (preferences.customThemeBg || '#1a1625') : (effectiveDark ? '#141414' : '#f3f4f6');
+    let bgImg = '';
+    try { bgImg = scheme === 'custom' ? (localStorage.getItem('arthub.customThemeBgImage') || '') : ''; } catch {}
+    let bgLayer = document.getElementById('arthub-custom-bg-layer');
+    if (bgImg) {
+      if (!bgLayer) {
+        bgLayer = document.createElement('div');
+        bgLayer.id = 'arthub-custom-bg-layer';
+        bgLayer.setAttribute('aria-hidden', 'true');
+        bgLayer.innerHTML = '<div class="arthub-custom-bg-img"></div><div class="arthub-custom-bg-dim"></div>';
+        document.body.prepend(bgLayer);
+      }
+      const imgEl = bgLayer.querySelector('.arthub-custom-bg-img');
+      const dimEl = bgLayer.querySelector('.arthub-custom-bg-dim');
+      const blurPx = Math.max(0, Math.min(24, Number(preferences.customThemeBlur ?? 4)));
+      const dimAlpha = Math.max(0, Math.min(0.85, Number(preferences.customThemeDim ?? 40) / 100));
+      if (imgEl) {
+        imgEl.style.backgroundImage = `url("${bgImg}")`;
+        imgEl.style.filter = blurPx > 0 ? `blur(${blurPx}px)` : 'none';
+      }
+      if (dimEl) {
+        dimEl.style.background = effectiveDark ? `rgba(10, 10, 14, ${dimAlpha})` : `rgba(248, 250, 252, ${dimAlpha})`;
+      }
+      root.classList.add('has-custom-bg-image');
+    } else {
+      if (bgLayer) bgLayer.remove();
+      root.classList.remove('has-custom-bg-image');
+    }
   }
   root.classList.toggle('minimal-mode', !!preferences.minimalMode);
   root.classList.toggle('solid-tools', preferences.panelGlass === false);

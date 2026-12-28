@@ -15,8 +15,28 @@
       }
       if (meta) meta.content = value;
       if (!document.documentElement.dataset.userBackground) document.documentElement.style.removeProperty('color-scheme');
-      if (scheme === 'light' || scheme === 'dark') document.documentElement.dataset.siteTheme = scheme;
-      else delete document.documentElement.dataset.siteTheme;
+      if (scheme === 'light' || scheme === 'dark') {
+        document.documentElement.dataset.siteTheme = scheme;
+      } else if (scheme === 'custom') {
+        const sp = JSON.parse(localStorage.getItem('arthub.sitePrefs') || '{}');
+        const hex = /^#[0-9a-f]{6}$/i.test(sp.customThemeBg || '') ? sp.customThemeBg : '#1a1625';
+        const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+        const toHex = (rr, gg, bb) => '#' + [rr, gg, bb].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+        const mix = (tr, tg, tb, t) => toHex(r + (tr - r) * t, g + (tg - g) * t, b + (tb - b) * t);
+        const isDark = (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.52;
+        const mode = isDark ? 'dark' : 'light';
+        const rt = document.documentElement;
+        rt.dataset.siteTheme = mode;
+        rt.dataset.siteCustomTheme = '1';
+        rt.style.setProperty(`--ui-canvas-${mode}`, hex);
+        rt.style.setProperty(`--ui-panel-${mode}`, isDark ? mix(255, 255, 255, 0.06) : mix(255, 255, 255, 0.55));
+        rt.style.setProperty(`--ui-field-${mode}`, isDark ? mix(255, 255, 255, 0.11) : mix(0, 0, 0, 0.05));
+        rt.style.setProperty(`--ui-selected-${mode}`, isDark ? mix(255, 255, 255, 0.16) : mix(0, 0, 0, 0.09));
+        rt.style.setProperty(`--ui-line-${mode}`, isDark ? mix(255, 255, 255, 0.14) : mix(0, 0, 0, 0.13));
+        rt.style.setProperty(`--ui-edge-${mode}`, isDark ? mix(255, 255, 255, 0.22) : mix(0, 0, 0, 0.22));
+      } else {
+        delete document.documentElement.dataset.siteTheme;
+      }
     } catch {}
   };
   applyStoredColorScheme();

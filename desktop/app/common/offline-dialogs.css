@@ -251,6 +251,143 @@ html[data-site-theme="dark"] dialog:is(#settings, #offline-lib-dialog) {
 #settings label.setting-toggle input:checked { background: var(--ui-accent); }
 #settings .setting-toggle input:checked::before { transform: translateX(16px); background: var(--ui-accent-ink); }
 #settings .theme-mode-option { min-height: calc(var(--dialog-hit) - 8px); text-align: center; }
+#settings .custom-theme-panel {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-line);
+  background: color-mix(in srgb, var(--ui-field) 72%, transparent);
+}
+#settings .custom-theme-panel[hidden] { display: none !important; }
+#settings .custom-theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  color: var(--ui-ink);
+}
+#settings .custom-theme-color-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#settings .custom-theme-color-wrap input[type="color"] {
+  width: 34px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-edge);
+  background: var(--ui-panel);
+  cursor: pointer;
+}
+#settings .custom-theme-color-wrap code {
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+#settings .custom-theme-img-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#settings .custom-theme-btn {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--ui-edge);
+  background: var(--ui-panel);
+  color: var(--ui-ink);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+#settings .custom-theme-btn:hover {
+  border-color: var(--ui-accent);
+  color: var(--ui-accent-text);
+}
+#settings .custom-theme-slider-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#settings .custom-theme-slider {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--ui-muted);
+}
+#settings .custom-theme-slider output {
+  color: var(--ui-accent-text);
+  font-weight: 600;
+}
+#settings .custom-theme-slider input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+#arthub-custom-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#arthub-custom-bg-layer .arthub-custom-bg-img {
+  position: absolute;
+  inset: -16px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.04);
+}
+#arthub-custom-bg-layer .arthub-custom-bg-dim {
+  position: absolute;
+  inset: 0;
+}
+html.has-custom-bg-image body,
+html.has-custom-bg-image #home {
+  background: transparent !important;
+}
+html.has-custom-bg-image #home {
+  position: relative;
+  z-index: 1;
+}
+html.has-custom-bg-image .offline-lib-card {
+  background: color-mix(in srgb, var(--ui-panel) 78%, transparent) !important;
+  backdrop-filter: blur(12px);
+}
+#settings .custom-export-panel {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--ui-line);
+  background: color-mix(in srgb, var(--ui-field) 72%, transparent);
+}
+#settings .custom-export-panel[hidden] { display: none !important; }
+#settings .custom-export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+}
+#settings .custom-export-field {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--ui-muted);
+}
+#settings .custom-export-field input[type="number"] {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--ui-edge);
+  background: var(--ui-panel);
+  color: var(--ui-ink);
+  font-size: 13.5px;
+  box-sizing: border-box;
+}
+#settings .custom-export-field input[type="number"]:focus {
+  outline: none;
+  border-color: var(--ui-accent);
+}
 #settings .accent-swatches { display: flex; justify-content: space-between; gap: 0; }
 #settings .settings-group label.accent-swatch {
   position: relative;
