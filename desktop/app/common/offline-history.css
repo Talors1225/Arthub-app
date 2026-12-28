@@ -10,11 +10,22 @@
   }
 }
 #ah-history-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
   margin: -10px 0 16px;
-  border-bottom: 1px solid var(--library-edge);
+  border-bottom: none;
+}
+#ah-history-nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-ink, #fff) 10%, transparent) 10%, color-mix(in srgb, var(--ui-ink, #fff) 10%, transparent) 90%, transparent);
+  pointer-events: none;
 }
 #ah-history-nav button {
   display: flex;

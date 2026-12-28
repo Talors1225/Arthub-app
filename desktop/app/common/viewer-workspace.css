@@ -235,8 +235,18 @@
       scrollbar-width: none;
       scroll-padding-block: 18px;
       box-sizing: border-box;
-      background: color-mix(in srgb, var(--tool-surface) 82%, transparent) !important;
+      background: color-mix(in srgb, var(--tool-surface) 86%, transparent) !important;
       backdrop-filter: blur(16px);
+    }
+    html.offline-handheld.studio-viewer #toolStrip {
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      height: auto !important;
+      max-height: calc(100dvh - 24px) !important;
+      padding: 10px 6px !important;
+      border-bottom: 1px solid color-mix(in srgb, var(--tool-edge) 76%, transparent) !important;
+      border-radius: 14px !important;
+      background: color-mix(in srgb, var(--tool-surface, #16171b) 88%, transparent) !important;
     }
     @supports (animation-timeline: scroll()) {
       .studio-viewer #toolStrip {

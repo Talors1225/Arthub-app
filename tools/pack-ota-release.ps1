@@ -7,7 +7,7 @@
     2. 计算热更新包（及可选 Windows ZIP / Android APK）的 SHA-256 与字节大小。
     3. 生成可直接上传到 https://arthub.skin/releases/update.json 的 update.json，
        主下载源指向 https://arthub.skin/releases/（Cloudflare Pages 静态直链，免 R2 桶），
-       备用源指向 GitHub Releases（Talors1225/arthub-app）。
+       备用源指向 GitHub Releases（Talors1225/Arthub-app）。
 
   示例：
     powershell -NoProfile -ExecutionPolicy Bypass -File tools\pack-ota-release.ps1 `
@@ -27,7 +27,7 @@ param(
     [string]$AndroidApk = '',
     [string]$OutDir = '',
     [string]$R2BaseUrl = 'https://arthub.skin/releases',
-    [string]$GhBaseUrl = 'https://github.com/Talors1225/arthub-app/releases/latest/download'
+    [string]$GhBaseUrl = 'https://github.com/Talors1225/Arthub-app/releases/latest/download'
 )
 
 Set-StrictMode -Version Latest
@@ -65,30 +65,54 @@ if (Test-Path -LiteralPath $webZipPath) { Remove-Item -LiteralPath $webZipPath -
 $excludeExt = @('.exe', '.dll', '.pdb', '.so', '.a')
 $excludeSrvFiles = @('config.json')
 
-$fileCount = 0
-$zip = [System.IO.Compression.ZipFile]::Open($webZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+# Stage a clean copy and compile WebView-compatible CSS (if tools/webview-css exists) so Android WebView always gets flat CSS
+$stageRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("arthub-ota-stage-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
+New-Item -ItemType Directory -Path $stageRoot -Force | Out-Null
 try {
-    foreach ($pair in @(
-        @{ Root = $srcApp; Prefix = 'app'; ExcludeNames = @() },
-        @{ Root = $srcSrv; Prefix = 'server'; ExcludeNames = $excludeSrvFiles }
-    )) {
-        $files = Get-ChildItem -LiteralPath $pair.Root -Recurse -File
-        foreach ($f in $files) {
-            if ($excludeExt -contains $f.Extension.ToLowerInvariant()) { continue }
-            if ($pair.ExcludeNames -contains $f.Name.ToLowerInvariant()) { continue }
-            $rel = $f.FullName.Substring($pair.Root.Length).TrimStart('\', '/').Replace('\', '/')
-            $entryName = "$($pair.Prefix)/$rel"
-            [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
-                $zip,
-                $f.FullName,
-                $entryName,
-                [System.IO.Compression.CompressionLevel]::Optimal
-            ) | Out-Null
-            $fileCount++
+    $stageApp = Join-Path $stageRoot 'app'
+    $stageSrv = Join-Path $stageRoot 'server'
+    robocopy.exe "$srcApp" "$stageApp" /E /NFL /NDL /NJH /NJS /R:1 /W:1 /XF '*.exe' '*.dll' '*.pdb' '*.so' '*.a' | Out-Null
+    robocopy.exe "$srcSrv" "$stageSrv" /E /NFL /NDL /NJH /NJS /R:1 /W:1 /XF '*.exe' '*.dll' '*.pdb' '*.so' '*.a' 'config.json' | Out-Null
+
+    $cssTool = Join-Path $projRoot 'tools\webview-css'
+    if ((Test-Path -LiteralPath (Join-Path $cssTool 'compile.cjs')) -and (Get-Command node -ErrorAction SilentlyContinue)) {
+        if (-not (Test-Path -LiteralPath (Join-Path $cssTool 'node_modules'))) {
+            Push-Location $cssTool
+            try { & npm.cmd ci --offline --no-fund --no-audit --ignore-scripts 2>$null | Out-Null } catch {}
+            Pop-Location
+        }
+        if (Test-Path -LiteralPath (Join-Path $cssTool 'node_modules')) {
+            & node (Join-Path $cssTool 'compile.cjs') $stageRoot | Out-Null
         }
     }
+
+    $fileCount = 0
+    $zip = [System.IO.Compression.ZipFile]::Open($webZipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($pair in @(
+            @{ Root = $stageApp; Prefix = 'app'; ExcludeNames = @() },
+            @{ Root = $stageSrv; Prefix = 'server'; ExcludeNames = $excludeSrvFiles }
+        )) {
+            $files = Get-ChildItem -LiteralPath $pair.Root -Recurse -File
+            foreach ($f in $files) {
+                if ($excludeExt -contains $f.Extension.ToLowerInvariant()) { continue }
+                if ($pair.ExcludeNames -contains $f.Name.ToLowerInvariant()) { continue }
+                $rel = $f.FullName.Substring($pair.Root.Length).TrimStart('\', '/').Replace('\', '/')
+                $entryName = "$($pair.Prefix)/$rel"
+                [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                    $zip,
+                    $f.FullName,
+                    $entryName,
+                    [System.IO.Compression.CompressionLevel]::Optimal
+                ) | Out-Null
+                $fileCount++
+            }
+        }
+    } finally {
+        $zip.Dispose()
+    }
 } finally {
-    $zip.Dispose()
+    if (Test-Path -LiteralPath $stageRoot) { Remove-Item -LiteralPath $stageRoot -Recurse -Force -ErrorAction SilentlyContinue }
 }
 
 $webInfo = Get-Item -LiteralPath $webZipPath

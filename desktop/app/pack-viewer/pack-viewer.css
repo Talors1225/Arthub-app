@@ -201,7 +201,7 @@ body.viewer-immersive .pv-stage-zoom {
 }
 
 html.studio-viewer .pack-wrap {
-  padding-top: 76px;
+  padding-top: 14px;
 }
 
 html.studio-viewer #btnBackHome {
@@ -209,15 +209,26 @@ html.studio-viewer #btnBackHome {
 }
 
 .pack-head {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 18px;
   margin-bottom: 22px;
-  border-bottom: 1px solid var(--pv-border);
+  border-bottom: none;
   flex-wrap: wrap;
   user-select: none;
+}
+.pack-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pv-ink, #fff) 10%, transparent) 10%, color-mix(in srgb, var(--pv-ink, #fff) 10%, transparent) 90%, transparent);
+  pointer-events: none;
 }
 
 .pack-head-left {

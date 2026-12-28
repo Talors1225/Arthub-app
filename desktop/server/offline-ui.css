@@ -167,10 +167,20 @@ body:has(#home) {
   align-items: center;
   justify-content: space-between;
   background: var(--home-canvas, #121212);
-  border-bottom: 1px solid var(--ui-edge);
+  border-bottom: none;
   backdrop-filter: blur(12px);
   user-select: none;
   -webkit-user-select: none;
+}
+#offline-home-topbar::after {
+  content: '';
+  position: absolute;
+  left: var(--offline-page-edge, 24px);
+  right: var(--offline-page-edge, 24px);
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-ink, #fff) 10%, transparent) 10%, color-mix(in srgb, var(--ui-ink, #fff) 10%, transparent) 90%, transparent);
+  pointer-events: none;
 }
 
 /* 仅在整页资源库让出空间。观赏页的目录、预加载帧和沉浸模式均不占用顶栏。 */
@@ -3596,7 +3606,10 @@ dialog#settings .settings-modal-content{scrollbar-width:thin}
     height: auto;
     flex-wrap: wrap;
     border-radius: 12px;
-    background: var(--surface);
+    background: color-mix(in srgb, var(--ui-panel, #16171b) 84%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--ui-ink, #fff) 14%, transparent) !important;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
     & #brand-nav, & button { height: var(--stage-hit); }
     & #resource-nav button { width: var(--stage-hit); }
     & #stage-badge:not([hidden]) {
