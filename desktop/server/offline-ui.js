@@ -1334,7 +1334,6 @@
       if (e.target !== customColorInput) {
         try { customColorInput.click(); } catch {}
       }
-      applyCustomColor();
     });
     swatches.appendChild(customSw);
     colorField.appendChild(swatches);

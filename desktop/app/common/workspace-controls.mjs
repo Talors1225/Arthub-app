@@ -152,7 +152,8 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     minimalMode: false,
     panelGlass: true,
     colorScheme: 'dark',
-    customThemeBg: '#1a1625',
+    lastBaseScheme: 'dark',
+    customThemeBg: '',
     customThemeDim: 40,
     customThemeBlur: 4,
     accent: 'amber',
@@ -205,6 +206,7 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     customThemePanel = $('custom-theme-panel'),
     customThemeBgInput = $('custom-theme-bg'),
     customThemeBgHex = $('custom-theme-bg-hex'),
+    customThemeBgClear = $('custom-theme-bg-clear'),
     customThemeImgPick = $('custom-theme-img-pick'),
     customThemeImgClear = $('custom-theme-img-clear'),
     customThemeImgInput = $('custom-theme-img-input'),
@@ -236,7 +238,9 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
   function syncCustomThemeUi() {
     const isCustom = prefs.colorScheme === 'custom';
     if (customThemePanel) customThemePanel.hidden = !isCustom;
-    if (customThemeBgHex) customThemeBgHex.textContent = String(prefs.customThemeBg || '#1a1625').toUpperCase();
+    const hasBgColor = /^#[0-9a-f]{6}$/i.test(prefs.customThemeBg || '');
+    if (customThemeBgHex) customThemeBgHex.textContent = hasBgColor ? prefs.customThemeBg.toUpperCase() : '未设置';
+    if (customThemeBgClear) customThemeBgClear.hidden = !hasBgColor;
     if (customThemeDimVal) customThemeDimVal.textContent = `${Number(prefs.customThemeDim ?? 40)}%`;
     if (customThemeBlurVal) customThemeBlurVal.textContent = `${Number(prefs.customThemeBlur ?? 4)}px`;
     let hasImg = false;
@@ -244,6 +248,14 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
     if (customThemeImgClear) customThemeImgClear.hidden = !hasImg;
     if (customThemeImgOpts) customThemeImgOpts.hidden = !hasImg;
     if (customThemeImgStatus) customThemeImgStatus.textContent = hasImg ? '已设置背景图片' : '未设置图片';
+  }
+  if (customThemeBgClear) {
+    customThemeBgClear.addEventListener('click', () => {
+      prefs.customThemeBg = '';
+      writeStorage(localStorage, prefsKey, prefs);
+      syncCustomThemeUi();
+      onChange(new Set(['colorScheme', 'customThemeBg']));
+    });
   }
   if (customThemeImgPick && customThemeImgInput) {
     customThemeImgPick.addEventListener('click', () => customThemeImgInput.click());
@@ -394,12 +406,22 @@ export function setupPreferences(onChange, { getViewerActions, onCatalogLayoutCh
       if (customRadio) customRadio.checked = true;
       if (accentCustomLabel) accentCustomLabel.style.setProperty('--swatch', accentCustomInput.value);
     }
+    const prevCustomBg = prefs.customThemeBg;
     for (const key of Object.keys(defaults)) {
       const el = form.elements[key];
       if (!el) continue;
+      if (key === 'customThemeBg') continue; // only update customThemeBg when the user actually interacts with the color picker
       if (el instanceof RadioNodeList) prefs[key] = el.value || defaults[key];
       else if (el.type === 'checkbox') prefs[key] = !!el.checked;
       else prefs[key] = el.value;
+    }
+    if (event?.target === customThemeBgInput && customThemeBgInput && /^#[0-9a-f]{6}$/i.test(customThemeBgInput.value)) {
+      prefs.customThemeBg = customThemeBgInput.value;
+    } else {
+      prefs.customThemeBg = prevCustomBg;
+    }
+    if (prefs.colorScheme === 'light' || prefs.colorScheme === 'dark' || prefs.colorScheme === 'system') {
+      prefs.lastBaseScheme = prefs.colorScheme;
     }
     if (accentCustomInput && /^#[0-9a-f]{6}$/i.test(accentCustomInput.value)) {
       prefs.accentCustom = accentCustomInput.value;

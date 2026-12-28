@@ -1,24 +1,24 @@
 {
     "schemaVersion":  1,
-    "publishedAt":  "2026-12-28T07:40:48Z",
+    "publishedAt":  "2026-12-28T07:47:47Z",
     "appVersion":  "1.0 正式版",
     "minNativeVersionCode":  21,
     "notes":  [
-                  "主题外观新增「自定义」模式，支持自定义底色与本地背景图片（含遮罩浓度与模糊调节）",
-                  "导出设置新增「自定义数值」档位，支持自由填写 PNG/视频分辨率、帧率与码率"
+                  "修复主题外观 4 个选项并排一行显示，点击「自定义」不再抢先覆盖当前底色",
+                  "修复 Windows 端热更新重开程序后因 UTF-8 BOM 未生效的问题"
               ],
     "webBundle":  {
-                      "version":  "20261228.5",
-                      "size":  1712851,
-                      "sha256":  "53A6EDFDAF9FDA26DCFE802C107E81EC55B7AF68D11D37B9E810E95B7930FE3B",
-                      "url":  "https://arthub.skin/releases/arthub-web-20261228.5.zip",
-                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.5.zip"
+                      "version":  "20261228.6",
+                      "size":  1713118,
+                      "sha256":  "3286B51C3EC96E7BC704887A962A825ADA28E97E9CE2603BEFE70987588247CE",
+                      "url":  "https://arthub.skin/releases/arthub-web-20261228.6.zip",
+                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.6.zip"
                   },
     "windows":  {
                     "version":  "1.0 正式版",
                     "versionCode":  21,
-                    "size":  2000522,
-                    "sha256":  "A8D681AAE5298E3F841EE2B95E4D06A5D7FCAC77EA2C948F74E0F346D31B338A",
+                    "size":  2001999,
+                    "sha256":  "FA3E56D0522D6FB89E4974BE4FF411B80E5742C3C93D8C9B21960754204DAD5A",
                     "url":  "https://arthub.skin/releases/arthub-desktop-1.0.zip",
                     "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-desktop-1.0.zip"
                 },

@@ -245,8 +245,9 @@ function applyThemeSurface(doc) {
     '--ui-edge-light', '--ui-edge-dark',
   ];
   let effectiveDark = scheme === 'dark' || (scheme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  if (scheme === 'custom') {
-    const hex = /^#[0-9a-f]{6}$/i.test(preferences.customThemeBg || '') ? preferences.customThemeBg : '#1a1625';
+  const hasCustomBgHex = scheme === 'custom' && /^#[0-9a-f]{6}$/i.test(preferences.customThemeBg || '');
+  if (hasCustomBgHex) {
+    const hex = preferences.customThemeBg;
     const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
     const toHex = (rr, gg, bb) => '#' + [rr, gg, bb].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
     const mix = (tr, tg, tb, t) => toHex(r + (tr - r) * t, g + (tg - g) * t, b + (tb - b) * t);
@@ -270,9 +271,13 @@ function applyThemeSurface(doc) {
   } else {
     surfaceVars.forEach(v => root.style.removeProperty(v));
     delete root.dataset.siteCustomTheme;
-    syncColorSchemeMeta(doc, scheme);
-    if (scheme === 'light' || scheme === 'dark') {
-      root.dataset.siteTheme = scheme;
+    const baseScheme = scheme === 'custom'
+      ? (preferences.lastBaseScheme === 'light' || preferences.lastBaseScheme === 'dark' ? preferences.lastBaseScheme : 'system')
+      : scheme;
+    effectiveDark = baseScheme === 'dark' || (baseScheme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    syncColorSchemeMeta(doc, baseScheme);
+    if (baseScheme === 'light' || baseScheme === 'dark') {
+      root.dataset.siteTheme = baseScheme;
     } else {
       delete root.dataset.siteTheme;
     }

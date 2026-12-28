@@ -19,7 +19,7 @@ namespace ArtHubOffline
         private static readonly string[] DefaultManifestUrls = new string[]
         {
             "https://arthub.skin/releases/update.json",
-            "https://raw.githubusercontent.com/Talors1225/arthub-app/main/update.json"
+            "https://raw.githubusercontent.com/Talors1225/Arthub-app/main/update.json"
         };
 
         private static string _webOverrideDir;
@@ -42,7 +42,8 @@ namespace ArtHubOffline
                     return;
                 }
 
-                Dictionary<string, object> meta = ParseJsonObject(File.ReadAllBytes(verFile));
+                string verText = File.ReadAllText(verFile, Encoding.UTF8).TrimStart('\uFEFF');
+                Dictionary<string, object> meta = ParseJsonObject(Encoding.UTF8.GetBytes(verText));
                 if (meta == null) return;
                 string ver = GetString(meta, "version");
                 int targetNative = GetInt(meta, "nativeVersionCode", NativeVersionCode);
@@ -359,7 +360,7 @@ namespace ArtHubOffline
                 meta["nativeVersionCode"] = NativeVersionCode;
                 meta["sha256"] = actualSha;
                 meta["appliedAt"] = DateTime.UtcNow.ToString("o");
-                File.WriteAllText(Path.Combine(staging, "web-version.json"), SerializeJson(meta), Encoding.UTF8);
+                File.WriteAllText(Path.Combine(staging, "web-version.json"), SerializeJson(meta), new UTF8Encoding(false));
 
                 lock (SyncRoot)
                 {
