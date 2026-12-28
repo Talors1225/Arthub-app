@@ -14,7 +14,7 @@ namespace ArtHubOffline
     {
         private const int NativeVersionCode = 21;
         private const string AppVersionString = "1.0 正式版";
-        private const string BuiltinWebVersion = "20261228.1";
+        private const string BuiltinWebVersion = "20261228.12";
 
         private static readonly string[] DefaultManifestUrls = new string[]
         {

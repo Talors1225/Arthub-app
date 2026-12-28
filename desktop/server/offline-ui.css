@@ -154,6 +154,13 @@ body:has(#home) {
 }
 @media (max-width:1050px) { :root {--offline-page-edge:16px} }
 @media (max-width:359px) { :root {--offline-page-edge:12px} }
+@media (max-height:520px) and (orientation:landscape) {
+  :root { --offline-bar-height: calc(40px + env(safe-area-inset-top, 0px)); }
+  #offline-home-topbar { padding-top: calc(4px + env(safe-area-inset-top, 0px)) !important; padding-bottom: 4px !important; }
+  #offline-home-topbar .topbar-brand-icon, #offline-home-topbar .topbar-brand img { width: 20px !important; height: 20px !important; }
+  #offline-home-topbar .topbar-brand-title, #offline-home-topbar .topbar-brand span { font-size: 16px !important; }
+  #offline-home-topbar .topbar-btn { width: 32px !important; height: 32px !important; }
+}
 #offline-home-topbar {
   position: fixed;
   top: 0;
@@ -3888,7 +3895,14 @@ html body #home {
     --cover-label:14px;
   }
   @media (max-width:359px) {--cover-gap:8px;--cover-label:13px;--page-title:17px}
-  @media (max-height:520px) and (orientation:landscape) {--page-space:8px;--page-row:40px}
+  @media (max-height:520px) and (orientation:landscape) {
+    --page-space:6px;
+    --page-row:32px;
+    --page-title:16px;
+    --cover-min:146px;
+    --cover-gap:10px;
+    --cover-label:13px;
+  }
   & .home-main {
     padding-left:max(var(--offline-page-edge),env(safe-area-inset-left))!important;
     padding-right:max(var(--offline-page-edge),env(safe-area-inset-right))!important;

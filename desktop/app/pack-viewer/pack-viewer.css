@@ -227,7 +227,7 @@ html.studio-viewer #btnBackHome {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pv-ink, #fff) 10%, transparent) 10%, color-mix(in srgb, var(--pv-ink, #fff) 10%, transparent) 90%, transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ui-ink) 10%, transparent) 10%, color-mix(in srgb, var(--ui-ink) 10%, transparent) 90%, transparent);
   pointer-events: none;
 }
 
@@ -1152,6 +1152,58 @@ html.studio-viewer #btnNextAnimation {
   }
   .pv-dialog-grid-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+/* 手机横屏目录紧凑比例：单行标题+操作栏，释放更多纵向卡片空间 */
+@media (max-height: 520px) and (orientation: landscape) {
+  .pack-wrap {
+    padding: 8px max(14px, env(safe-area-inset-right, 0px)) 20px max(14px, env(safe-area-inset-left, 0px)) !important;
+  }
+  .pack-head {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .pack-head-left {
+    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+  }
+  .pack-head-right {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+  }
+  .pack-title-box h1 {
+    font-size: 15px !important;
+    line-height: 1.25 !important;
+  }
+  .pack-head-right button,
+  .pack-head-right .catalog-icon {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+  .pack-head-right #btnSearchToggle,
+  .pack-head-right #catalogMore {
+    width: 34px !important;
+    min-width: 34px !important;
+  }
+  .pack-head-right #btnImportMore {
+    min-width: 34px !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+  }
+  .pack-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .pack-card-name {
+    font-size: 12.5px !important;
   }
 }
 

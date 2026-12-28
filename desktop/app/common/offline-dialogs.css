@@ -350,7 +350,7 @@ html.has-custom-bg-image #home {
   background: transparent !important;
 }
 html.has-custom-bg-image #offline-home-topbar {
-  background: color-mix(in srgb, var(--home-canvas, var(--ui-canvas, #121212)) 58%, transparent) !important;
+  background: color-mix(in srgb, var(--ui-canvas) 58%, transparent) !important;
 }
 html.has-custom-bg-image #home {
   position: relative;

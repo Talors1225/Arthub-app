@@ -96,8 +96,8 @@
     content: ' · 已移动'; font-size: 10px; color: #ffb15c; opacity: .9;
   }
 
-  /* ===== 手机端资源目录：标题/工具栏分行，导入资源保持在最右 ===== */
-  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+  /* ===== 手机端资源目录：竖屏标题/工具栏分行，横屏保持紧凑单行 ===== */
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
     .pack-head {
       flex-direction: column !important;
       align-items: stretch !important;
