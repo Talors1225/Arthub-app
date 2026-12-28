@@ -52,32 +52,79 @@ Download the official **v1.0** release from [Releases v1.0](https://github.com/T
 
 ## Previews & Demo
 
-<div align="center">
-  <img src="docs/media/demo-effects.gif" alt="ArtHub Live Stage and Post-Processing Demo" width="760" />
-</div>
+Play the jump animation, tap the figure’s hand to make it wave, then play a voice line with subtitles.
+
+<p align="center">
+  <a href="docs/media/tour-demo.gif"><img src="docs/media/tour-demo.gif" width="100%" alt="Motion, interaction and subtitles with the stick figure" /></a>
+</p>
+
+### Managing libraries
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/media/desktop-home.png" alt="Desktop Library Home" /><br />
-      <sub><b>Local Library</b> · Clean dark header, quick import & favorites</sub>
+      <a href="docs/media/tour-home.png"><img src="docs/media/tour-home.png" width="100%" alt="Home · Manage libraries and switch views" /></a><br />
+      <b>Home</b> · Manage libraries and switch views
     </td>
     <td width="50%" align="center">
-      <img src="docs/media/desktop-viewer.png" alt="Desktop Stage Viewer" /><br />
-      <sub><b>Desktop Stage</b> · Compact frosted-glass rail & live grading</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="35%" align="center">
-      <img src="docs/media/mobile-portrait.png" alt="Mobile Portrait UI" width="230" /><br />
-      <sub><b>Mobile Portrait</b> · Compact bottom bar & adaptive inspector</sub>
-    </td>
-    <td width="65%" align="center">
-      <img src="docs/media/mobile-landscape.png" alt="Mobile Landscape UI" /><br />
-      <sub><b>Mobile Landscape</b> · Evenly proportioned right rail for wide viewing</sub>
+      <a href="docs/media/tour-library.png"><img src="docs/media/tour-library.png" width="100%" alt="Library · Sort models and generate thumbnails" /></a><br />
+      <b>Library</b> · Sort models and generate thumbnails
     </td>
   </tr>
 </table>
+
+### Viewer controls
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-playback.png"><img src="docs/media/tour-playback.png" width="100%" alt="Playback · Choose a motion, speed and loop mode" /></a><br />
+      <b>Playback</b> · Choose a motion, speed and loop mode
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-parts.png"><img src="docs/media/tour-parts.png" width="100%" alt="Parts · Show or hide individual layers" /></a><br />
+      <b>Parts</b> · Show or hide individual layers
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-interact.png"><img src="docs/media/tour-interact.png" width="100%" alt="Interaction · Find hotspots and trigger actions" /></a><br />
+      <b>Interaction</b> · Find hotspots and trigger actions
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-voice.png"><img src="docs/media/tour-voice.png" width="100%" alt="Audio · Play a line with subtitles" /></a><br />
+      <b>Audio</b> · Play a line with subtitles
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-picture.png"><img src="docs/media/tour-picture.png" width="100%" alt="Picture · Set the frame and enable transparency" /></a><br />
+      <b>Picture</b> · Set the frame and enable transparency
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-export.png"><img src="docs/media/tour-export.png" width="100%" alt="Export · Choose a format and check file size" /></a><br />
+      <b>Export</b> · Choose a format and check file size
+    </td>
+  </tr>
+</table>
+
+### Mobile layouts
+
+Switch tools along the bottom in portrait or open a panel on the right in landscape.
+
+<table>
+  <tr>
+    <td width="31%" align="center" valign="middle">
+      <a href="docs/media/tour-portrait.png"><img src="docs/media/tour-portrait.png" width="100%" alt="Portrait viewer with bottom toolbar" /></a>
+    </td>
+    <td width="69%" align="center" valign="middle">
+      <a href="docs/media/tour-landscape.png"><img src="docs/media/tour-landscape.png" width="100%" alt="Landscape viewer with right toolbar" /></a><br />
+      <a href="docs/media/tour-landscape-tool.png"><img src="docs/media/tour-landscape-tool.png" width="100%" alt="Landscape interaction panel with hotspots" /></a>
+    </td>
+  </tr>
+</table>
+
+The previews use an original Spine model and sample data. Mobile views were captured using touch emulation in a browser.
 
 ---
 

@@ -52,32 +52,79 @@
 
 ## 界面预览与演示
 
-<div align="center">
-  <img src="docs/media/demo-effects.gif" alt="ArtHub 实时舞台与画面后期演示" width="760" />
-</div>
+播放「跳跃」，点按小人的手让它挥手，再切换语音查看同步字幕。
+
+<p align="center">
+  <a href="docs/media/tour-demo.gif"><img src="docs/media/tour-demo.gif" width="100%" alt="几何小人的动作、点按互动和语音字幕" /></a>
+</p>
+
+### 资源管理
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/media/desktop-home.png" alt="桌面端资源库首页" /><br />
-      <sub><b>本地资源库</b> · 暗色顶栏、一键导入与多库管理</sub>
+      <a href="docs/media/tour-home.png"><img src="docs/media/tour-home.png" width="100%" alt="首页 · 管理资源库，切换视图" /></a><br />
+      <b>首页</b> · 管理资源库，切换视图
     </td>
     <td width="50%" align="center">
-      <img src="docs/media/desktop-viewer.png" alt="桌面端观赏舞台" /><br />
-      <sub><b>桌面端舞台</b> · 紧凑毛玻璃侧栏与实时后期调节</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="35%" align="center">
-      <img src="docs/media/mobile-portrait.png" alt="移动端竖屏适配" width="230" /><br />
-      <sub><b>移动端竖屏</b> · 紧凑底栏与自适应浮层</sub>
-    </td>
-    <td width="65%" align="center">
-      <img src="docs/media/mobile-landscape.png" alt="移动端横屏适配" /><br />
-      <sub><b>移动端横屏</b> · 等比例右侧功能栏，最大化观赏视野</sub>
+      <a href="docs/media/tour-library.png"><img src="docs/media/tour-library.png" width="100%" alt="资源库 · 排序、生成缩略图" /></a><br />
+      <b>资源库</b> · 排序、生成缩略图
     </td>
   </tr>
 </table>
+
+### 观赏工具
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-playback.png"><img src="docs/media/tour-playback.png" width="100%" alt="播放 · 切换动作、倍速和循环" /></a><br />
+      <b>播放</b> · 切换动作、倍速和循环
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-parts.png"><img src="docs/media/tour-parts.png" width="100%" alt="部件 · 单独显示或隐藏图层" /></a><br />
+      <b>部件</b> · 单独显示或隐藏图层
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-interact.png"><img src="docs/media/tour-interact.png" width="100%" alt="互动 · 查看可点击区域，触发动作" /></a><br />
+      <b>互动</b> · 查看可点击区域，触发动作
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-voice.png"><img src="docs/media/tour-voice.png" width="100%" alt="声音 · 试听语音，同步查看字幕" /></a><br />
+      <b>声音</b> · 试听语音，同步查看字幕
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-picture.png"><img src="docs/media/tour-picture.png" width="100%" alt="画面 · 调整画幅，使用透明背景" /></a><br />
+      <b>画面</b> · 调整画幅，使用透明背景
+    </td>
+    <td width="50%" align="center">
+      <a href="docs/media/tour-export.png"><img src="docs/media/tour-export.png" width="100%" alt="导出 · 选择格式，预估文件大小" /></a><br />
+      <b>导出</b> · 选择格式，预估文件大小
+    </td>
+  </tr>
+</table>
+
+### 手机竖屏与横屏
+
+竖屏时从底栏切换工具，横屏时从右侧展开面板。
+
+<table>
+  <tr>
+    <td width="31%" align="center" valign="middle">
+      <a href="docs/media/tour-portrait.png"><img src="docs/media/tour-portrait.png" width="100%" alt="竖屏观赏与底部工具栏" /></a>
+    </td>
+    <td width="69%" align="center" valign="middle">
+      <a href="docs/media/tour-landscape.png"><img src="docs/media/tour-landscape.png" width="100%" alt="横屏观赏与右侧工具栏" /></a><br />
+      <a href="docs/media/tour-landscape-tool.png"><img src="docs/media/tour-landscape-tool.png" width="100%" alt="横屏互动面板与提示点" /></a>
+    </td>
+  </tr>
+</table>
+
+示例使用原创 Spine 模型和演示数据。手机画面通过浏览器模拟触控设备截取。
 
 ---
 
