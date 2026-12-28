@@ -157,9 +157,10 @@ body:has(#home) {
 @media (max-height:520px) and (orientation:landscape) {
   :root { --offline-bar-height: calc(40px + env(safe-area-inset-top, 0px)); }
   #offline-home-topbar { padding-top: calc(4px + env(safe-area-inset-top, 0px)) !important; padding-bottom: 4px !important; }
-  #offline-home-topbar .topbar-brand-icon, #offline-home-topbar .topbar-brand img { width: 20px !important; height: 20px !important; }
-  #offline-home-topbar .topbar-brand-title, #offline-home-topbar .topbar-brand span { font-size: 16px !important; }
-  #offline-home-topbar .topbar-btn { width: 32px !important; height: 32px !important; }
+  #offline-home-topbar .offline-brand img,
+  #offline-home-topbar .offline-brand svg { width: 20px !important; height: 20px !important; }
+  #offline-home-topbar .offline-brand-name { font-size: 16px !important; line-height: 20px !important; }
+  #offline-home-topbar .offline-top-controls button { width: 32px !important; height: 32px !important; min-width: 32px !important; min-height: 32px !important; }
 }
 #offline-home-topbar {
   position: fixed;
