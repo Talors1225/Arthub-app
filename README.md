@@ -10,12 +10,12 @@
 [![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/Talors1225/Arthub-app/releases/tag/v1.0)
 [![Mobile](https://img.shields.io/badge/Android_%2F_鸿蒙-APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Talors1225/Arthub-app/releases/tag/v1.0)
 [![Offline](https://img.shields.io/badge/隐私-默认纯离线零联网-2ea44f?style=flat-square)](#内置更新与离线隐私)
-[![License](https://img.shields.io/badge/协议-非商用开源-8957e5?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/协议-源码公开_非商用-8957e5?style=flat-square)](LICENSE)
 [![Afdian](https://img.shields.io/badge/爱发电-支持作者-946ce6?style=flat-square)](https://afdian.com/a/talors)
 
 **简体中文** · [English](README.en.md)
 
-[快速下载](#快速下载) · [完整功能一览](#完整功能一览) · [界面预览](#界面预览与演示) · [内置更新](#内置更新与离线隐私) · [赞助支持](#支持项目)
+[快速下载](#快速下载) · [完整功能一览](#完整功能一览) · [界面预览](#界面预览与演示) · [更新日志](CHANGELOG.md) · [自行构建](docs/BUILD.md) · [赞助支持](#支持项目)
 
 </div>
 
@@ -138,7 +138,7 @@
 
 ## 支持项目
 
-ArtHub **完全免费开源，不设任何付费会员或收费功能**。如果本工具对你有帮助，欢迎通过爱发电请作者喝杯咖啡，支持项目持续维护与托管开销：
+ArtHub **源码公开、个人永久免费，不设任何付费会员或收费功能**。如果本工具对你有帮助，欢迎通过爱发电请作者喝杯咖啡，支持项目持续维护与托管开销：
 
 <div align="center">
 
@@ -148,7 +148,8 @@ ArtHub **完全免费开源，不设任何付费会员或收费功能**。如果
 
 ---
 
-## 开源协议与免责声明
+## 许可协议与免责声明
 
-- 本项目源码采用 **[PolyForm Noncommercial 1.0.0](LICENSE)** 协议发布：**欢迎个人免费学习、使用与改进，严禁任何形式的商业售卖、倒卖或闭源商用**。
+- 本项目采用 **[PolyForm Noncommercial 1.0.0](LICENSE)**（源码公开 · 非商用许可）：**欢迎个人免费学习、使用与改进，严禁任何形式的商业售卖、倒卖或闭源商用**。
+- 自行从源码编译请参考 [构建说明（docs/BUILD.md）](docs/BUILD.md)，历次版本改动见 [更新日志（CHANGELOG.md）](CHANGELOG.md)。
 - ArtHub 仅作为本地预览与导出工具，不含任何第三方素材。用户导入的所有资源均归其原权利人所有，请仅用于个人学习研究与合法授权用途，勿用于侵权传播或商业牟利。

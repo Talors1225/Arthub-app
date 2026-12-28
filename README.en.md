@@ -10,12 +10,12 @@
 [![Windows](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square&logo=windows&logoColor=white)](https://github.com/Talors1225/Arthub-app/releases/tag/v1.0)
 [![Mobile](https://img.shields.io/badge/Android_%2F_HarmonyOS-APK-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Talors1225/Arthub-app/releases/tag/v1.0)
 [![Offline](https://img.shields.io/badge/Privacy-100%25_Offline_by_Default-2ea44f?style=flat-square)](#built-in-updater--offline-privacy)
-[![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0-8957e5?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-Source--Available_Noncommercial-8957e5?style=flat-square)](LICENSE)
 [![Afdian](https://img.shields.io/badge/Support-Afdian-946ce6?style=flat-square)](https://afdian.com/a/talors)
 
 [简体中文](README.md) · **English**
 
-[Download](#quick-download) · [Features](#feature-overview) · [Previews](#previews--demo) · [Updater](#built-in-updater--offline-privacy) · [Support](#support-the-project)
+[Download](#quick-download) · [Features](#feature-overview) · [Previews](#previews--demo) · [Changelog](CHANGELOG.md) · [Build Guide](docs/BUILD.md) · [Support](#support-the-project)
 
 </div>
 
@@ -138,7 +138,7 @@ The previews use an original Spine model and sample data. Mobile views were capt
 
 ## Support the Project
 
-ArtHub is **100% free and open-source** with no paywalls or locked features. If you enjoy using it and would like to support maintenance and hosting costs, you can buy the author a coffee on Afdian:
+ArtHub is **source-available and free for personal use** with no paywalls or locked features. If you enjoy using it and would like to support maintenance and hosting costs, you can buy the author a coffee on Afdian:
 
 <div align="center">
 
@@ -150,5 +150,6 @@ ArtHub is **100% free and open-source** with no paywalls or locked features. If 
 
 ## License & Disclaimer
 
-- Released under **[PolyForm Noncommercial 1.0.0](LICENSE)**: **free for personal, non-commercial use, study, and modification; commercial sale, resale, or commercial redistribution is strictly prohibited**.
+- Released under **[PolyForm Noncommercial 1.0.0](LICENSE)** (**Source-Available / Noncommercial**): **free for personal, non-commercial use, study, and modification; commercial sale, resale, or commercial redistribution is strictly prohibited**.
+- See [Build Guide (docs/BUILD.md)](docs/BUILD.md) to compile from source, and [CHANGELOG.md](CHANGELOG.md) for version history.
 - ArtHub is solely a local viewer and export utility with no bundled assets. All imported models, images, and audio remain the property of their respective rights holders.

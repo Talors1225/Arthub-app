@@ -1,0 +1,38 @@
+name: Bug 反馈 / Bug Report
+description: 反馈程序崩溃、显示错位、互动异常或导出失败等问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 使用平台 / Platform
+      options:
+        - Windows 电脑端 (ArtHub.exe)
+        - 安卓手机 / 平板 (APK)
+        - 鸿蒙手机 / 平板 (APK)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 程序与前端版本 / App & Web Version
+      description: 可在「应用设置 → 软件更新」中查看（例如：1.0 正式版 · 前端 20261228.8）
+      placeholder: "1.0 正式版 · 前端 20261228.8"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤 / Description & Steps to Reproduce
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 实际出现了什么现象，预期应该是什么？
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或报错信息（可选）/ Screenshots or Logs
+      description: 请勿上传含第三方版权素材的完整资源包；界面截图可直接粘贴到此处。
