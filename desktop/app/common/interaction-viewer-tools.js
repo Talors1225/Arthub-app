@@ -5,8 +5,8 @@
   const poseTools = document.body.dataset.poseTools !== 'disabled';
   const siteRoot = new URL('../', document.currentScript.src).pathname;
   K.siteRoot = () => siteRoot;
-  // Earlier web builds saved Azur Lane's relative asset base as a history URL.
-  // Keep each record and repair only that viewer link so cross-game jumps work.
+  // Earlier web builds saved a relative asset base as a history URL.
+  // Keep each record and repair only that viewer link so cross-library jumps work.
   for (const key of ['gav:hist', 'gav:favs']) try {
     const items = JSON.parse(localStorage.getItem(key) || '[]'); if (!Array.isArray(items)) continue; let changed = false;
     for (const item of items) if (item?.src === 'azurlane-interaction' && /^\.\.\/viewer\/index\.html\?/.test(item.u || '')) {

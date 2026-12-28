@@ -499,7 +499,7 @@
       });
       toolbar.insertBefore(siteVoice, toolbar.querySelector('.kit-more-tool'));
     }
-    // Upgrade tab-based Sound panels (Azur Lane, CrossCore Interaction, RiichiCity, BD2, BD2 Fated)
+    // Upgrade tab-based Sound panels across supported viewer engines
     const voicePage = panel.querySelector('[data-panel-page="voice"],[data-page="voice"]');
     if (K.inWorkspace && voicePage && !voicePage.dataset.voiceEnhanced) {
       voicePage.dataset.voiceEnhanced = '1';

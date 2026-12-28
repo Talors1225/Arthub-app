@@ -377,7 +377,7 @@
           if (corners === 15) hasBackdrop = true;
         }
       }
-      // Oversized backdrop / outer matte meshes (e.g. Azur Lane Live2D surround meshes)
+      // Oversized backdrop / outer matte meshes (e.g. Live2D surround meshes)
       // must not dwarf the authored Cubism canvas [0, 0, natural.width, natural.height].
       if(!complete && (x1-x0>natural.width*1.4 || y1-y0>natural.height*1.4)) { x0=Math.max(0,x0);y0=Math.max(0,y0);x1=Math.min(natural.width,x1);y1=Math.min(natural.height,y1); }
       if(x1>x0 && y1>y0) { minX=Math.min(minX,x0);minY=Math.min(minY,y0);maxX=Math.max(maxX,x1);maxY=Math.max(maxY,y1); }
