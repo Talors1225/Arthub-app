@@ -1,0 +1,709 @@
+@import url('./workspace-editors.css?v=20261225-scroll3');
+
+/* Shared stage panels, including native dialogs opened from More. */
+@layer workspace {
+  .studio-viewer {
+    --tool-width: var(--workspace-tool-width);
+    --tool-pad: 12px;
+    --tool-gap: 9px;
+    --tool-surface: var(--panel);
+    --tool-field: var(--panel2);
+    --tool-edge: var(--border2);
+    --tool-line: var(--border);
+    --tool-current: var(--panel3);
+    --tool-ink: var(--text);
+    --tool-muted: var(--text-dim);
+  }
+  /* Right rail stays pinned at right: 0; active tool drawer expands leftward beside it. */
+  .studio-viewer
+    body:not(.immersive, .viewer-immersive):not(:has(#gridView.open)):has(
+      #workspace-tools
+        > :is(#playbar:not(.collapsed), #floatPanel.open, [data-docked-tool], .site-more-menu)
+    ) {
+    --tools-display: flex;
+  }
+  .studio-viewer #workspace-tools {
+    display: var(--tools-display, none);
+    flex-direction: column;
+    position: fixed;
+    inset: 12px calc(var(--workspace-rail-width) + 22px) 12px auto;
+    width: var(--tool-width);
+    height: auto;
+    max-height: calc(100dvh - 24px);
+    box-sizing: border-box;
+    z-index: 40;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--tool-surface) 88%, transparent);
+    backdrop-filter: blur(16px);
+    border: 1px solid color-mix(in srgb, var(--tool-edge) 76%, transparent);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.44);
+  }
+  .studio-viewer body.resizing-panels {
+    cursor: ew-resize !important;
+    user-select: none !important;
+  }
+  .studio-viewer #workspace-tools > .panel-resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 8px;
+    z-index: 500 !important;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .studio-viewer #workspace-tools > .panel-resize-handle::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.14s ease;
+  }
+  .studio-viewer #workspace-tools > .panel-resize-handle:hover::after,
+  .studio-viewer #workspace-tools > .panel-resize-handle.dragging::after {
+    opacity: 0.9;
+  }
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+    .studio-viewer #workspace-tools > .panel-resize-handle {
+      display: none !important;
+    }
+  }
+  .studio-viewer
+    #workspace-tools
+    > :is(#playbar:not(.collapsed), #floatPanel.open, .arthub-tool-popup, .site-more-menu) {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    animation: none !important;
+    box-sizing: border-box !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--tool-surface) !important;
+    color: var(--tool-ink);
+    box-shadow: none !important;
+    justify-content: flex-start !important;
+    align-content: start !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tool-edge) transparent;
+    font:
+      13px/1.45 system-ui,
+      'Microsoft YaHei UI',
+      sans-serif;
+  }
+  .studio-viewer #playbar:not(.collapsed),
+  .studio-viewer #floatPanel.open {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+  }
+  .studio-viewer #workspace-tools > :is(#playbar, #floatPanel) {
+    padding: 0 !important;
+  }
+  .studio-viewer #playbar:not(.collapsed) {
+    overflow: hidden !important;
+  }
+  .studio-viewer #workspace-tools > .stage-popup.arthub-tool-popup {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 0 var(--tool-pad) var(--tool-pad) !important;
+    z-index: 1 !important;
+  }
+  .studio-viewer
+    :where(
+      #playbar .site-playback-head,
+      #floatPanel .rp-panel-head,
+      .stage-popup .arthub-popup-head,
+      #kPal .arthub-popup-head,
+      .site-more-menu .arthub-popup-head
+    ) {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    width: auto !important;
+    height: 45px !important;
+    min-height: 45px !important;
+    box-sizing: border-box;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 var(--tool-pad) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--tool-line) !important;
+    background: var(--tool-surface) !important;
+    color: var(--tool-ink) !important;
+  }
+  .studio-viewer .stage-popup .arthub-popup-head {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2;
+    margin: 0 calc(-1 * var(--tool-pad)) var(--tool-gap) !important;
+  }
+  .studio-viewer :is(.site-playback-head > span, #site-panel-title, .arthub-popup-head strong) {
+    display: block !important;
+    min-width: 0;
+    flex: 1;
+    font:
+      650 15px/1.3 system-ui,
+      'Microsoft YaHei UI',
+      sans-serif !important;
+    color: var(--tool-ink) !important;
+    text-align: left;
+  }
+  .studio-viewer
+    :is(#playbar #sitePlaybackClose, #floatPanel .rp-panel-close, .arthub-popup-close) {
+    flex: none;
+    display: grid !important;
+    place-items: center;
+    width: auto !important;
+    min-width: 42px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 7px !important;
+    color: var(--tool-muted) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    font: 550 12px/1.2 system-ui !important;
+    box-shadow: none !important;
+  }
+  .studio-viewer
+    :is(#playbar #sitePlaybackClose, #floatPanel .rp-panel-close, .arthub-popup-close):hover {
+    background: var(--tool-field) !important;
+    color: var(--tool-ink) !important;
+  }
+  .studio-viewer :is(.rp-panel-close, .arthub-popup-close, #sitePlaybackClose) svg {
+    width: 16px;
+    height: 16px;
+  }
+  .studio-viewer .arthub-popup-close span {
+    display: none;
+  }
+  .studio-viewer :is(#floatPanel, .stage-popup.arthub-tool-popup, #playbar) [hidden] {
+    display: none !important;
+  }
+
+  .studio-viewer #playbar .playbar-controls {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-flow: column nowrap !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+  }
+  .studio-viewer #playbar .play-section {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 10px var(--tool-pad) 8px !important;
+  }
+  .studio-viewer #playbar .play-bottom > .play-transport {
+    padding: 0 var(--tool-pad) 10px !important;
+  }
+  /* Unified collapsible accordion style for 播放速度 & 背景特效 */
+  .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline) {
+    flex: none;
+    margin: 0 var(--tool-pad) 6px !important;
+    border: 1px solid var(--tool-line) !important;
+    border-radius: 7px !important;
+    background: var(--tool-field) !important;
+  }
+  .studio-viewer #playbar .play-merged-anim .viewer-effect-timeline {
+    margin: 0 0 8px !important;
+  }
+  .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline) > summary {
+    list-style: none;
+    display: flex !important;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px !important;
+    padding: 6px 10px !important;
+    cursor: pointer;
+    font: 550 12.5px/1.25 system-ui, 'Microsoft YaHei UI', sans-serif !important;
+    color: var(--tool-ink) !important;
+    user-select: none;
+  }
+  .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline) > summary:hover {
+    background: color-mix(in srgb, var(--tool-current) 55%, transparent);
+    border-radius: 6px;
+  }
+  .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline) > summary::-webkit-details-marker {
+    display: none;
+  }
+  .studio-viewer #playbar :is(.play-disclosure-chevron, .viewer-effect-chevron) {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--tool-muted);
+    transform: rotate(-90deg);
+    transition: transform 0.16s ease;
+  }
+  .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline)[open] > summary :is(.play-disclosure-chevron, .viewer-effect-chevron) {
+    transform: rotate(0deg);
+  }
+  .studio-viewer #playbar :is(.play-disclosure-title, .viewer-effect-title) {
+    white-space: nowrap;
+  }
+  .studio-viewer #playbar :is(.play-disclosure-status, [data-effect-status]) {
+    margin-left: auto;
+    color: var(--tool-muted) !important;
+    font: 500 11.5px/1.2 system-ui, sans-serif !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .studio-viewer #playbar :is(.play-disclosure-body, .viewer-effect-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 8px 10px 10px !important;
+    border-top: 1px solid var(--tool-line);
+    accent-color: var(--accent);
+  }
+  .studio-viewer #playbar .play-fine-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .studio-viewer #playbar .play-fine-label {
+    flex: none;
+    font: 11.5px/1.2 system-ui, sans-serif;
+    color: var(--tool-muted);
+    white-space: nowrap;
+  }
+  .studio-viewer #playbar .viewer-effect-body :is(.viewer-effect-progress, .viewer-effect-speed, .viewer-effect-actions label) {
+    font-size: 11.5px !important;
+    color: var(--tool-muted);
+  }
+  .studio-viewer #playbar .viewer-effect-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .studio-viewer #playbar #effectRestart {
+    min-height: 28px !important;
+    padding: 3px 10px !important;
+    border: 1px solid var(--tool-edge) !important;
+    border-radius: 5px !important;
+    background: var(--tool-surface) !important;
+    color: var(--tool-ink) !important;
+    font: 12px/1.2 system-ui !important;
+  }
+  .studio-viewer #playbar #effectRestart:hover:not(:disabled) {
+    background: var(--tool-current) !important;
+  }
+  .studio-viewer #playbar #effectFixed {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+  }
+  .studio-viewer #playbar > .rp-page.play-merged-anim :is(#skinRow, #variantControl, .workspace-variants):not([hidden]) {
+    flex: none;
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px !important;
+    font-size: 12px;
+    color: var(--tool-muted);
+  }
+  .studio-viewer #playbar > .rp-page.play-merged-anim :is(#skinRow, #variantControl, .workspace-variants) select {
+    flex: 1;
+    min-width: 0;
+  }
+  .studio-viewer #playbar > .rp-page.play-merged-anim {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 var(--tool-pad) var(--tool-pad) !important;
+    box-sizing: border-box;
+  }
+  .studio-viewer #playbar > .rp-page.play-merged-anim:has(#skinChips) {
+    overflow-y: auto !important;
+  }
+  .studio-viewer #playbar > .rp-page.play-merged-anim :is(.row:has(#animFilter), .site-animation-search) {
+    flex: none;
+    margin: 2px 0 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid var(--tool-line);
+  }
+  .studio-viewer #playbar > .rp-page.play-merged-anim > #animList {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .studio-viewer #playbar .site-playback-head .play-anim-count {
+    flex: none;
+    margin-left: auto;
+  }
+  .studio-viewer #playbar :is(.play-field, .play-transport) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .studio-viewer .play-label,
+  .studio-viewer .export-section-label {
+    font:
+      550 13px/1.4 system-ui,
+      sans-serif !important;
+    color: var(--tool-muted) !important;
+  }
+  .studio-viewer #playbar :is(#pbTime, #pbSpeedVal) {
+    position: static !important;
+    display: inline !important;
+    width: auto !important;
+    min-width: 0 !important;
+    color: var(--tool-ink) !important;
+    font:
+      500 12px/1.3 system-ui,
+      sans-serif !important;
+    flex: 0 0 auto !important;
+    font-variant-numeric: tabular-nums !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+  }
+  .studio-viewer #playbar .play-frames {
+    display: inline-flex !important;
+    gap: 4px !important;
+  }
+  .studio-viewer #playbar :is(#pbPlay, #pbStepB, #pbStepF, #pbLoop):not([hidden]),
+  .studio-viewer #playbar .play-fine,
+  .studio-viewer #playbar .rate-preset {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row !important;
+    gap: 5px !important;
+    position: static !important;
+    box-sizing: border-box;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    border: 1px solid var(--tool-edge) !important;
+    border-radius: var(--ui-radius) !important;
+    box-shadow: none !important;
+    background: var(--tool-field) !important;
+    color: var(--tool-muted) !important;
+    font: 12px/1 system-ui !important;
+  }
+  .studio-viewer #playbar #pbPlay:not([hidden]) {
+    color: var(--tool-ink) !important;
+    font-weight: 550 !important;
+  }
+  .studio-viewer #playbar #pbPlay:not(.active):not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 14%, var(--tool-field)) !important;
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--tool-edge)) !important;
+    color: var(--accent-hi) !important;
+  }
+  .studio-viewer #playbar #pbPlay::after {
+    display: block !important;
+    content: attr(data-action-label);
+    font: 550 12px/1 system-ui;
+  }
+  .studio-viewer #playbar :is(#pbStepB, #pbStepF, #pbLoop)::after {
+    display: block !important;
+    content: attr(data-workspace-label);
+    font: 12px/1 system-ui;
+  }
+  .studio-viewer #playbar :is(#pbPlay, #pbStepB, #pbStepF, #pbLoop) svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+  .studio-viewer #playbar #pbLoop[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--accent) 14%, var(--tool-field)) !important;
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--tool-edge)) !important;
+    color: var(--accent-hi) !important;
+    box-shadow: none !important;
+  }
+  .studio-viewer #playbar .rate-preset[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--accent) 16%, var(--tool-field)) !important;
+    color: var(--accent-hi) !important;
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--tool-edge)) !important;
+    font-weight: 600 !important;
+  }
+  .studio-viewer #playbar .play-fine {
+    height: 24px !important;
+    min-height: 24px !important;
+    gap: 6px !important;
+    border: 0 !important;
+    padding: 0 3px !important;
+  }
+  .studio-viewer #playbar .play-fine .fine-label {
+    font-size: 11px;
+    color: var(--tool-muted);
+  }
+  .studio-viewer #playbar .play-fine::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    transform: translateY(-1px) rotate(45deg);
+    border: solid currentColor;
+    border-width: 0 1.4px 1.4px 0;
+  }
+  .studio-viewer #playbar .play-fine[aria-expanded='true']::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+  .studio-viewer #playbar .play-presets {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .studio-viewer #playbar .rate-preset {
+    width: 100% !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    background: var(--tool-surface) !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+  .studio-viewer #playbar :is(.rate-preset, #pbStepB, #pbStepF, .play-fine):hover:not([aria-pressed='true']) {
+    color: var(--tool-ink) !important;
+    background: var(--tool-field) !important;
+  }
+  .studio-viewer #playbar input[type='range'] {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    box-sizing: border-box;
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 23px !important;
+    min-height: 23px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    cursor: pointer;
+  }
+  .studio-viewer #playbar input[type='range']::-webkit-slider-runnable-track {
+    height: 4px !important;
+    border: 0 !important;
+    border-radius: 5px !important;
+    background: linear-gradient(
+      to right,
+      var(--accent) 0 var(--played, 0%),
+      var(--tool-edge) var(--played, 0%) 100%
+    ) !important;
+  }
+  .studio-viewer #playbar input[type='range']::-webkit-slider-thumb {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 12px !important;
+    height: 12px !important;
+    margin-top: -4px !important;
+    border: 2px solid var(--tool-surface) !important;
+    border-radius: 50% !important;
+    background: var(--accent) !important;
+    box-shadow: none !important;
+  }
+  .studio-viewer #playbar input[type='range']::-moz-range-track {
+    height: 4px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--tool-edge);
+  }
+  .studio-viewer #playbar input[type='range']::-moz-range-progress {
+    height: 4px;
+    border-radius: 5px;
+    background: var(--accent);
+  }
+  .studio-viewer #playbar input[type='range']::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border: 2px solid var(--tool-surface);
+    border-radius: 50%;
+  }
+  .studio-viewer #playbar input[type='range']:focus-visible {
+    outline: none !important;
+  }
+  .studio-viewer #playbar input[type='range']:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 0 0 4px var(--tool-current) !important;
+  }
+  .studio-viewer #playbar input[type='range']:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (min-width: 721px), (min-width: 521px) and (orientation: landscape) {
+    .studio-viewer #playbar .play-bottom > .play-transport {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1.3fr) 30px 30px minmax(0, 1.1fr);
+      gap: 5px !important;
+    }
+    .studio-viewer #playbar.playbar-speed-only .play-bottom > .play-transport {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-top: 12px !important;
+    }
+    .studio-viewer #playbar .play-frames { display: contents !important; }
+    .studio-viewer #playbar .play-transport > *, .studio-viewer #playbar .play-frames button {
+      min-width: 0;
+    }
+    .studio-viewer #playbar :is(#pbStepB, #pbStepF) {
+      padding: 0 !important;
+    }
+    .studio-viewer #playbar :is(#pbStepB, #pbStepF)::after {
+      display: none !important;
+    }
+    .studio-viewer #playbar #pbPlay:hover:not(:disabled) {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--tool-edge)) !important;
+    }
+  }
+  @media (min-width: 521px) and (orientation: landscape) and (max-height: 520px) {
+    .studio-viewer {
+      --tool-pad: 9px;
+      --tool-gap: 7px;
+    }
+    .studio-viewer
+      :where(
+        #playbar .site-playback-head,
+        #floatPanel .rp-panel-head,
+        .stage-popup .arthub-popup-head,
+        #kPal .arthub-popup-head,
+        .site-more-menu .arthub-popup-head
+      ) {
+      height: 38px !important;
+      min-height: 38px !important;
+    }
+  }
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+    .studio-viewer {
+      --tool-pad: 8px;
+      --tool-gap: 7px;
+    }
+    .studio-viewer #playbar .play-timeline {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 2px !important;
+      padding: 6px 8px 2px !important;
+    }
+    .studio-viewer #playbar .play-timeline > .play-field {
+      justify-content: flex-end !important;
+    }
+    .studio-viewer #playbar .play-timeline > #pbRange {
+      height: 24px !important;
+      min-height: 24px !important;
+    }
+    .studio-viewer #playbar .play-label { display: none !important; }
+    .studio-viewer #playbar .play-bottom > .play-transport {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) 28px 28px 30px !important;
+      gap: 4px !important;
+      padding: 2px 8px 6px !important;
+    }
+    .studio-viewer #playbar.playbar-speed-only .play-bottom > .play-transport {
+      grid-template-columns: minmax(0, 1fr) 34px !important;
+      padding-top: 6px !important;
+    }
+    .studio-viewer #playbar .play-frames {
+      display: contents !important;
+    }
+    .studio-viewer #playbar :is(#pbPlay, #pbStepB, #pbStepF, #pbLoop):not([hidden]) {
+      height: 32px !important;
+      min-height: 32px !important;
+      min-width: 0 !important;
+      padding: 0 4px !important;
+      font-size: 11.5px !important;
+    }
+    .studio-viewer #playbar :is(#pbStepB, #pbStepF, #pbLoop) {
+      padding: 0 !important;
+    }
+    .studio-viewer #playbar :is(#pbStepB, #pbStepF, #pbLoop)::after {
+      display: none !important;
+    }
+    .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline) {
+      margin: 0 8px 6px !important;
+    }
+    .studio-viewer #playbar :is(.play-disclosure, .viewer-effect-timeline) > summary {
+      min-height: 32px !important;
+      padding: 4px 8px !important;
+      font-size: 12px !important;
+    }
+    .studio-viewer #playbar .play-presets {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+    }
+    .studio-viewer #playbar .rate-preset {
+      height: 30px !important;
+      min-height: 30px !important;
+      font-size: 11.5px !important;
+    }
+    .studio-viewer #playbar > .rp-page.play-merged-anim {
+      padding: 0 8px 8px !important;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .studio-viewer #workspace-tools {
+      animation: reveal-workspace-tools 130ms ease-out;
+    }
+    @keyframes reveal-workspace-tools {
+      from {
+        opacity: 0;
+        transform: translateX(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+}
+
+/* 右侧面板宽度拖拽手柄：常显一点抓手，提示可以拖动调整宽度 */
+.studio-viewer #workspace-tools > .panel-resize-handle::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 50%;
+  width: 2px;
+  height: 40px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tool-muted, #97a2b3) 62%, transparent);
+  opacity: 0.55;
+  transition: opacity 0.14s ease, background-color 0.14s ease;
+}
+.studio-viewer #workspace-tools > .panel-resize-handle:hover::before,
+.studio-viewer #workspace-tools > .panel-resize-handle.dragging::before {
+  opacity: 0.95;
+  background: var(--accent, #d89057);
+}

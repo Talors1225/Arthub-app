@@ -1,0 +1,197 @@
+/* Shared by the home page, the catalog and the embedded game viewers. */
+:root {
+  color-scheme: light dark;
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --ui-canvas-light: #f3f4f6;
+  --ui-canvas-dark: #141414;
+  --ui-panel-light: #ffffff;
+  --ui-panel-dark: #171717;
+  --ui-field-light: #edf0f4;
+  --ui-field-dark: #202020;
+  --ui-selected-light: #e3e7ee;
+  --ui-selected-dark: #252525;
+  --ui-line-light: #d8dde6;
+  --ui-line-dark: #2b2b2b;
+  --ui-edge-light: #bcc4d0;
+  --ui-edge-dark: #3a3a3a;
+  --ui-ink-light: #171a21;
+  --ui-ink-dark: #efefef;
+  --ui-muted-light: #4b5563;
+  --ui-muted-dark: #b3b3b3;
+  --ui-secondary-light: #5c6675;
+  --ui-secondary-dark: #969696;
+  --ui-accent-light: #a95224;
+  --ui-accent-dark: #efaa75;
+  --ui-accent-text-light: #93441b;
+  --ui-accent-text-dark: #eaa57e;
+  --ui-accent-ink-light: #ffffff;
+  --ui-accent-ink-dark: #141414;
+  --ui-choice-light: #1f242e;
+  --ui-choice-dark: #e6e6e6;
+  --ui-blue-light: #355996;
+  --ui-blue-dark: #889dc4;
+  --ui-shadow-sm-light: 0 4px 16px rgb(15 23 42 / 0.1);
+  --ui-shadow-sm-dark: 0 4px 18px rgb(0 0 0 / 0.42);
+  --ui-shadow-md-light: 0 8px 26px rgb(15 23 42 / 0.14);
+  --ui-shadow-md-dark: 0 8px 24px rgb(0 0 0 / 0.48);
+  --ui-shadow-lg-light: 0 18px 42px rgb(15 23 42 / 0.22);
+  --ui-shadow-lg-dark: 0 20px 48px rgb(0 0 0 / 0.56);
+
+  /* Fallback tokens for browsers without light-dark() */
+  --ui-canvas: var(--ui-canvas-light);
+  --ui-panel: var(--ui-panel-light);
+  --ui-field: var(--ui-field-light);
+  --ui-selected: var(--ui-selected-light);
+  --ui-line: var(--ui-line-light);
+  --ui-edge: var(--ui-edge-light);
+  --ui-ink: var(--ui-ink-light);
+  --ui-muted: var(--ui-muted-light);
+  --ui-secondary: var(--ui-secondary-light);
+  --ui-accent: var(--ui-accent-light);
+  --ui-accent-text: var(--ui-accent-text-light);
+  --ui-accent-ink: var(--ui-accent-ink-light);
+  --ui-choice: var(--ui-choice-light);
+  --ui-blue: var(--ui-blue-light);
+  --ui-shadow-sm: var(--ui-shadow-sm-light);
+  --ui-shadow-md: var(--ui-shadow-md-light);
+  --ui-shadow-lg: var(--ui-shadow-lg-light);
+
+  --ui-radius: 8px;
+  --workspace-tool-width: clamp(288px, 26vw, 348px);
+  --workspace-rail-width: 58px;
+  --workspace-utilities-height: 132px;
+  --workspace-dock-height: calc(52px + env(safe-area-inset-bottom));
+  accent-color: var(--ui-accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-canvas: var(--ui-canvas-dark);
+    --ui-panel: var(--ui-panel-dark);
+    --ui-field: var(--ui-field-dark);
+    --ui-selected: var(--ui-selected-dark);
+    --ui-line: var(--ui-line-dark);
+    --ui-edge: var(--ui-edge-dark);
+    --ui-ink: var(--ui-ink-dark);
+    --ui-muted: var(--ui-muted-dark);
+    --ui-secondary: var(--ui-secondary-dark);
+    --ui-accent: var(--ui-accent-dark);
+    --ui-accent-text: var(--ui-accent-text-dark);
+    --ui-accent-ink: var(--ui-accent-ink-dark);
+    --ui-choice: var(--ui-choice-dark);
+    --ui-blue: var(--ui-blue-dark);
+    --ui-shadow-sm: var(--ui-shadow-sm-dark);
+    --ui-shadow-md: var(--ui-shadow-md-dark);
+    --ui-shadow-lg: var(--ui-shadow-lg-dark);
+  }
+}
+html[data-site-theme="dark"] {
+  color-scheme: dark;
+  --ui-canvas: var(--ui-canvas-dark);
+  --ui-panel: var(--ui-panel-dark);
+  --ui-field: var(--ui-field-dark);
+  --ui-selected: var(--ui-selected-dark);
+  --ui-line: var(--ui-line-dark);
+  --ui-edge: var(--ui-edge-dark);
+  --ui-ink: var(--ui-ink-dark);
+  --ui-muted: var(--ui-muted-dark);
+  --ui-secondary: var(--ui-secondary-dark);
+  --ui-accent: var(--ui-accent-dark);
+  --ui-accent-text: var(--ui-accent-text-dark);
+  --ui-accent-ink: var(--ui-accent-ink-dark);
+  --ui-choice: var(--ui-choice-dark);
+  --ui-blue: var(--ui-blue-dark);
+  --ui-shadow-sm: var(--ui-shadow-sm-dark);
+  --ui-shadow-md: var(--ui-shadow-md-dark);
+  --ui-shadow-lg: var(--ui-shadow-lg-dark);
+}
+html[data-site-theme="light"] {
+  color-scheme: light;
+  --ui-canvas: var(--ui-canvas-light);
+  --ui-panel: var(--ui-panel-light);
+  --ui-field: var(--ui-field-light);
+  --ui-selected: var(--ui-selected-light);
+  --ui-line: var(--ui-line-light);
+  --ui-edge: var(--ui-edge-light);
+  --ui-ink: var(--ui-ink-light);
+  --ui-muted: var(--ui-muted-light);
+  --ui-secondary: var(--ui-secondary-light);
+  --ui-accent: var(--ui-accent-light);
+  --ui-accent-text: var(--ui-accent-text-light);
+  --ui-accent-ink: var(--ui-accent-ink-light);
+  --ui-choice: var(--ui-choice-light);
+  --ui-blue: var(--ui-blue-light);
+  --ui-shadow-sm: var(--ui-shadow-sm-light);
+  --ui-shadow-md: var(--ui-shadow-md-light);
+  --ui-shadow-lg: var(--ui-shadow-lg-light);
+}
+html[data-site-accent="blue"] {
+  --ui-accent-light: #2563eb;
+  --ui-accent-dark: #5b8def;
+  --ui-accent-text-light: #1d4ed8;
+  --ui-accent-text-dark: #93b8ff;
+}
+html[data-site-accent="teal"] {
+  --ui-accent-light: #0f766e;
+  --ui-accent-dark: #2ea89c;
+  --ui-accent-text-light: #0f766e;
+  --ui-accent-text-dark: #6fd4c9;
+}
+html[data-site-accent="rose"] {
+  --ui-accent-light: #be345c;
+  --ui-accent-dark: #d66b88;
+  --ui-accent-text-light: #a6284d;
+  --ui-accent-text-dark: #f29eb4;
+}
+html[data-site-accent="silver"] {
+  --ui-accent-light: #4b5563;
+  --ui-accent-dark: #9ca3af;
+  --ui-accent-text-light: #374151;
+  --ui-accent-text-dark: #d4d8df;
+}
+@supports (color: light-dark(white, black)) {
+  :root,
+  html[data-site-theme="dark"],
+  html[data-site-theme="light"] {
+    --ui-canvas: light-dark(var(--ui-canvas-light), var(--ui-canvas-dark));
+    --ui-panel: light-dark(var(--ui-panel-light), var(--ui-panel-dark));
+    --ui-field: light-dark(var(--ui-field-light), var(--ui-field-dark));
+    --ui-selected: light-dark(var(--ui-selected-light), var(--ui-selected-dark));
+    --ui-line: light-dark(var(--ui-line-light), var(--ui-line-dark));
+    --ui-edge: light-dark(var(--ui-edge-light), var(--ui-edge-dark));
+    --ui-ink: light-dark(var(--ui-ink-light), var(--ui-ink-dark));
+    --ui-muted: light-dark(var(--ui-muted-light), var(--ui-muted-dark));
+    --ui-secondary: light-dark(var(--ui-secondary-light), var(--ui-secondary-dark));
+    --ui-accent: light-dark(var(--ui-accent-light), var(--ui-accent-dark));
+    --ui-accent-text: light-dark(var(--ui-accent-text-light), var(--ui-accent-text-dark));
+    --ui-accent-ink: light-dark(var(--ui-accent-ink-light), var(--ui-accent-ink-dark));
+    --ui-choice: light-dark(var(--ui-choice-light), var(--ui-choice-dark));
+    --ui-blue: light-dark(var(--ui-blue-light), var(--ui-blue-dark));
+  }
+}
+:root {
+  --rail-top-h: 342px;
+  --rail-bot-h: 66px;
+  --rail-total-h: calc(var(--rail-top-h) + var(--rail-bot-h));
+  --workspace-utilities-height: var(--rail-bot-h);
+}
+html.minimal-mode {
+  --rail-top-h: 204px;
+}
+html.has-desktop-exit {
+  --rail-bot-h: 112px;
+}
+@media (min-width: 521px) and (orientation: landscape) and (max-height: 520px) {
+  :root {
+    --workspace-rail-width: 50px;
+    --workspace-tool-width: clamp(232px, 31vw, 286px);
+    --workspace-utilities-height: calc((100dvh - 24px) / 8);
+  }
+  html.minimal-mode { --workspace-utilities-height: calc((100dvh - 24px) / 5); }
+}
+

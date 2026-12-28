@@ -1,0 +1,3503 @@
+{
+  "schemaVersion": 1,
+  "id": "dating19",
+  "name": "互动场景 19",
+  "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating19.prefab",
+  "prefabPathId": "666230950204838826",
+  "skeletonScale": 0.009999999776482582,
+  "groups": [
+    {
+      "id": 1,
+      "idle": "idle1",
+      "switch": "",
+      "tools": [
+        {
+          "id": 0,
+          "skin": "default"
+        }
+      ],
+      "keepTool": false
+    },
+    {
+      "id": 2,
+      "idle": "idle2",
+      "switch": "",
+      "tools": [
+        {
+          "id": 0,
+          "skin": "default"
+        }
+      ],
+      "keepTool": false
+    }
+  ],
+  "allowDuringAnimation": false,
+  "points": [
+    {
+      "id": 0,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_0_gyro [Override]",
+      "sourceId": "1890399013164585898",
+      "initiallyActive": true,
+      "action": 2,
+      "shape": 0,
+      "zone": {
+        "rect": "434929949422621610",
+        "bone": "point1_0_gyro",
+        "size": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": true
+      },
+      "dragBone": {
+        "rect": "434929949422621610",
+        "bone": "point1_0_gyro",
+        "size": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": true
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_0_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 0,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_0_gyro [Override]",
+      "sourceId": "215966991767278506",
+      "initiallyActive": true,
+      "action": 2,
+      "shape": 0,
+      "zone": {
+        "rect": "5475670155136439210",
+        "bone": "point2_0_gyro",
+        "size": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": true
+      },
+      "dragBone": {
+        "rect": "5475670155136439210",
+        "bone": "point2_0_gyro",
+        "size": [
+          1.0,
+          1.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": true
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_0_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 6,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_6_touch [Override]",
+      "sourceId": "6925055127674983338",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "2637906473183515562",
+        "bone": "point1_6_touch",
+        "size": [
+          560.0,
+          450.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "2637906473183515562",
+        "bone": "point1_6_touch",
+        "size": [
+          560.0,
+          450.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_6_1",
+        "mix1_6_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 12,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_12_touch [Override]",
+      "sourceId": "-4299437327174036566",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "2725340166199088042",
+        "bone": "point1_12_touch",
+        "size": [
+          600.0,
+          600.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "2725340166199088042",
+        "bone": "point1_12_touch",
+        "size": [
+          600.0,
+          600.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_12_1",
+        "mix1_12_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 8,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_8_touch [Override]",
+      "sourceId": "7265532131781809066",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "3167470286462751658",
+        "bone": "point1_8_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "3167470286462751658",
+        "bone": "point1_8_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_8_1",
+        "mix1_8_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 4,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_4_touch [Override]",
+      "sourceId": "-6780863333215923286",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-8352751794958855254",
+        "bone": "point1_4_touch",
+        "size": [
+          350.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-8352751794958855254",
+        "bone": "point1_4_touch",
+        "size": [
+          350.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_4_1",
+        "mix1_4_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 2,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_2_touch [Override]",
+      "sourceId": "3763822118650680234",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "2765834973192688554",
+        "bone": "point1_2_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "2765834973192688554",
+        "bone": "point1_2_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_2_1",
+        "mix1_2_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 3,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_3_touch [Override]",
+      "sourceId": "-3636866291673164886",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-4142977074624490582",
+        "bone": "point1_3_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-4142977074624490582",
+        "bone": "point1_3_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_3_1",
+        "mix1_3_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 15,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_15_touch [Override]",
+      "sourceId": "1414824024802169770",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-1275915057193970774",
+        "bone": "point1_15_touch",
+        "size": [
+          210.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-1275915057193970774",
+        "bone": "point1_15_touch",
+        "size": [
+          210.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_15_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 5,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_5_touch [Override]",
+      "sourceId": "-2213185759994080342",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-5570738176602827862",
+        "bone": "point1_5_touch",
+        "size": [
+          550.0,
+          200.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-5570738176602827862",
+        "bone": "point1_5_touch",
+        "size": [
+          550.0,
+          200.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_5_1",
+        "mix1_5_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 1,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_1_touch [Override]",
+      "sourceId": "7009588859236553642",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-6211893341909904470",
+        "bone": "point1_1_touch",
+        "size": [
+          500.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-6211893341909904470",
+        "bone": "point1_1_touch",
+        "size": [
+          500.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_1_1",
+        "mix1_1_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 16,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_16_touch [Override]",
+      "sourceId": "-626794395852237910",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-1570573402987064406",
+        "bone": "point1_16_touch",
+        "size": [
+          1500.0,
+          3000.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-1570573402987064406",
+        "bone": "point1_16_touch",
+        "size": [
+          1500.0,
+          3000.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_16_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 17,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_17_touch [Override]",
+      "sourceId": "-321956995572526166",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-7217304853736877142",
+        "bone": "point1_17_touch",
+        "size": [
+          4000.0,
+          1400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-7217304853736877142",
+        "bone": "point1_17_touch",
+        "size": [
+          4000.0,
+          1400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_17_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 9,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_9_touch [Override]",
+      "sourceId": "7852947296128766890",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "1741136918646395818",
+        "bone": "point1_9_touch",
+        "size": [
+          500.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "1741136918646395818",
+        "bone": "point1_9_touch",
+        "size": [
+          500.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_9_1",
+        "mix1_9_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 13,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_13_touch [Override]",
+      "sourceId": "-7508111635901934678",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "4227401682790093738",
+        "bone": "point1_13_touch",
+        "size": [
+          350.0,
+          280.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "4227401682790093738",
+        "bone": "point1_13_touch",
+        "size": [
+          350.0,
+          280.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_13_1",
+        "mix1_13_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 10,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_10_touch [Override]",
+      "sourceId": "5058970796588307370",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "6409136702992126890",
+        "bone": "point1_10_touch",
+        "size": [
+          400.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "6409136702992126890",
+        "bone": "point1_10_touch",
+        "size": [
+          400.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_10_1",
+        "mix1_10_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 11,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_11_touch [Override]",
+      "sourceId": "6758437174655423402",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-7368270924852915286",
+        "bone": "point1_11_touch",
+        "size": [
+          700.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-7368270924852915286",
+        "bone": "point1_11_touch",
+        "size": [
+          700.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_11_1",
+        "mix1_11_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 14,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_14_touch [Override]",
+      "sourceId": "-805890772146678870",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "3603625828319269802",
+        "bone": "point1_14_touch",
+        "size": [
+          200.0,
+          200.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "3603625828319269802",
+        "bone": "point1_14_touch",
+        "size": [
+          200.0,
+          200.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_14_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 18,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_18_touch [Override]",
+      "sourceId": "5575819169958695850",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "7088169954173555626",
+        "bone": "point1_18_touch",
+        "size": [
+          1500.0,
+          1500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "7088169954173555626",
+        "bone": "point1_18_touch",
+        "size": [
+          1500.0,
+          1500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_18_1"
+      ],
+      "random": false,
+      "motions": [
+        "motion1_18"
+      ],
+      "stop": "",
+      "advance": true,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 7,
+      "group": 1,
+      "tool": 0,
+      "name": "point1_7_touch [Override]",
+      "sourceId": "6373920312994730922",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-3473815743677361238",
+        "bone": "point1_7_touch",
+        "size": [
+          500.0,
+          650.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-3473815743677361238",
+        "bone": "point1_7_touch",
+        "size": [
+          500.0,
+          650.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix1_7_1",
+        "mix1_7_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 1,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_1_touch [Override]",
+      "sourceId": "2046624046111822762",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-3452346118486846550",
+        "bone": "point2_1_touch",
+        "size": [
+          500.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-3452346118486846550",
+        "bone": "point2_1_touch",
+        "size": [
+          500.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_1_1",
+        "mix2_1_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 2,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_2_touch [Override]",
+      "sourceId": "-7299322604951858262",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "8379889025298568106",
+        "bone": "point2_2_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "8379889025298568106",
+        "bone": "point2_2_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_2_1",
+        "mix2_2_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 3,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_3_touch [Override]",
+      "sourceId": "7447621729598280618",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-5865533876456287318",
+        "bone": "point2_3_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-5865533876456287318",
+        "bone": "point2_3_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_3_1",
+        "mix2_3_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 4,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_4_touch [Override]",
+      "sourceId": "-3126186186119474262",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "1978447848739607466",
+        "bone": "point2_4_touch",
+        "size": [
+          255.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "1978447848739607466",
+        "bone": "point2_4_touch",
+        "size": [
+          255.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_4_1",
+        "mix2_4_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 5,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_5_touch [Override]",
+      "sourceId": "7192740574693528490",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "1434120470115554218",
+        "bone": "point2_5_touch",
+        "size": [
+          300.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "1434120470115554218",
+        "bone": "point2_5_touch",
+        "size": [
+          300.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_5_1",
+        "mix2_5_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 6,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_6_touch [Override]",
+      "sourceId": "-7230993178459008086",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "2027561427233182634",
+        "bone": "point2_6_touch",
+        "size": [
+          280.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "2027561427233182634",
+        "bone": "point2_6_touch",
+        "size": [
+          280.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_6_1",
+        "mix2_6_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 7,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_7_touch [Override]",
+      "sourceId": "-8040275010737957974",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "7362257483266560938",
+        "bone": "point2_7_touch",
+        "size": [
+          450.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "7362257483266560938",
+        "bone": "point2_7_touch",
+        "size": [
+          450.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_7_1",
+        "mix2_7_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 8,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_8_touch [Override]",
+      "sourceId": "5738149930771714986",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "8451614182950671274",
+        "bone": "point2_8_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "8451614182950671274",
+        "bone": "point2_8_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_8_1",
+        "mix2_8_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 9,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_9_touch [Override]",
+      "sourceId": "8821376873998750634",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-7467896713565006934",
+        "bone": "point2_9_touch",
+        "size": [
+          500.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-7467896713565006934",
+        "bone": "point2_9_touch",
+        "size": [
+          500.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_9_1",
+        "mix2_9_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 10,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_10_touch [Override]",
+      "sourceId": "-6866909485409659990",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "771681015600944042",
+        "bone": "point2_10_touch",
+        "size": [
+          600.0,
+          600.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "771681015600944042",
+        "bone": "point2_10_touch",
+        "size": [
+          600.0,
+          600.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_10_1",
+        "mix2_10_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 11,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_11_touch [Override]",
+      "sourceId": "5115870988905517994",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-8364631390391135318",
+        "bone": "point2_11_touch",
+        "size": [
+          350.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-8364631390391135318",
+        "bone": "point2_11_touch",
+        "size": [
+          350.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_11_1",
+        "mix2_11_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 12,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_12_touch [Override]",
+      "sourceId": "-5079940058393242710",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "5600330889436894122",
+        "bone": "point2_12_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "5600330889436894122",
+        "bone": "point2_12_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_12_1",
+        "mix2_12_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 13,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_13_touch [Override]",
+      "sourceId": "-9050132470308564054",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "3043439294043886506",
+        "bone": "point2_13_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "3043439294043886506",
+        "bone": "point2_13_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_13_1",
+        "mix2_13_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 14,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_14_touch [Override]",
+      "sourceId": "8879132040799687594",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-6971905918267845718",
+        "bone": "point2_14_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-6971905918267845718",
+        "bone": "point2_14_touch",
+        "size": [
+          250.0,
+          250.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_14_1",
+        "mix2_14_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 15,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_15_touch [Override]",
+      "sourceId": "3239917765398664106",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "6604740846733464490",
+        "bone": "point2_15_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "6604740846733464490",
+        "bone": "point2_15_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_15_1",
+        "mix2_15_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 16,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_16_touch [Override]",
+      "sourceId": "1337412417509757866",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-6633135228313955414",
+        "bone": "point2_16_touch",
+        "size": [
+          350.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-6633135228313955414",
+        "bone": "point2_16_touch",
+        "size": [
+          350.0,
+          350.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_16_1",
+        "mix2_16_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 17,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_17_touch [Override]",
+      "sourceId": "-3204200790167678038",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "4092226027514532778",
+        "bone": "point2_17_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "4092226027514532778",
+        "bone": "point2_17_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_17_1",
+        "mix2_17_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 18,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_18_touch [Override]",
+      "sourceId": "2474632958752691114",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-8333297508959218774",
+        "bone": "point2_18_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-8333297508959218774",
+        "bone": "point2_18_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_18_1",
+        "mix2_18_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 19,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_19_touch [Override]",
+      "sourceId": "8214387424321442730",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-7661701659324935254",
+        "bone": "point2_19_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-7661701659324935254",
+        "bone": "point2_19_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_19_1",
+        "mix2_19_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 20,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_20_touch [Override]",
+      "sourceId": "5713117858967753642",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "1897087492414280618",
+        "bone": "point2_20_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "1897087492414280618",
+        "bone": "point2_20_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_20_1",
+        "mix2_20_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 21,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_21_touch [Override]",
+      "sourceId": "-556661174650498134",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "2817872052263818154",
+        "bone": "point2_21_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "2817872052263818154",
+        "bone": "point2_21_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_21_1",
+        "mix2_21_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 22,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_22_touch [Override]",
+      "sourceId": "5364972828670333866",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "720081194519008170",
+        "bone": "point2_22_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "720081194519008170",
+        "bone": "point2_22_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_22_1",
+        "mix2_22_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 23,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_23_touch [Override]",
+      "sourceId": "-7089666860668513366",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "4625310085600744362",
+        "bone": "point2_23_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "4625310085600744362",
+        "bone": "point2_23_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_23_1",
+        "mix2_23_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 24,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_24_touch [Override]",
+      "sourceId": "2508550744268051370",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "8347636741620011946",
+        "bone": "point2_24_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "8347636741620011946",
+        "bone": "point2_24_touch",
+        "size": [
+          500.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_24_1",
+        "mix2_24_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 25,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_25_touch [Override]",
+      "sourceId": "7172099127834350506",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-5744679149491809366",
+        "bone": "point2_25_touch",
+        "size": [
+          650.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-5744679149491809366",
+        "bone": "point2_25_touch",
+        "size": [
+          650.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_25_1",
+        "mix2_25_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 26,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_26_touch [Override]",
+      "sourceId": "6212224365329879978",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "7420677629083030442",
+        "bone": "point2_26_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "7420677629083030442",
+        "bone": "point2_26_touch",
+        "size": [
+          400.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_26_1",
+        "mix2_26_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 27,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_27_touch [Override]",
+      "sourceId": "-5024454640961743958",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "3173216685007147946",
+        "bone": "point2_27_touch",
+        "size": [
+          300.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "3173216685007147946",
+        "bone": "point2_27_touch",
+        "size": [
+          300.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_27_1",
+        "mix2_27_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 28,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_28_touch [Override]",
+      "sourceId": "5305026788854829994",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-5605780578706680918",
+        "bone": "point2_28_touch",
+        "size": [
+          400.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-5605780578706680918",
+        "bone": "point2_28_touch",
+        "size": [
+          400.0,
+          500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_28_1"
+      ],
+      "random": true,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 30,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_30_touch [Override]",
+      "sourceId": "-7743589877505092694",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "6406916099653931946",
+        "bone": "point2_30_touch",
+        "size": [
+          400.0,
+          800.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "6406916099653931946",
+        "bone": "point2_30_touch",
+        "size": [
+          400.0,
+          800.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_30_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 32,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_32_touch [Override]",
+      "sourceId": "8104004446125921194",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "11178464228250538",
+        "bone": "point2_32_touch",
+        "size": [
+          300.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "11178464228250538",
+        "bone": "point2_32_touch",
+        "size": [
+          300.0,
+          400.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_32_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 33,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_33_touch [Override]",
+      "sourceId": "-424731751955328086",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "8582755268111012778",
+        "bone": "point2_33_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "8582755268111012778",
+        "bone": "point2_33_touch",
+        "size": [
+          300.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_33_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 34,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_34_touch [Override]",
+      "sourceId": "-6930127085299788886",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-3747064849115737174",
+        "bone": "point2_34_touch",
+        "size": [
+          290.0,
+          290.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-3747064849115737174",
+        "bone": "point2_34_touch",
+        "size": [
+          290.0,
+          290.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_34_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 35,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_35_touch [Override]",
+      "sourceId": "9042815505204679594",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "170131621931553706",
+        "bone": "point2_35_touch",
+        "size": [
+          1500.0,
+          1500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "170131621931553706",
+        "bone": "point2_35_touch",
+        "size": [
+          1500.0,
+          1500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_35_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 36,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_36_touch [Override]",
+      "sourceId": "5264383753477723050",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "5590908402442802090",
+        "bone": "point2_36_touch",
+        "size": [
+          1700.0,
+          1000.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "5590908402442802090",
+        "bone": "point2_36_touch",
+        "size": [
+          1700.0,
+          1000.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_36_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 37,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_37_touch [Override]",
+      "sourceId": "8436957096247595946",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "5990970217737196458",
+        "bone": "point2_37_touch",
+        "size": [
+          300.0,
+          750.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "5990970217737196458",
+        "bone": "point2_37_touch",
+        "size": [
+          300.0,
+          750.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_37_1",
+        "mix2_37_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 38,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_38_touch [Override]",
+      "sourceId": "3410349046932870058",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "4500906778361631658",
+        "bone": "point2_38_touch",
+        "size": [
+          500.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "4500906778361631658",
+        "bone": "point2_38_touch",
+        "size": [
+          500.0,
+          300.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_38_1",
+        "mix2_38_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 2,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 29,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_29_touch [Override]",
+      "sourceId": "-3021349781721476182",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "-8925570999249562710",
+        "bone": "point2_29_touch",
+        "size": [
+          4500.0,
+          4500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "-8925570999249562710",
+        "bone": "point2_29_touch",
+        "size": [
+          4500.0,
+          4500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_29_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    },
+    {
+      "id": 31,
+      "group": 2,
+      "tool": 0,
+      "name": "point2_31_touch [Override]",
+      "sourceId": "1671789076764464042",
+      "initiallyActive": true,
+      "action": 0,
+      "shape": 0,
+      "zone": {
+        "rect": "1101847667888985002",
+        "bone": "point2_31_touch",
+        "size": [
+          4500.0,
+          4500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 1.0,
+        "override": false
+      },
+      "dragBone": {
+        "rect": "1101847667888985002",
+        "bone": "point2_31_touch",
+        "size": [
+          4500.0,
+          4500.0
+        ],
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "chain": [],
+        "radius": 0,
+        "override": false
+      },
+      "destinations": [],
+      "destinationCount": 0,
+      "reactions": [
+        "mix2_31_1"
+      ],
+      "random": false,
+      "motions": [],
+      "stop": "",
+      "advance": false,
+      "forceIdle": false,
+      "clicks": 0,
+      "clickReset": 1.0,
+      "hold": {
+        "action": 0,
+        "threshold": 0.0,
+        "loop": [],
+        "fail": [],
+        "success": []
+      }
+    }
+  ]
+}

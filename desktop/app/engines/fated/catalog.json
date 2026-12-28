@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "models": [
+    {
+      "id": "dating1",
+      "name": "互动角色 01",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating1.prefab",
+      "dir": "Illust_dating1/",
+      "skel": "illust_dating1.skel",
+      "atlas": "illust_dating1.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 68,
+      "pages": 5,
+      "frame": {
+        "minX": -1675.0,
+        "minY": -1900.0,
+        "maxX": 1675.0,
+        "maxY": 1900.0
+      },
+      "reviewedFrames": {
+        "0": {
+          "idle1": {
+            "minX": -1578.2159,
+            "minY": -1900,
+            "maxX": 1675,
+            "maxY": 1900
+          }
+        }
+      },
+      "thumbnail": "fated/reviewed-edges-20261121/dating1.webp"
+    },
+    {
+      "id": "dating2",
+      "name": "互动角色 02",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating2.prefab",
+      "dir": "Illust_dating2/",
+      "skel": "illust_dating2.skel",
+      "atlas": "illust_dating2.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 60,
+      "pages": 8,
+      "frame": {
+        "minX": -2130.0,
+        "minY": -1565.0,
+        "maxX": 2130.0,
+        "maxY": 1565.0
+      }
+    },
+    {
+      "id": "dating3",
+      "name": "互动角色 03",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating3.prefab",
+      "dir": "Illust_dating3/",
+      "skel": "illust_dating3.skel",
+      "atlas": "illust_dating3.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 39,
+      "pages": 8,
+      "frame": {
+        "minX": -1212.5,
+        "minY": -1432.5,
+        "maxX": 1212.5,
+        "maxY": 1432.5
+      },
+      "reviewedFrames": {
+        "0": {
+          "idle1": {
+            "minX": -1166.7421,
+            "minY": -1393.6086,
+            "maxX": 1162.1122,
+            "maxY": 1393.6086
+          }
+        },
+        "1": {
+          "idle2": {
+            "minX": -1166.7421,
+            "minY": -1393.6086,
+            "maxX": 1162.1122,
+            "maxY": 1393.6086
+          }
+        }
+      },
+      "thumbnail": "fated/reviewed-edges-20261121/dating3.webp"
+    },
+    {
+      "id": "dating4",
+      "name": "互动角色 04",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating4.prefab",
+      "dir": "Illust_dating4/",
+      "skel": "illust_dating4.skel",
+      "atlas": "illust_dating4.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 58,
+      "pages": 6,
+      "frame": {
+        "minX": -1525.0,
+        "minY": -1550.0,
+        "maxX": 1525.0,
+        "maxY": 1550.0
+      },
+      "reviewedFrames": {
+        "0": {
+          "idle1": {
+            "minX": -1482.8701,
+            "minY": -1502.9089,
+            "maxX": 1492.8895,
+            "maxY": 1497.8992
+          }
+        },
+        "1": {
+          "idle2": {
+            "minX": -1482.8701,
+            "minY": -1502.9089,
+            "maxX": 1492.8895,
+            "maxY": 1497.8992
+          }
+        }
+      },
+      "thumbnail": "fated/reviewed-edges-20261121/dating4.webp"
+    },
+    {
+      "id": "dating5",
+      "name": "互动角色 05",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating5.prefab",
+      "dir": "Illust_dating5/",
+      "skel": "illust_dating5.skel",
+      "atlas": "illust_dating5.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 50,
+      "pages": 7,
+      "frame": {
+        "minX": -1525.0,
+        "minY": -1550.0,
+        "maxX": 1525.0,
+        "maxY": 1550.0
+      }
+    },
+    {
+      "id": "dating6",
+      "name": "互动角色 06",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating6.prefab",
+      "dir": "Illust_dating6/",
+      "skel": "illust_dating6.skel",
+      "atlas": "illust_dating6.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 6,
+      "points": 49,
+      "pages": 9,
+      "frame": {
+        "minX": -1750.0,
+        "minY": -2500.0,
+        "maxX": 1750.0,
+        "maxY": 2500.0
+      },
+      "displayFrame": {
+        "minX": -1675,
+        "minY": -2500,
+        "maxX": 1720,
+        "maxY": 2500
+      },
+      "thumbnail": "fated/reviewed-edges-20261127/dating6.webp"
+    },
+    {
+      "id": "dating7",
+      "uncropped": true,
+      "thumbnail": "fated/framing-20261126/c8dc9abdb5b16add.webp",
+      "name": "互动角色 07",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating7.prefab",
+      "dir": "Illust_dating7/",
+      "skel": "illust_dating7.skel",
+      "atlas": "illust_dating7.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 63,
+      "pages": 14,
+      "displayFrame": {
+        "minX": -1780,
+        "minY": -1052,
+        "maxX": 1752,
+        "maxY": 1400
+      },
+      "originalFrame": {
+        "minX": -7040,
+        "minY": -2610,
+        "maxX": 2330,
+        "maxY": 2050
+      },
+      "frame": {
+        "minX": -900.0,
+        "minY": -1000.0,
+        "maxX": 900.0,
+        "maxY": 1000.0
+      }
+    },
+    {
+      "id": "dating8",
+      "name": "互动角色 08",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating8.prefab",
+      "dir": "Illust_dating8/",
+      "skel": "illust_dating8.skel",
+      "atlas": "illust_dating8.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 62,
+      "pages": 6,
+      "frame": {
+        "minX": -2400.0,
+        "minY": -2250.0,
+        "maxX": 2400.0,
+        "maxY": 2250.0
+      },
+      "reviewedFrames": {
+        "0": {
+          "idle1": {
+            "minX": -2312.5404,
+            "minY": -2087.1041,
+            "maxX": 2319.8125,
+            "maxY": 2058.0155
+          }
+        },
+        "1": {
+          "idle2": {
+            "minX": -2312.5404,
+            "minY": -2087.1041,
+            "maxX": 2319.8125,
+            "maxY": 2058.0155
+          }
+        },
+        "2": {
+          "idle3": {
+            "minX": -2312.5404,
+            "minY": -2087.1041,
+            "maxX": 2319.8125,
+            "maxY": 2058.0155
+          }
+        }
+      },
+      "thumbnail": "fated/reviewed-edges-20261121/dating8.webp"
+    },
+    {
+      "id": "dating9",
+      "name": "互动角色 09",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating9.prefab",
+      "dir": "Illust_dating9/",
+      "skel": "illust_dating9.skel",
+      "atlas": "illust_dating9.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 77,
+      "pages": 13,
+      "frame": {
+        "minX": -1425.0,
+        "minY": -1750.0,
+        "maxX": 1425.0,
+        "maxY": 1750.0
+      },
+      "thumbnail": "fated/dating9.webp"
+    },
+    {
+      "id": "dating10",
+      "name": "互动角色 10",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating10.prefab",
+      "dir": "Illust_dating10/",
+      "skel": "illust_dating10.skel",
+      "atlas": "illust_dating10.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 58,
+      "pages": 8,
+      "frame": {
+        "minX": -1500.0,
+        "minY": -2000.0,
+        "maxX": 1500.0,
+        "maxY": 2000.0
+      },
+      "reviewedFrames": {
+        "0": {
+          "idle1": {
+            "minX": -1415.6432,
+            "minY": -2000,
+            "maxX": 1500,
+            "maxY": 2000
+          }
+        },
+        "1": {
+          "idle2": {
+            "minX": -1415.6432,
+            "minY": -2000,
+            "maxX": 1500,
+            "maxY": 2000
+          }
+        },
+        "2": {
+          "idle3": {
+            "minX": -1415.6432,
+            "minY": -2000,
+            "maxX": 1500,
+            "maxY": 2000
+          }
+        }
+      },
+      "thumbnail": "fated/reviewed-edges-20261121/dating10.webp"
+    },
+    {
+      "id": "dating11",
+      "name": "互动角色 11",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating11.prefab",
+      "dir": "Illust_dating11/",
+      "skel": "illust_dating11.skel",
+      "atlas": "illust_dating11.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 4,
+      "points": 61,
+      "pages": 7,
+      "frame": {
+        "minX": -2000.0,
+        "minY": -2250.0,
+        "maxX": 2000.0,
+        "maxY": 2250.0
+      },
+      "thumbnail": "fated/dating11.webp"
+    },
+    {
+      "id": "dating12",
+      "name": "互动角色 12",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating12.prefab",
+      "dir": "Illust_dating12/",
+      "skel": "illust_dating12.skel",
+      "atlas": "illust_dating12.atlas",
+      "spineVersion": "4.2.43",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 87,
+      "pages": 8,
+      "frame": {
+        "minX": -1750.0,
+        "minY": -1850.0,
+        "maxX": 1750.0,
+        "maxY": 1850.0
+      },
+      "reviewedFrames": {
+        "1": {
+          "idle2": {
+            "minX": -1750,
+            "minY": -1850,
+            "maxX": 1750,
+            "maxY": 1828
+          }
+        },
+        "2": {
+          "idle3": {
+            "minX": -1750,
+            "minY": -1850,
+            "maxX": 1750,
+            "maxY": 1828
+          }
+        }
+      },
+      "thumbnail": "fated/dating12.webp"
+    },
+    {
+      "id": "dating13",
+      "name": "互动角色 13",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating13.prefab",
+      "dir": "Illust_dating13/",
+      "skel": "illust_dating13.skel",
+      "atlas": "illust_dating13.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 52,
+      "pages": 6,
+      "frame": {
+        "minX": -2000.0,
+        "minY": -1500.0,
+        "maxX": 2000.0,
+        "maxY": 1500.0
+      },
+      "thumbnail": "fated/dating13.webp"
+    },
+    {
+      "id": "dating14",
+      "name": "互动角色 14",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating14.prefab",
+      "dir": "Illust_dating14/",
+      "skel": "illust_dating14.skel",
+      "atlas": "illust_dating14.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 132,
+      "pages": 11,
+      "frame": {
+        "minX": -4000.0,
+        "minY": -2800.0,
+        "maxX": 4000.0,
+        "maxY": 2800.0
+      },
+      "displayFrame": {
+        "minX": -4000,
+        "minY": -2800,
+        "maxX": 4000,
+        "maxY": 1630
+      },
+      "thumbnail": "fated/dating14.webp"
+    },
+    {
+      "id": "dating15",
+      "name": "互动角色 15",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating15.prefab",
+      "dir": "Illust_dating15/",
+      "skel": "illust_dating15.skel",
+      "atlas": "illust_dating15.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 68,
+      "pages": 7,
+      "frame": {
+        "minX": -1500.0,
+        "minY": -1300.0,
+        "maxX": 1500.0,
+        "maxY": 1300.0
+      },
+      "displayFrame": {
+        "minX": -1500,
+        "minY": -1275,
+        "maxX": 1500,
+        "maxY": 1300
+      },
+      "thumbnail": "fated/dating15.webp"
+    },
+    {
+      "id": "dating16",
+      "name": "互动角色 16",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating16.prefab",
+      "dir": "Illust_dating16/",
+      "skel": "illust_dating16.skel",
+      "atlas": "illust_dating16.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 119,
+      "pages": 8,
+      "frame": {
+        "minX": -1500.0,
+        "minY": -1500.0,
+        "maxX": 1500.0,
+        "maxY": 1500.0
+      },
+      "groupFrames": {
+        "1": {
+          "frame": {
+            "minX": -1190,
+            "minY": -1260,
+            "maxX": 1190,
+            "maxY": 1120
+          },
+          "fullFrameClips": [
+            "motion1_15",
+            "motion1_16",
+            "motion1_17"
+          ]
+        }
+      },
+      "thumbnail": "fated/dating16.webp"
+    },
+    {
+      "id": "dating17",
+      "name": "互动角色 17",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating17.prefab",
+      "dir": "Illust_dating17/",
+      "skel": "illust_dating17.skel",
+      "atlas": "illust_dating17.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 62,
+      "pages": 8,
+      "frame": {
+        "minX": -2000.0,
+        "minY": -2250.0,
+        "maxX": 2000.0,
+        "maxY": 2250.0
+      },
+      "displayFrame": {
+        "minX": -2000,
+        "minY": -1300,
+        "maxX": 2000,
+        "maxY": 1500
+      },
+      "thumbnail": "fated/dating17.webp"
+    },
+    {
+      "id": "dating18",
+      "name": "互动角色 18",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating18.prefab",
+      "dir": "Illust_dating18/",
+      "skel": "illust_dating18.skel",
+      "atlas": "illust_dating18.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 7,
+      "points": 92,
+      "pages": 11,
+      "frame": {
+        "minX": -2000.0,
+        "minY": -2750.0,
+        "maxX": 2000.0,
+        "maxY": 2750.0
+      },
+      "displayFrame": {
+        "minX": -1970,
+        "minY": -2750,
+        "maxX": 1890,
+        "maxY": 2195
+      },
+      "thumbnail": "fated/reviewed-edges-20261127/dating18.webp"
+    },
+    {
+      "id": "dating19",
+      "name": "互动角色 19",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating19.prefab",
+      "dir": "Illust_dating19/",
+      "skel": "illust_dating19.skel",
+      "atlas": "illust_dating19.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 58,
+      "pages": 8,
+      "frame": {
+        "minX": -2000.0,
+        "minY": -2000.0,
+        "maxX": 2000.0,
+        "maxY": 2000.0
+      },
+      "thumbnail": "fated/dating19.webp"
+    },
+    {
+      "id": "dating20",
+      "name": "互动角色 20",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating20.prefab",
+      "dir": "Illust_dating20/",
+      "skel": "illust_dating20.skel",
+      "atlas": "illust_dating20.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 7,
+      "points": 83,
+      "pages": 8,
+      "frame": {
+        "minX": -1500.0,
+        "minY": -1500.0,
+        "maxX": 1500.0,
+        "maxY": 1500.0
+      },
+      "displayFrame": {
+        "minX": -1500,
+        "minY": -1500,
+        "maxX": 1500,
+        "maxY": 1250
+      },
+      "thumbnail": "fated/dating20.webp"
+    },
+    {
+      "id": "dating21",
+      "name": "互动角色 21",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating21.prefab",
+      "dir": "Illust_dating21/",
+      "skel": "illust_dating21.skel",
+      "atlas": "illust_dating21.atlas",
+      "spineVersion": "4.2.43",
+      "previewAnimation": "idle1",
+      "groups": 3,
+      "points": 54,
+      "pages": 10,
+      "frame": {
+        "minX": -2000.0,
+        "minY": -1750.0,
+        "maxX": 2000.0,
+        "maxY": 1750.0
+      },
+      "reviewedFrames": {
+        "0": {
+          "idle1": {
+            "minX": -2000,
+            "minY": -1750,
+            "maxX": 2000,
+            "maxY": 1447.9638
+          },
+          "loop": {
+            "minX": -2000,
+            "minY": -1750,
+            "maxX": 2000,
+            "maxY": 1440
+          }
+        },
+        "1": {
+          "idle2": {
+            "minX": -2000,
+            "minY": -1750,
+            "maxX": 2000,
+            "maxY": 1440
+          },
+          "loop": {
+            "minX": -2000,
+            "minY": -1750,
+            "maxX": 2000,
+            "maxY": 1440
+          }
+        },
+        "2": {
+          "idle3": {
+            "minX": -2000,
+            "minY": -1750,
+            "maxX": 2000,
+            "maxY": 1440
+          },
+          "loop": {
+            "minX": -2000,
+            "minY": -1750,
+            "maxX": 2000,
+            "maxY": 1440
+          }
+        }
+      },
+      "thumbnail": "fated/reviewed-edges-20261121/dating21.webp"
+    },
+    {
+      "id": "dating22",
+      "name": "互动角色 22",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating22.prefab",
+      "dir": "Illust_dating22/",
+      "skel": "illust_dating22_1.skel",
+      "atlas": "illust_dating22_1.atlas",
+      "spineVersion": "4.1.11",
+      "previewAnimation": "idle1",
+      "groups": 2,
+      "points": 50,
+      "pages": 4,
+      "frame": {
+        "minX": -1700.0,
+        "minY": -1700.0,
+        "maxX": 1700.0,
+        "maxY": 1700.0
+      },
+      "groupAssets": {
+        "1": {
+          "skel": "illust_dating22_1.skel",
+          "atlas": "illust_dating22_1.atlas",
+          "spineVersion": "4.1.11",
+          "frame": {
+            "minX": -1700.0,
+            "minY": -1700.0,
+            "maxX": 1700.0,
+            "maxY": 1700.0
+          }
+        },
+        "2": {
+          "skel": "illust_dating22_2.skel",
+          "atlas": "illust_dating22_2.atlas",
+          "spineVersion": "4.1.11",
+          "frame": {
+            "minX": -1700.0,
+            "minY": -1700.0,
+            "maxX": 1700.0,
+            "maxY": 1700.0
+          }
+        }
+      },
+      "thumbnail": "fated/dating22.webp"
+    },
+    {
+      "id": "dating23",
+      "name": "互动角色 23",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating23.prefab",
+      "dir": "Illust_dating23/",
+      "skel": "illust_dating23_1.skel",
+      "atlas": "illust_dating23_1.atlas",
+      "spineVersion": "4.2.43",
+      "previewAnimation": "idle1",
+      "groups": 4,
+      "points": 80,
+      "pages": 3,
+      "frame": {
+        "minX": -1500.0,
+        "minY": -1500.0,
+        "maxX": 1500.0,
+        "maxY": 1500.0
+      },
+      "groupAssets": {
+        "1": {
+          "skel": "illust_dating23_1.skel",
+          "atlas": "illust_dating23_1.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "2": {
+          "skel": "illust_dating23_1.skel",
+          "atlas": "illust_dating23_1.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "3": {
+          "skel": "illust_dating23_2.skel",
+          "atlas": "illust_dating23_2.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "4": {
+          "skel": "illust_dating23_2.skel",
+          "atlas": "illust_dating23_2.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        }
+      },
+      "thumbnail": "fated/dating23.webp"
+    },
+    {
+      "id": "dating24",
+      "name": "互动角色 24",
+      "prefab": "Assets/AddressableResources/BundleCommon/Char/Datingillust/Illust_dating24.prefab",
+      "dir": "Illust_dating24/",
+      "skel": "illust_dating24_1.skel",
+      "atlas": "illust_dating24_1.atlas",
+      "spineVersion": "4.2.43",
+      "previewAnimation": "idle1",
+      "groups": 5,
+      "points": 64,
+      "pages": 4,
+      "frame": {
+        "minX": -1500.0,
+        "minY": -1500.0,
+        "maxX": 1500.0,
+        "maxY": 1500.0
+      },
+      "groupAssets": {
+        "1": {
+          "skel": "illust_dating24_1.skel",
+          "atlas": "illust_dating24_1.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "2": {
+          "skel": "illust_dating24_1.skel",
+          "atlas": "illust_dating24_1.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "3": {
+          "skel": "illust_dating24_1.skel",
+          "atlas": "illust_dating24_1.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "4": {
+          "skel": "illust_dating24_1.skel",
+          "atlas": "illust_dating24_1.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        },
+        "5": {
+          "skel": "illust_dating24_2.skel",
+          "atlas": "illust_dating24_2.atlas",
+          "spineVersion": "4.2.43",
+          "frame": {
+            "minX": -1500.0,
+            "minY": -1500.0,
+            "maxX": 1500.0,
+            "maxY": 1500.0
+          }
+        }
+      }
+    }
+  ]
+}

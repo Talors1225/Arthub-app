@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280" width="280" height="280" fill="none" role="img" aria-label="ArtHub Icon">
+  <defs>
+    <linearGradient id="arthub-icon-orange" x1="150" y1="16" x2="60" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7A95E"/>
+      <stop offset="100%" stop-color="#E46E4A"/>
+    </linearGradient>
+    <linearGradient id="arthub-icon-blue" x1="175" y1="42" x2="245" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C46C1"/>
+      <stop offset="100%" stop-color="#1A2B79"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(4, 20)">
+    <path d="M 107.88 22.82 Q 111.00 16.00 118.50 16.00 L 158.50 16.00 Q 166.00 16.00 162.88 22.82 L 74.12 217.18 Q 71.00 224.00 63.50 224.00 L 23.50 224.00 Q 16.00 224.00 19.12 217.18 Z" fill="url(#arthub-icon-orange)"/>
+    <path d="M 169.26 47.90 Q 172.00 42.00 174.72 47.90 L 252.86 217.19 Q 256.00 224.00 248.50 224.00 L 211.50 224.00 Q 204.00 224.00 200.85 217.20 L 187.94 189.35 Q 185.00 183.00 178.00 183.00 L 115.00 183.00 Q 108.00 183.00 110.80 176.58 L 122.20 150.42 Q 125.00 144.00 132.00 144.00 L 159.50 144.00 Q 165.00 144.00 162.90 138.92 L 148.67 104.47 Q 146.00 98.00 148.95 91.65 Z" fill="url(#arthub-icon-blue)"/>
+  </g>
+</svg>

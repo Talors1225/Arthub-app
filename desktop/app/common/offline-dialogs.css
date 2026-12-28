@@ -1,0 +1,414 @@
+/* Local dialogs share the workspace theme, including user-selected accent colors.
+   The desktop and Android shells inject their own !important sizing rules after
+   index.html. Keep competing geometry in a dedicated, dialog-only cascade layer. */
+dialog:is(#settings, #offline-lib-dialog) {
+  --dialog-gutter: clamp(14px, 4vw, 24px);
+  --dialog-inset: max(10px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  --dialog-height: calc(100dvh - 2 * var(--dialog-inset));
+  --dialog-width: calc(100vw - 2 * max(10px, env(safe-area-inset-left), env(safe-area-inset-right)));
+  --dialog-subtle: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-field));
+  --dialog-danger: #ae343b;
+  --dialog-hit: 38px;
+  --dialog-control: min(230px, 55%);
+  scrollbar-color: var(--ui-edge) transparent;
+}
+html[data-site-theme="dark"] dialog:is(#settings, #offline-lib-dialog) {
+  --dialog-danger: #ff9494;
+}
+@media (pointer: coarse), (max-width: 720px) {
+  dialog:is(#settings, #offline-lib-dialog) { --dialog-hit: 44px; }
+}
+
+@layer offline-dialogs {
+  dialog:is(#settings, #offline-lib-dialog) {
+    border-radius: 14px !important;
+    max-width: var(--dialog-width) !important;
+    max-height: var(--dialog-height) !important;
+    background: var(--ui-panel) !important;
+  }
+  dialog:is(#settings, #offline-lib-dialog)::backdrop {
+    background: rgb(0 0 0 / 62%) !important;
+    backdrop-filter: none !important;
+  }
+  html:not(.solid-tools) body.in-workspace:not(:has(#workspace.in-library)) dialog#settings {
+    background: rgba(23, 23, 23, 0.72) !important;
+    backdrop-filter: blur(24px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(1.2) !important;
+    border-color: rgba(255, 255, 255, 0.14) !important;
+  }
+  html:not(.solid-tools)[data-site-theme="light"] body.in-workspace:not(:has(#workspace.in-library)) dialog#settings {
+    background: rgba(248, 249, 251, 0.78) !important;
+    border-color: rgba(15, 23, 42, 0.14) !important;
+  }
+  html:not(.solid-tools) body.in-workspace:not(:has(#workspace.in-library)) dialog#settings > form > header,
+  html:not(.solid-tools) body.in-workspace:not(:has(#workspace.in-library)) dialog#settings .settings-modal-nav {
+    background: rgba(16, 16, 16, 0.36) !important;
+  }
+  html:not(.solid-tools)[data-site-theme="light"] body.in-workspace:not(:has(#workspace.in-library)) dialog#settings > form > header,
+  html:not(.solid-tools)[data-site-theme="light"] body.in-workspace:not(:has(#workspace.in-library)) dialog#settings .settings-modal-nav {
+    background: rgba(255, 255, 255, 0.44) !important;
+  }
+  html:not(.solid-tools) body.in-workspace:not(:has(#workspace.in-library)) dialog#settings::backdrop {
+    background: rgba(0, 0, 0, 0.28) !important;
+    backdrop-filter: blur(2px) !important;
+  }
+  dialog#settings {
+    width: min(808px, var(--dialog-width)) !important;
+    height: min(588px, var(--dialog-height)) !important;
+  }
+  #settings > form > header {
+    padding: 0 12px 0 var(--dialog-gutter) !important;
+    min-height: 56px !important;
+    background: var(--ui-panel) !important;
+  }
+  #settings header .settings-close-btn {
+    width: var(--dialog-hit) !important;
+    height: var(--dialog-hit) !important;
+  }
+  #settings .settings-modal-body {
+    display: grid !important;
+    grid-template-columns: clamp(146px, 23vw, 176px) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    height: auto !important;
+  }
+  #settings .settings-modal-nav {
+    width: auto !important;
+    flex-direction: column !important;
+    padding: 12px 8px !important;
+    border-right: 1px solid var(--ui-line) !important;
+    border-bottom: 0 !important;
+    gap: 4px !important;
+    overflow: hidden auto !important;
+    touch-action: pan-y !important;
+  }
+  #settings .settings-nav-item {
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 8px !important;
+    padding: 0 10px !important;
+    min-height: 44px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+  }
+  #settings .settings-modal-content {
+    padding: 18px var(--dialog-gutter) 22px !important;
+  }
+  #settings .settings-group legend {
+    color: var(--ui-ink) !important;
+    font-size: 15px !important;
+    margin-bottom: 8px !important;
+  }
+  #settings .settings-group > :is(label, .setting-row) {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    min-height: 48px !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 6px 0 !important;
+    border-bottom: 1px solid var(--ui-line) !important;
+  }
+  #settings .settings-group > :is(label, .setting-row):last-child { border-bottom: 0 !important; }
+  #settings .settings-group > .master-volume {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto var(--dialog-control);
+  }
+  #settings .setting-row .setting-copy,
+  #settings .settings-group > label > span {
+    flex: 1 1 auto !important;
+    width: auto !important;
+  }
+  #settings .settings-modal-content :is(select, .theme-mode-group, .accent-swatches) {
+    width: var(--dialog-control) !important;
+    flex: none !important;
+    max-width: 100% !important;
+  }
+  #settings .settings-modal-content :is(select, .settings-compact-btn, .win-action-btn, .settings-guide-btn, .settings-backup-row button, .offline-about-link) {
+    height: auto !important;
+    min-height: var(--dialog-hit) !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    padding: 6px 9px !important;
+    line-height: 1.4 !important;
+    border-radius: 8px !important;
+  }
+  #settings :is(.settings-help-actions, .offline-about-links, .settings-backup-row, .win-action-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  #settings .win-action-grid:not(:has(#offline-win-lan-btn:not([hidden]))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  #settings :is(#reset-settings, #local-textures-clear, #offline-storage-cleanup, .win-action-danger) {
+    color: var(--dialog-danger) !important;
+    background: var(--ui-field) !important;
+    border-color: var(--ui-edge) !important;
+  }
+  #settings :is(#reset-settings, #local-textures-clear, #offline-storage-cleanup, .win-action-danger):hover {
+    border-color: var(--dialog-danger) !important;
+  }
+  @media (max-width: 600px) {
+    dialog#settings { height: min(708px, var(--dialog-height)) !important; }
+    #settings .settings-modal-body {
+      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-rows: auto minmax(0, 1fr) !important;
+    }
+    #settings .settings-modal-nav {
+      flex-direction: row !important;
+      height: auto !important;
+      padding: 5px 8px !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--ui-line) !important;
+      gap: 2px !important;
+    }
+    #settings .settings-nav-item {
+      flex: 1 1 0 !important;
+      width: auto !important;
+      padding: 0 !important;
+      justify-content: center !important;
+    }
+    #settings .settings-nav-item :is(.settings-nav-icon, .ah-tab-full) { display: none !important; }
+    #settings .settings-nav-item .ah-tab-short { display: inline !important; font-size: 13px !important; }
+    #settings .setting-row.setting-theme {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    #settings .setting-row .theme-mode-group { width: 100% !important; }
+    #settings .settings-modal-content { padding: 12px var(--dialog-gutter) 18px !important; }
+    #settings .settings-modal-content :is(.settings-compact-btn, .settings-backup-row button, .offline-about-link) {
+      padding-inline: 4px !important;
+    }
+  }
+  @media (max-width: 359px) {
+    #settings .settings-group > .master-volume { grid-template-columns: minmax(0, 1fr) auto; gap: 0 !important; }
+    #settings .master-volume input { grid-column: 1 / -1; }
+  }
+  @media (max-height: 440px) {
+    #settings > form > header { min-height: 46px !important; }
+  }
+
+  dialog#offline-lib-dialog { width: min(454px, var(--dialog-width)) !important; }
+  #offline-lib-dialog .lib-dialog-form {
+    max-height: calc(var(--dialog-height) - 2px) !important;
+    overflow: hidden auto !important;
+  }
+  #offline-lib-dialog .lib-swatches {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px !important;
+  }
+  #offline-lib-dialog .lib-swatch {
+    width: 100% !important;
+    height: var(--dialog-hit) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+  }
+}
+
+/* The original handle resizes a viewer drawer, not this centered dialog. */
+#settings > .panel-resize-handle { display: none; }
+#settings:not(:modal) { z-index: 9100; }
+#settings .settings-modal-nav {
+  scrollbar-width: thin;
+  background: color-mix(in srgb, var(--ui-canvas) 55%, var(--ui-panel));
+}
+#settings .settings-nav-item.is-active {
+  background: var(--dialog-subtle);
+  color: var(--ui-accent-text);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 28%, transparent);
+}
+#settings .settings-modal-content {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#settings .settings-group { min-inline-size: 0; overflow-wrap: anywhere; }
+#settings .settings-group > label, #settings .setting-row { color: var(--ui-ink); font-size: 14px; }
+#settings .settings-group .settings-hint, #settings .setting-copy small {
+  color: var(--ui-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+#settings .settings-group .master-volume output { color: var(--ui-accent-text); font-size: 13px; }
+#settings .master-volume input { margin: 0; min-width: 0; min-height: 28px; }
+#settings .settings-group label.setting-toggle { cursor: pointer; }
+#settings label.setting-toggle input[type="checkbox"] {
+  appearance: none;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ui-muted) 35%, var(--ui-field));
+}
+#settings .setting-toggle input[type="checkbox"]::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+#settings label.setting-toggle input:checked { background: var(--ui-accent); }
+#settings .setting-toggle input:checked::before { transform: translateX(16px); background: var(--ui-accent-ink); }
+#settings .theme-mode-option { min-height: calc(var(--dialog-hit) - 8px); text-align: center; }
+#settings .accent-swatches { display: flex; justify-content: space-between; gap: 0; }
+#settings .settings-group label.accent-swatch {
+  width: min(20%, 40px);
+  height: var(--dialog-hit);
+  box-shadow: none;
+  background: transparent;
+}
+#settings .accent-swatch::before, #offline-lib-dialog .lib-swatch::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+#settings .accent-swatch:has(input:checked)::before, #offline-lib-dialog .lib-swatch.is-active::before {
+  box-shadow: 0 0 0 2px var(--ui-panel), 0 0 0 4px var(--swatch);
+}
+#settings .settings-help-actions > button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+
+/* Create / edit library. The save row remains visible with the software keyboard open. */
+#offline-lib-dialog .lib-dialog-form {
+  padding: 0 var(--dialog-gutter);
+  gap: 16px;
+  overscroll-behavior: contain;
+  scroll-padding-bottom: 80px;
+}
+#offline-lib-dialog .lib-dialog-form > * { flex-shrink: 0; }
+#offline-lib-dialog .lib-dialog-title {
+  padding: 18px 0 14px;
+  border-bottom: 1px solid var(--ui-line);
+}
+#offline-lib-dialog .lib-field { gap: 8px; color: var(--ui-ink); font-size: 14px; }
+#offline-lib-dialog .lib-field input[name="libName"] { height: max(42px, var(--dialog-hit)); }
+#offline-lib-dialog .lib-field input[name="libName"]:focus {
+  box-shadow: 0 0 0 3px var(--dialog-subtle);
+}
+#offline-lib-dialog .lib-name-count { float: right; color: var(--ui-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+#offline-lib-dialog .lib-create-hint { color: var(--ui-muted); font-size: 12px; line-height: 1.5; }
+#offline-lib-dialog .lib-icon-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+#offline-lib-dialog .lib-icon-opt {
+  min-width: 0;
+  width: 100%;
+  height: max(40px, var(--dialog-hit));
+  padding: 0;
+}
+#offline-lib-dialog .lib-icon-opt.is-active {
+  color: var(--ui-accent-text);
+  background: var(--dialog-subtle);
+}
+#offline-lib-dialog .lib-icon-upload-btn {
+  grid-column: 1 / -1;
+  height: var(--dialog-hit);
+  justify-content: center;
+  font-size: 13px;
+  color: var(--ui-muted);
+}
+#offline-lib-dialog .lib-icon-picker:has(.lib-icon-preview:not([hidden])) .lib-icon-upload-btn { grid-column: 1 / 5; }
+#offline-lib-dialog .lib-icon-preview {
+  grid-column: 5 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+#offline-lib-dialog .lib-icon-clear {
+  inset: 1px 1px auto auto;
+  opacity: 1;
+  padding: 0;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+}
+#offline-lib-dialog .lib-swatch {
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 8px;
+  transform: none;
+  background: transparent !important;
+}
+#offline-lib-dialog .lib-swatch::before { width: 26px; height: 26px; }
+#offline-lib-dialog .lib-dialog-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--ui-line);
+  background: var(--ui-panel);
+  z-index: 1;
+}
+#offline-lib-dialog .lib-dialog-footer .lib-btn { min-height: var(--dialog-hit); min-width: 92px; }
+@media (max-width: 600px) {
+  #offline-lib-dialog .lib-dialog-footer .lib-btn { flex: 1; }
+  #settings .settings-modal-content { scrollbar-gutter: auto; }
+}
+@media (max-height: 480px) {
+  #offline-lib-dialog .lib-dialog-title { padding: 10px 0; }
+  #offline-lib-dialog .lib-dialog-footer { padding: 8px 0; }
+  #offline-lib-dialog .lib-dialog-form { gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #settings .setting-toggle input::before { transition: transform 140ms; }
+  #settings .setting-toggle input { transition: background-color 140ms; }
+}
+
+@layer offline-dialogs {
+  html body dialog#settings {
+    & > form > header h2 {font-size:18px!important;line-height:24px!important;font-weight:600!important}
+    & .settings-group legend {font-size:16px!important;line-height:24px!important;margin-bottom:8px!important}
+    & .settings-modal-content :is(.setting-copy, .settings-group > label > span, .win-action-btn, select, .settings-compact-btn, .settings-guide-btn, .settings-backup-row button) {
+      font-size:14px!important;line-height:20px!important;
+    }
+    & .settings-group .setting-copy small {font-size:12px!important;line-height:16px!important}
+    @media (min-width:721px) and (pointer:fine) {
+      width:min(760px,var(--dialog-width))!important;
+      height:min(456px,var(--dialog-height))!important;
+      --dialog-hit:40px;
+      & .settings-modal-content {padding:20px 24px!important}
+      & .settings-modal-body {grid-template-columns:168px minmax(0,1fr)!important}
+      & .win-action-grid {gap:12px!important;margin-top:16px!important}
+    }
+    @media (max-height:440px) {
+      & .settings-modal-content {padding-block:12px!important}
+      & .settings-group > :is(label,.setting-row) {padding-block:4px!important}
+    }
+  }
+}
+
+@layer offline-dialogs {
+  @media (max-width:359px) {
+    html body dialog#settings .settings-modal-content .settings-group select {font-size:13px!important;padding-inline:6px!important}
+  }
+}
+
+@layer offline-dialogs {
+  #settings .quality-defaults {
+    display:grid;gap:8px;margin:4px 0 12px;
+    & > label {
+      display:grid!important;grid-template-columns:16px minmax(0,1fr)!important;gap:10px!important;
+      align-items:center!important;cursor:pointer;padding:11px 12px!important;
+      border-radius:8px!important;border:1px solid var(--action-line)!important;
+      background:var(--action-face)!important;min-height:var(--dialog-hit)!important;
+      & > input {appearance:auto!important;width:15px!important;height:15px!important;margin:0!important;accent-color:var(--ui-accent)}
+      & > span {display:grid;min-width:0;width:auto!important;gap:3px;color:var(--ui-ink)!important;text-align:left;font:500 14px/20px system-ui}
+      & small {font:400 12px/17px system-ui;color:var(--ui-muted);text-wrap:pretty}
+      &:has(input:checked) {
+        background:var(--action-soft)!important;border-color:var(--action-border)!important;
+        & strong {color:var(--ui-accent-text)}
+      }
+      &:focus-within {outline:2px solid var(--ui-accent);outline-offset:1px}
+      @media (hover:hover) {&:not(:has(input:checked)):hover {background:var(--action-hover)!important}}
+    }
+  }
+  @media (max-height:480px) {
+    #settings .quality-defaults {gap:6px;margin-bottom:6px}
+    #settings .quality-defaults > label {padding-block:7px!important}
+  }
+}

@@ -1,0 +1,926 @@
+<!doctype html>
+<html data-site-ui="1" lang="zh-CN" data-accent="gold" data-gav-ui="clean">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../common/offline-actions.css?v=20261227-20">
+<script src="../common/workspace-entry.js?v=20261227-align1" data-game="pack-viewer"></script>
+<meta name="color-scheme" content="light dark">
+<script>
+  (() => {
+    let scheme = 'dark';
+    try { scheme = localStorage.getItem('color-scheme') || (localStorage.getItem('arthub.theme-system') === '1' ? null : 'dark'); } catch {}
+    if (scheme !== 'light' && scheme !== 'dark') return;
+    document.documentElement.dataset.siteTheme = scheme;
+    document.querySelector('meta[name="color-scheme"]').content = scheme;
+  })();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>本地资源库 · ArtHub</title>
+<link rel="stylesheet" href="../common/kit.css?v=20261227-align1">
+<link rel="stylesheet" href="../common/stage-ui.css?v=20261128-picture-crop">
+<link rel="stylesheet" href="../common/library-ui.css?v=20261104-unified-final">
+<link rel="stylesheet" href="../common/visual.css?v=20261127-navigation">
+<link rel="stylesheet" href="../common/interaction-viewer-shell.css?v=20261227-ui163">
+<link rel="stylesheet" href="../common/interaction-hint-modes.css?v=20261227-align1">
+<link rel="stylesheet" href="../common/site-ui.css?v=20261227-align1">
+<link rel="stylesheet" href="pack-viewer.css?v=20261227-align1">
+<style id="arthub-pack-audio-only">
+  /* 资源包 = 完整内容（模型/贴图/音频随包自动识别匹配）。
+     不再提供任何单独的「音频/语音导入」入口：一键导入语音、批量语音弹窗、单角色语音弹窗、
+     语音文件夹/文件上传、拖拽区、语音角标按钮全部隐藏，避免把资源包拆成两份来用。 */
+  #btnBatchVoice,
+  #batchVoiceDialog,
+  #voiceDialog,
+  #btnVoiceImportFiles,
+  #btnVoiceImportFolder,
+  #btnVoiceConfig,
+  #voicePanelFileInput,
+  #voicePanelFolderInput,
+  #voiceDlgFileInput,
+  #voiceDlgFolderInput,
+  #batchVoiceFileInput,
+  #batchVoiceFolderInput,
+  #btnDlgPickVoiceFiles,
+  #btnDlgPickVoiceFolder,
+  #voiceDlgDropzone,
+  #voiceDlgAdvanced,
+  .pack-card-voice { display: none !important; }
+
+  /* ---------- 目录编辑模式（与首页编辑类似：排序 / 移除 / 移动 / 手动生成缩略图） ---------- */
+  .pack-title-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  #btnCatalogEdit.is-active { background: var(--ui-selected, rgba(255,255,255,.12)); color: #ffb15c; }
+  .catalog-edit-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    margin: 0 0 12px; padding: 10px 14px; border-radius: 12px;
+    border: 1px solid rgba(255, 177, 92, .32);
+    background: rgba(255, 177, 92, .06);
+    flex-wrap: wrap; row-gap: 10px;
+  }
+  .catalog-edit-bar[hidden] { display: none !important; }
+  .catalog-edit-info { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+  .catalog-edit-bar .edit-count {
+    font-size: 13px; line-height: 32px; color: #c9d1d9; white-space: nowrap;
+  }
+  .catalog-edit-actions {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; row-gap: 8px;
+    margin-left: auto;
+  }
+  .edit-btn-group {
+    display: flex; align-items: center; gap: 6px;
+    padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .09);
+  }
+  .edit-btn-group:first-of-type { padding-left: 0; border-left: 0; }
+  .catalog-edit-actions .pv-btn {
+    height: 32px; min-height: 32px; padding: 0 12px; font-size: 12px; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .catalog-edit-actions .pv-btn-ghost { color: #9aa1ad; }
+  .edit-select {
+    height: 32px; min-height: 32px; min-width: 120px; max-width: 168px;
+    border-radius: 8px; border: 1px solid rgba(255, 255, 255, .14);
+    background: #14161c; color: inherit; padding: 0 10px; font-size: 12px;
+    flex: 0 0 auto;
+  }
+  .catalog-edit-actions .pv-btn-primary { padding: 0 16px; }
+  @media (max-width: 760px) {
+    .catalog-edit-actions { margin-left: 0; width: 100%; }
+    .catalog-edit-actions .pv-btn { flex: 1 1 auto; }
+    .edit-btn-group { flex: 1 1 auto; border-left: 0; padding-left: 0; }
+    .edit-select { max-width: none; flex: 1 1 120px; }
+  }
+  .pack-card.is-editing { cursor: pointer; }
+  .pack-card.is-selected { outline: 2px solid #ffb15c; outline-offset: 2px; }
+  .pack-card.is-selected .pack-card-name { color: #ffcf9a; }
+  .pack-card.is-moved .pack-card-name::after {
+    content: ' · 已移动'; font-size: 10px; color: #ffb15c; opacity: .9;
+  }
+
+  /* ===== 手机端资源目录：标题/工具栏分行，导入资源保持在最右 ===== */
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-head {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 10px !important;
+    }
+    .pack-head-left { width: 100% !important; }
+    .pack-title-box {
+      width: 100% !important;
+      flex-wrap: wrap !important;
+      row-gap: 4px !important;
+    }
+    .pack-title-box h1 {
+      min-width: 0;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pack-head-right {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto auto !important;
+      gap: 8px !important;
+      align-items: center !important;
+      width: 100% !important;
+    }
+    .pack-head-right .pv-search-wrap {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+    }
+    .pack-head-right #modSearch { width: 100% !important; }
+    .pack-head-right #packSort {
+      grid-column: 1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .pack-head-right #btnRescan { grid-column: 2 !important; }
+    .pack-head-right #btnImportMore {
+      grid-column: 3 !important;
+      justify-self: end !important;
+      white-space: nowrap;
+    }
+    .pack-head-right > .pv-btn:not(#btnImportMore):not(#btnRescan):not(#btnSearchToggle) { display: none !important; }
+    .pack-head-right #btnCatalogEdit { display: inline-flex !important; }
+    .pack-title-box #btnCatalogEdit { margin-left: auto; }
+  }
+  /* ===== 手机资源目录：去掉标题栏下的分隔线；编辑栏统一 3 列网格 ===== */
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-head {
+      border-bottom: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    .catalog-edit-bar {
+      padding: 10px 10px 12px !important;
+      gap: 9px !important;
+      border-radius: 12px !important;
+    }
+    .catalog-edit-bar .catalog-edit-info { width: 100% !important; }
+    .catalog-edit-bar .edit-count {
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+    }
+    .catalog-edit-actions {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 8px !important;
+      width: 100% !important;
+      margin-left: 0 !important;
+    }
+    .catalog-edit-actions .edit-btn-group { display: contents !important; }
+    .catalog-edit-actions .pv-btn {
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 36px !important;
+      min-height: 36px !important;
+      padding: 0 5px !important;
+      font-size: 12px !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .catalog-edit-actions .edit-select {
+      grid-column: span 2 !important;
+      width: 100% !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      height: 36px !important;
+      box-sizing: border-box !important;
+    }
+    .catalog-edit-actions #catalogEditDone { grid-column: auto !important; }
+  }  /* ===== 目录选择模式：仿访达/Files 的简洁选择条 ===== */
+  .catalog-select-bar {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 70;
+    display: flex; align-items: center; gap: 10px;
+    max-width: min(920px, calc(100vw - 20px));
+    padding: 8px 10px; border-radius: 18px;
+    background: rgba(28, 28, 30, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  }
+  .catalog-select-bar[hidden] { display: none !important; }
+  .csb-info { min-width: 0; padding: 0 6px; font-size: 12.5px; color: #a1a1a6; white-space: nowrap; }
+  .csb-actions { display: flex; align-items: center; gap: 2px; }
+  .csb-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; min-width: 54px; height: 48px; padding: 4px 7px;
+    border: 0; border-radius: 11px; background: transparent; color: #e5e5ea;
+    font: inherit; font-size: 10.5px; line-height: 1; cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+  }
+  .csb-btn svg { width: 20px; height: 20px; display: block; }
+  .csb-btn:hover { background: rgba(255, 255, 255, 0.08); }
+  .csb-btn:disabled { opacity: 0.32; pointer-events: none; }
+  .csb-btn.is-danger { color: #ff6961; }
+  .csb-btn.is-danger:hover { background: rgba(255, 69, 58, 0.14); }
+  .pack-card.is-selected { outline: 2px solid #0a84ff; outline-offset: 2px; }
+  .pack-card.is-selected .pack-card-thumb { position: relative; }
+  .pack-card.is-selected .pack-card-thumb::after {
+    content: '✓'; position: absolute; top: 8px; left: 8px; width: 22px; height: 22px;
+    border-radius: 50%; background: #0a84ff; color: #fff;
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .pack-card.is-editing .pack-card-tools { display: none !important; }
+  .catalog-move-sheet {
+    position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center;
+    padding: 16px; background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .catalog-move-sheet[hidden] { display: none !important; }
+  .catalog-move-card {
+    width: min(420px, 100%); max-height: 72vh; overflow: auto; padding: 16px;
+    border-radius: 20px; background: #1c1c1e; border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55); color: #f2f2f7;
+  }
+  .catalog-move-card h3 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
+  .catalog-move-list { display: grid; gap: 4px; }
+  .catalog-move-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 46px; padding: 0 12px; border: 0; border-radius: 11px;
+    background: transparent; color: #f2f2f7; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer;
+  }
+  .catalog-move-item:hover { background: rgba(255, 255, 255, 0.07); }
+  .catalog-move-item small { color: #8e8e93; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .catalog-move-empty { margin: 8px 2px 14px; color: #8e8e93; font-size: 13px; }
+  .catalog-move-cancel {
+    width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08); color: #0a84ff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .catalog-select-bar {
+      left: 8px; right: 8px; transform: none; bottom: calc(10px + env(safe-area-inset-bottom));
+      width: auto; max-width: none; padding: 6px; border-radius: 15px; gap: 4px;
+    }
+    .csb-info { display: none; }
+    .csb-actions { width: 100%; justify-content: space-between; gap: 0; }
+    .csb-btn { flex: 1 1 0; min-width: 0; height: 46px; padding: 4px 2px; font-size: 10px; }
+    .csb-btn svg { width: 19px; height: 19px; }
+    .catalog-move-sheet { padding: 10px; }
+    .catalog-move-card { border-radius: 18px; }
+  }
+  .pack-library.is-selecting #modList { padding-bottom: 92px; }
+  .pack-card.is-selected .pack-card-thumb::after { z-index: 3; }
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-library.is-selecting #modList { padding-bottom: 84px; }
+  }
+
+  /* ===== 手机资源目录：搜索折叠成图标、排序与导入合理排布 ===== */
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-head-right {
+      grid-template-columns: auto minmax(150px, 200px) minmax(0, 1fr) auto !important;
+      grid-template-areas: "search sort gap import" !important;
+      align-items: center !important;
+    }
+    .pack-head-right #btnSearchToggle {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      grid-area: search !important;
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      padding: 0 !important;
+      border-radius: 10px !important;
+      border: 1px solid var(--pv-border) !important;
+      background: var(--pv-surface2) !important;
+      color: var(--pv-text) !important;
+    }
+    .pack-head-right #btnSearchToggle svg { width: 18px !important; height: 18px !important; }
+    .pack-head-right .pv-search-wrap { display: none !important; }
+    .pack-head-right.search-open {
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      grid-template-areas: "search import" "sort import" !important;
+      row-gap: 8px !important;
+    }
+    .pack-head-right.search-open #btnSearchToggle { display: none !important; }
+    .pack-head-right.search-open .pv-search-wrap {
+      display: flex !important;
+      grid-area: search !important;
+      position: relative !important;
+      width: 100% !important;
+    }
+    .pv-search-close {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--pv-muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .pv-search-close:hover { background: rgba(255,255,255,.08); }
+    .pack-head-right #modSearch { padding-right: 38px !important; }
+    .pack-head-right #packSort {
+      grid-area: sort !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+    .pack-head-right.search-open #packSort { grid-area: sort !important; }
+    .pack-head-right #btnImportMore {
+      grid-area: import !important;
+      align-self: stretch !important;
+      white-space: nowrap !important;
+    }
+    .pack-head-right #btnRescan { display: none !important; }
+    .pack-head-right.search-open #btnImportMore { align-self: end !important; }
+  }
+
+  /* ===== 目录标题/编辑与首页对齐；去掉搜索框原生叉号与桌面多余关闭按钮 ===== */
+  .pv-search-toggle { display: none !important; }
+  .pv-search-close { display: none !important; }
+  #modSearch::-webkit-search-cancel-button,
+  #modSearch::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+  .pack-title-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pack-title-box h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 720;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--pv-ink);
+  }
+  #packMeta {
+    order: 3;
+    flex: 1 0 100%;
+    display: block;
+    margin: 1px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--pv-muted);
+  }
+  #btnCatalogEdit {
+    order: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 0 !important;
+    min-height: 26px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--pv-border);
+    background: var(--pv-surface2);
+    color: var(--pv-ink);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  #btnCatalogEdit::before {
+    content: '✎';
+    font-size: 12px;
+    line-height: 1;
+  }
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-head-right.search-open .pv-search-close { display: inline-flex !important; }
+    .pack-title-box #btnCatalogEdit { margin-left: 0 !important; }
+    .pack-title-box h1 { font-size: 1rem; }
+  }
+
+  /* ===== 目录：选中用资源氛围色，底部图标比例与首页统一 ===== */
+  #btnCatalogEdit.offline-edit-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    min-height: 24px !important;
+    padding: 2px 9px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--pv-border) !important;
+    background: var(--pv-surface2) !important;
+    color: var(--pv-ink) !important;
+    font-size: 0.74rem !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    margin-left: 0 !important;
+  }
+  #btnCatalogEdit.offline-edit-pill::before { content: none !important; }
+  #btnCatalogEdit.offline-edit-pill svg { width: 12px !important; height: 12px !important; display: block; }
+  .pack-title-box h1 { font-size: 1.04rem !important; }
+  .pack-card.is-selected {
+    outline: 2px solid var(--card-glow, var(--pv-accent, #d89057)) !important;
+    outline-offset: -2px;
+  }
+  .pack-card.is-selected .pack-card-thumb::after {
+    background: var(--card-glow, var(--pv-accent, #d89057)) !important;
+    width: 22px; height: 22px; font-size: 13px;
+  }
+  .pack-card.is-dragging { opacity: 0.4; }
+  .pack-card.is-drag-over {
+    outline: 2px dashed var(--card-glow, var(--pv-accent, #d89057)) !important;
+    outline-offset: 2px;
+  }
+  .catalog-select-bar .csb-btn svg { width: 21px; height: 21px; }
+  .catalog-select-bar .csb-btn { font-size: 11px; min-width: 56px; height: 50px; }
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-title-box h1 { font-size: 0.98rem !important; }
+    .catalog-select-bar .csb-btn svg { width: 20px; height: 20px; }
+    .catalog-select-bar .csb-btn { min-width: 0; height: 48px; font-size: 10.5px; }
+  }
+
+  /* 目录底部选择条：与首页一致显示已选数量 */
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .catalog-select-bar .csb-info {
+      display: block !important;
+      flex: 0 1 auto !important;
+      max-width: 76px !important;
+      min-width: 0 !important;
+      padding: 0 4px !important;
+      font-size: 11px !important;
+      line-height: 1.25 !important;
+      color: #a1a1a6 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  }
+
+  /* 目录标题行与首页完全对齐：标题 + 铅笔编辑胶囊 + 数量信息同一行 */
+  .pack-title-box { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pack-title-box h1 { font-size: 1.04rem !important; font-weight: 700 !important; line-height: 1.3 !important; margin: 0 !important; }
+  #packMeta {
+    order: 3 !important;
+    flex: 0 1 auto !important;
+    display: inline-block !important;
+    margin: 0 0 0 2px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    color: var(--pv-muted) !important;
+  }
+  #btnCatalogEdit.offline-edit-pill {
+    order: 2 !important;
+    gap: 4px !important;
+    padding: 2px 8px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: var(--pv-surface2) !important;
+    color: var(--pv-muted) !important;
+    font-size: 0.74rem !important;
+    font-weight: 560 !important;
+    line-height: 1.2 !important;
+    min-height: 0 !important;
+    opacity: 0.8;
+  }
+  #btnCatalogEdit.offline-edit-pill.is-active {
+    color: var(--pv-accent, #d89057) !important;
+    background: color-mix(in srgb, var(--pv-accent, #d89057) 18%, transparent) !important;
+    opacity: 1;
+  }
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    .pack-title-box h1 { font-size: 0.98rem !important; }
+    #packMeta { font-size: 0.74rem !important; }
+    #btnCatalogEdit.offline-edit-pill { font-size: 0.68rem !important; padding: 1px 7px !important; }
+  }
+
+  /* 目录/选择模式下隐藏底部舞台功能栏，避免和选择条重叠（WebView 不支持 :has） */
+  html[data-site-ui="1"] body #gridView.open ~ #siteMobileDock,
+  body #gridView.open ~ #siteMobileDock {
+    display: none !important;
+  }
+
+  /* 手机目录：标题/数量/编辑已提到顶栏，隐藏目录页重复标题行，工具栏上移 */
+  @media (max-width: 720px), (max-height: 520px) and (max-width: 1000px) {
+    html.offline-catalog-topmeta .pack-head-left { display: none !important; }
+    html.offline-catalog-topmeta .pack-wrap { padding-top: calc(58px + env(safe-area-inset-top, 0px)) !important; }
+    html.offline-catalog-topmeta .pack-head {
+      gap: 8px !important;
+      padding-bottom: 0 !important;
+      margin-bottom: 10px !important;
+      border-bottom: 0 !important;
+    }
+  }
+</style>
+<script defer src="../common/site-ui.js?v=20261212-rightinline1"></script>
+<script src="../common/local-libraries.js?v=20261227-android20"></script>
+<link rel="stylesheet" href="../common/local-view.css">
+<link rel="stylesheet" href="offline-workspace.css">
+<link rel="stylesheet" href="offline-drawer.css">
+<script defer src="offline-drawer.js?v=20261227-caption10"></script>
+<link rel="stylesheet" href="offline-play-parts.css?v=20261227-20">
+<script defer src="offline-play-parts.js"></script>
+<link rel="stylesheet" href="offline-output.css?v=20261227-20">
+<script defer src="offline-output.js"></script>
+<link rel="stylesheet" href="../common/offline-history.css">
+<link rel="stylesheet" href="offline-layout.css">
+<link rel="stylesheet" href="offline-inspector.css?v=20261227-21b">
+<script src="../common/offline-history.js"></script>
+</head>
+<body class="game-interaction-viewer crosscore-interaction-viewer pack-viewer-body">
+  <main class="stage" id="stage" aria-label="本地资源舞台">
+    <canvas id="canvas"></canvas>
+    <div class="status" id="status" role="status">请选择模型开始预览</div>
+    <div class="hint" id="touch-hint"></div>
+    <div id="stageZoomHud" class="pv-stage-zoom" role="group" aria-label="画面缩放控制" hidden>
+      <button id="hudZoomOut" type="button" title="缩小 (-)" aria-label="缩小">−</button>
+      <button id="hudZoomPct" class="pv-stage-zoom-pct" type="button" title="双击画布或点击复位 (F)" aria-label="复位视图">100%</button>
+      <button id="hudZoomIn" type="button" title="放大 (+)" aria-label="放大">+</button>
+      <span class="pv-stage-zoom-sep" aria-hidden="true"></span>
+      <button id="hudZoomFit" type="button" title="复位画面 (F)" aria-label="复位画面">复位</button>
+    </div>
+  </main>
+
+  <div id="toolStrip" class="tool-strip" aria-label="舞台工具">
+    <div class="zoom-bar tool-zoom" aria-label="视图缩放">
+      <button id="zOut" type="button" title="缩小" aria-label="缩小" disabled></button>
+      <button id="zPct" class="zoom-pct" type="button" title="适应窗口" aria-label="适应窗口" disabled>100%</button>
+      <button id="zIn" type="button" title="放大" aria-label="放大" disabled></button>
+    </div>
+    
+    <button id="btnAnimTab" type="button" title="动画与皮肤" aria-label="动画与皮肤" aria-expanded="false"></button>
+    <button id="btnInteractTab" type="button" data-stage-primary data-action-label="互动" title="立绘互动" aria-label="立绘互动" aria-expanded="false"></button>
+    <button id="btnVoiceTab" type="button" data-stage-primary data-action-label="声音" title="角色语音" aria-label="角色语音" aria-expanded="false"></button>
+    <button id="btnStagePan" type="button" title="拖动画面" aria-label="拖动画面" aria-pressed="true"></button>
+    <button id="fit" type="button" title="适应窗口">适应</button>
+  </div>
+
+  <footer class="playbar collapsed" id="playbar" aria-label="播放控制">
+    <button id="playbarToggle" class="playbar-toggle" type="button" aria-expanded="false" title="展开播放控制"></button>
+    <div class="playbar-controls">
+      <button id="pbPlay" class="ctl active" type="button" title="暂停" aria-label="暂停"></button>
+      <button id="pbStepB" class="ctl" type="button" title="后退 1 帧" aria-label="后退 1 帧">«</button>
+      <input id="pbRange" type="range" min="0" max="1000" value="0" aria-label="动画进度">
+      <button id="pbStepF" class="ctl" type="button" title="前进 1 帧" aria-label="前进 1 帧">»</button>
+      <span class="pb-time" id="pbTime">0.00 / 0.00s</span>
+      <button id="pbLoop" class="ctl active" type="button" title="循环" aria-label="循环" aria-pressed="true"></button>
+      <input id="pbSpeed" class="pb-speed" type="range" min="0.05" max="3" step="0.05" value="1" title="播放速度" aria-label="播放速度">
+      <span class="pb-speed-val" id="pbSpeedVal">1x</span>
+    </div>
+  </footer>
+
+  <div class="viewer-legacy-controls" hidden aria-hidden="true">
+    <select id="animation" disabled></select><button id="play" type="button" disabled>暂停</button><input type="checkbox" id="loop" checked>
+    <select id="speed"><option value="1" selected>1</option></select>
+  </div>
+
+  <div id="loadBusy" role="status" aria-live="polite" hidden>
+    <div class="model-loading-card"><i aria-hidden="true"></i>
+      <div><strong>正在打开 <span id="modelLoadName"></span></strong><span id="modelLoadStep"></span></div>
+    </div>
+  </div>
+  <section id="gridView" class="open pack-library mod-library" aria-label="本地资源库目录">
+    <div class="pack-wrap">
+      <header class="pack-head">
+        <div class="pack-head-left">
+          <button id="btnBackHome" type="button" class="catalog-icon" title="返回首页" aria-label="返回首页">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <div class="pack-title-box">
+            <h1 id="packTitle">本地资源库</h1>
+            <span id="packMeta">加载中…</span>
+          </div>
+        </div>
+        <div class="pack-head-right">
+          <button id="btnSearchToggle" type="button" class="catalog-icon" title="搜索" aria-label="搜索角色" aria-expanded="false" aria-controls="catalogSearchBox">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          </button>
+          <div class="pv-search-wrap" id="catalogSearchBox">
+            <svg class="pv-search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="modSearch" type="search" placeholder="搜索角色" aria-label="搜索角色" enterkeyhint="search" autocomplete="off">
+            <button id="btnSearchClose" type="button" class="pv-search-close catalog-icon" title="清空并收起" aria-label="清空并收起搜索">×</button>
+          </div>
+          <button id="gridClose" type="button" title="返回当前立绘" hidden>返回立绘</button>
+          <button id="btnImportMore" type="button" class="catalog-icon catalog-add" aria-label="导入资源" title="导入资源">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>导入</span>
+          </button>
+          <button id="catalogMore" type="button" class="catalog-icon" title="更多操作" aria-label="更多目录操作" aria-controls="catalogCommands" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>
+          </button>
+          <div id="catalogCommands" role="group" aria-label="目录操作" hidden>
+            <button id="btnCatalogEdit" type="button" hidden>管理角色</button>
+            <label class="catalog-sort">排序
+              <select id="packSort" aria-label="排序">
+                <option value="default">默认顺序</option>
+                <option value="name-asc">名称 A→Z</option>
+                <option value="name-desc">名称 Z→A</option>
+                <option value="dir">按目录</option>
+              </select>
+            </label>
+          <button id="catalogEditThumbs" type="button" title="生成缩略图" aria-label="生成缩略图">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>生成缩略图</span>
+          </button>
+          <button id="catalogEditRestore" type="button" title="恢复本库被移除的资源" aria-label="恢复移除">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>恢复已移除项</span>
+          </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="catalog-scrim" aria-hidden="true"></div>
+      <div id="thumbProgressWrap" class="pack-progress" hidden>
+        <progress id="thumbProgressBar" max="100" value="0"></progress>
+        <span id="thumbProgressText">准备中…</span>
+      </div>
+
+            <div id="catalogEditBar" class="catalog-select-bar" hidden>
+        <div class="csb-info"><span id="catalogEditCount">选择项目</span></div>
+        <div class="csb-actions">
+          <button id="catalogEditAll" type="button" class="csb-btn">全选本页</button>
+          <button id="catalogEditLeft" type="button" class="csb-btn" title="按默认顺序前移一位">前移</button>
+          <button id="catalogEditRight" type="button" class="csb-btn" title="按默认顺序后移一位">后移</button>
+          <button id="catalogEditMove" type="button" class="csb-btn" title="移动到其它资源库" aria-label="移动">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><span>移动</span>
+          </button>
+          <button id="catalogEditDelete" type="button" class="csb-btn is-danger" title="从当前资源库移除（不删除原文件）" aria-label="移除">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg><span>移除</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="catalogMoveSheet" class="catalog-move-sheet" hidden>
+        <div class="catalog-move-card" role="dialog" aria-modal="true" aria-label="移动到其它资源库">
+          <h3>移动到资源库</h3>
+          <div id="catalogMoveList" class="catalog-move-list"></div>
+          <button id="catalogMoveCancel" class="catalog-move-cancel" type="button">取消</button>
+        </div>
+      </div>
+
+      <div id="modList" class="pack-grid" role="list"></div>
+      <div id="packEmpty" class="pack-empty" hidden>未找到匹配的角色资源。</div>
+      <nav id="packPager" class="pack-pager" aria-label="分页"></nav>
+    </div>
+  </section>
+
+  <dialog id="renameDialog" class="pv-dialog">
+    <form method="dialog" id="renameForm" class="pv-dialog-form">
+      <div class="pv-dialog-head">
+        <h3>编辑角色</h3>
+      </div>
+      <label class="pv-dialog-field">
+        <span>显示名称</span>
+        <input id="renameInput" type="text" maxlength="64" placeholder="输入新的显示名称" autocomplete="off">
+      </label>
+      <div class="pv-dialog-field">
+        <span>缩略图（16:10）</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div id="renameThumbPreview" style="width:96px;height:60px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#111318;display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:#7a8290;font-size:12px;">无图</div>
+          <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="renameThumbCapture" type="button" class="pv-btn pv-btn-primary">从当前资源裁切</button>
+              <button id="renameThumbPick" type="button" class="pv-btn pv-btn-ghost">选本地图</button>
+              <input id="renameThumbInput" type="file" accept="image/*" hidden>
+            </div>
+            <span id="renameThumbHint" style="font-size:12px;color:#8e96a3;">直接加载模型画面，拖动缩放裁切</span>
+          </div>
+        </div>
+        <div id="renameCropPanel" hidden style="margin-top:10px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#14171d;">
+          <canvas id="renameCropCanvas" width="512" height="320" style="width:100%;max-width:320px;aspect-ratio:16/10;display:block;margin:0 auto;border-radius:6px;background:#0b0d11;cursor:grab;touch-action:none;border:1px solid rgba(255,255,255,.16);"></canvas>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+            <span style="font-size:12px;color:#9aa1ad;flex:0 0 auto;">缩放</span>
+            <input id="renameCropZoom" type="range" min="1" max="6" step="0.02" value="1" style="flex:1 1 auto;">
+            <span id="renameCropZoomText" style="font-size:12px;color:#cfd5df;width:36px;text-align:right;flex:0 0 auto;">1.0×</span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+            <button id="renameCropReset" type="button" class="pv-btn pv-btn-ghost">居中</button>
+            <button id="renameCropCancel" type="button" class="pv-btn">取消裁切</button>
+            <button id="renameCropApply" type="button" class="pv-btn pv-btn-primary">应用裁切</button>
+          </div>
+        </div>
+      </div>
+      <div class="pv-dialog-actions">
+        <button id="renameCancel" type="button" class="pv-btn">取消</button>
+        <button id="renameSave" type="submit" class="pv-btn pv-btn-primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 极简单角色语音弹窗：默认只需一键选文件/拖入，开发者接口折叠在高级选项里 -->
+  <dialog id="voiceDialog" class="pv-dialog pv-dialog-wide">
+    <form method="dialog" id="voiceDialogForm" class="pv-dialog-form">
+      <div class="pv-dialog-head">
+        <h3 id="voiceDlgTitle">角色语音</h3>
+        <span class="pv-status-pill" id="voiceDlgBadge">未绑定</span>
+      </div>
+
+      <div class="pv-dropzone" id="voiceDlgDropzone">
+        <div class="pv-dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </div>
+        <div class="pv-dropzone-title">一键识别并绑定语音</div>
+        <p class="pv-dropzone-sub">支持拖入或选择音频文件、语音 ZIP 或整个语音文件夹，系统会自动按角色名与编号匹配绑定。</p>
+        <div class="pv-voice-actions pv-voice-actions-center">
+          <button id="btnDlgPickVoiceFiles" type="button" class="pv-btn pv-btn-primary">选择音频 / ZIP…</button>
+          <button id="btnDlgPickVoiceFolder" type="button" class="pv-btn">选择语音文件夹…</button>
+          <input id="voiceDlgFileInput" type="file" multiple accept=".mp3,.ogg,.oga,.opus,.wav,.m4a,.aac,.flac,.webm,.zip,.json,audio/*" hidden>
+          <input id="voiceDlgFolderInput" type="file" webkitdirectory multiple hidden>
+        </div>
+      </div>
+
+      <div class="pv-voice-dlg-note" id="voiceDlgStatus">暂未导入语音</div>
+
+      <details class="pv-advanced" id="voiceDlgAdvanced">
+        <summary>高级：自定义接口与开发者选项</summary>
+        <div class="pv-advanced-body">
+          <div class="pv-dialog-field">
+            <span>本资源只读接口地址</span>
+            <div class="pv-input-row">
+              <input id="voiceDlgApiPath" type="text" readonly>
+              <button id="btnCopyVoiceApi" type="button" class="pv-btn pv-btn-sm">复制</button>
+            </div>
+          </div>
+
+          <label class="pv-dialog-field">
+            <span>自定义语音接口 URL（JSON 清单或音频直链）</span>
+            <input id="voiceEndpointInput" type="url" placeholder="例如：https://example.com/voices/c018_00.json" autocomplete="off">
+          </label>
+
+          <div class="pv-dialog-grid-2">
+            <label class="pv-dialog-field">
+              <span>声线 ID（可选）</span>
+              <input id="voiceSetIdInput" type="text" placeholder="留空自动匹配" autocomplete="off">
+            </label>
+            <label class="pv-dialog-field">
+              <span>音频基准 URL（可选）</span>
+              <input id="voiceBaseUrlInput" type="url" placeholder="https://cdn.example.com/" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="pv-advanced-tools">
+            <button id="btnDownloadVoiceTemplate" type="button" class="pv-btn pv-btn-sm">下载接口 JSON 模板</button>
+            <button id="voiceDialogSave" type="submit" class="pv-btn pv-btn-sm pv-btn-primary">保存接口连接</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="pv-dialog-actions pv-dialog-actions-split">
+        <button id="btnClearModelVoice" type="button" class="pv-btn pv-btn-sm pv-btn-danger">清空当前语音</button>
+        <button id="voiceDialogCancel" type="button" class="pv-btn">完成</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 极简整库一键识别绑定弹窗 -->
+  <dialog id="batchVoiceDialog" class="pv-dialog pv-dialog-wide">
+    <form method="dialog" id="batchVoiceForm" class="pv-dialog-form">
+      <div class="pv-dialog-head">
+        <h3>一键识别并绑定整库语音</h3>
+      </div>
+
+      <div class="pv-dropzone" id="batchVoiceDropzone">
+        <div class="pv-dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="pv-dropzone-title">拖入或选择整包语音，自动分配给所有角色</div>
+        <p class="pv-dropzone-sub">自动识别角色名、目录与编号（如 c018_00_skillcut 自动匹配 c018_00 / c018），同角色多个形态共享语音。</p>
+        <div class="pv-voice-actions pv-voice-actions-center">
+          <button id="btnBatchPickFiles" type="button" class="pv-btn pv-btn-primary">选择语音 ZIP / 音频…</button>
+          <button id="btnBatchPickFolder" type="button" class="pv-btn">选择语音总文件夹…</button>
+          <input id="batchVoiceFileInput" type="file" multiple accept=".mp3,.ogg,.oga,.opus,.wav,.m4a,.aac,.flac,.webm,.zip,.json,audio/*" hidden>
+          <input id="batchVoiceFolderInput" type="file" webkitdirectory multiple hidden>
+        </div>
+      </div>
+
+      <div class="pv-voice-dlg-note" id="batchVoiceStatus">准备就绪</div>
+
+      <details class="pv-advanced" id="batchVoiceAdvanced">
+        <summary>高级：统一语音接口模板（开发者选项）</summary>
+        <div class="pv-advanced-body">
+          <label class="pv-dialog-field">
+            <span>统一接口模板（支持 {id} / {name} / {dir} / {packId}）</span>
+            <input id="batchVoiceTemplateInput" type="text" placeholder="例如：https://your-host/api/voice/{name}.json" autocomplete="off">
+          </label>
+          <label class="pv-dialog-field">
+            <span>全局索引音频基准 URL（可选）</span>
+            <input id="batchVoiceIndexBaseInput" type="url" placeholder="例如：https://cdn.example.com/audio/" autocomplete="off">
+          </label>
+          <div class="pv-advanced-tools">
+            <button id="batchVoiceSave" type="submit" class="pv-btn pv-btn-sm pv-btn-primary">保存接口模板</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="pv-dialog-actions">
+        <button id="batchVoiceCancel" type="button" class="pv-btn">完成</button>
+      </div>
+    </form>
+  </dialog>
+
+  <aside id="floatPanel" aria-label="立绘互动面板">
+    <div class="rp-panel-head">
+      <div class="rp-tabs" role="tablist" aria-label="互动面板分类">
+        <button class="on" type="button" data-panel-tab="anim" aria-selected="true">动画</button>
+        <button type="button" data-panel-tab="interact" aria-selected="false">互动</button>
+        <button type="button" data-panel-tab="voice" aria-selected="false">声音</button>
+      </div>
+      <button class="rp-panel-close" id="panel-close" type="button" title="关闭面板" aria-label="关闭面板">×</button>
+    </div>
+    <div class="rp-page on" data-panel-page="anim">
+      <label id="skinRow" class="mod-skin" hidden>皮肤<select id="skinSelect" aria-label="切换模型皮肤"></select></label>
+      <div class="row"><input id="animFilter" class="text-input" type="search" placeholder="过滤动画名" aria-label="过滤动画名"></div>
+      <div id="animList" class="anim-list"></div>
+    </div>
+    <div class="rp-page" data-panel-page="interact">
+      <div id="interaction-empty" role="status" hidden>
+        <strong>暂无可用互动</strong>
+        <p>此资源没有可触发的互动点或切换动作。</p>
+        <button type="button" id="emptyShowPlayback">查看播放</button>
+      </div>
+      <div id="interaction-panel" class="interaction-content">
+        <p id="interaction-note" class="interaction-help">可直接选择动作，或在画面上点按互动。</p>
+        <button id="btnShowHintLegacy" type="button" hidden>互动提示</button>
+        <div class="interaction-actions">
+          <div class="pv-inter-role-row" id="interRoleRow" hidden>
+            <select id="interRoleSelect" title="切换互动阶段" aria-label="切换互动阶段"></select>
+          </div>
+          <button id="btnPanelDualForm" type="button" hidden>切换双形态</button>
+          <button id="btnInterNext" type="button" title="浏览下一互动动作"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.8a1 1 0 0 1 1.6-.8l10 7.2a1 1 0 0 1 0 1.6l-10 7.2a1 1 0 0 1-1.6-.8Z"/><path d="M19 5v14"/></svg>下一步</button>
+          <button id="btnInterReset" type="button" title="重置互动状态与待机" aria-label="重置互动"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4v6h6M4 10a8.5 8.5 0 1 1 1.2 7"/></svg>重置互动</button>
+          <button id="btnInterRefit" type="button" title="重新适应画面"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/><rect x="8" y="9" width="8" height="6" rx="1"/></svg>适应画面</button>
+        </div>
+        <details class="section interaction-disclosure" id="interaction-more">
+          <summary>更多互动设置<span class="tool-current-value" id="activeHintLabel" hidden></span></summary>
+          <div class="interaction-more-body">
+            <label class="pv-inter-toggle">
+              <span>点按画面互动</span><input id="chkTapInteract" type="checkbox" checked>
+            </label>
+            <label class="pv-inter-toggle" id="gazeToggleRow">
+              <span>视线跟随指针</span><input id="chkGazeFollow" type="checkbox" checked>
+            </label>
+            <div id="hitAreaToggleRow" hidden style="display:none !important"><input id="chkShowHitAreas" type="checkbox" hidden></div>
+            <div id="hitAreaHint" class="pv-inter-empty" hidden></div>
+          </div>
+        </details>
+        <details class="section interaction-disclosure" id="action-browser">
+          <summary>快捷动作<span id="action-total" class="tool-current-value"></span></summary>
+          <input id="interActionSearch" class="text-input" type="search" placeholder="搜索快捷动作" aria-label="搜索快捷动作" aria-controls="interActionList" autocomplete="off" hidden>
+          <div id="interActionList" class="pv-inter-actions"></div>
+        </details>
+        <div class="interaction-footer"><button id="exit-interaction" type="button" title="关闭画面互动，再点互动恢复">退出互动</button></div>
+        <div class="interaction-status-box">
+          <p id="interFeedback" role="status"></p>
+          <p id="interSubtitle" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <div class="rp-page" data-panel-page="voice">
+      <div class="pv-voice-box">
+        <div class="row voice-find"><input id="voiceFilter" class="text-input" type="search" placeholder="台词、名称或编号" aria-label="搜索台词、名称、分类或编号" enterkeyhint="search"><button id="btnVoiceStop" type="button" class="pv-btn pv-btn-sm" disabled>停止</button></div>
+        <details class="voice-settings">
+          <summary>音量与字幕<span class="tool-current-value" id="voiceLevelLabel"></span></summary>
+        <div class="pv-voice-toggles">
+          <label class="pv-inter-toggle">
+            <span>开启角色声音</span>
+            <input id="chkVoiceEnabled" type="checkbox" checked>
+          </label>
+          <label class="pv-inter-toggle">
+            <span>点击立绘播放语音</span>
+            <input id="chkTapVoice" type="checkbox" checked>
+          </label>
+          <label class="pv-inter-toggle">
+            <span>舞台字幕</span>
+            <input id="chkStageSubtitle" type="checkbox" checked>
+          </label>
+        </div>
+        <div class="pv-voice-vol-row">
+          <span>人声</span>
+          <input id="voiceVolume" type="range" min="0" max="100" step="1" value="90" aria-label="角色语音音量">
+          <output id="voiceVolumeVal">90%</output>
+        </div>
+        <div class="pv-voice-status" id="voiceSourceSummary"></div>
+        </details>
+        <div class="pv-voice-actions">
+          <button id="btnVoiceImportFiles" type="button" class="pv-btn pv-btn-sm pv-btn-primary">一键导入语音</button>
+          <button id="btnVoiceImportFolder" type="button" class="pv-btn pv-btn-sm">选文件夹</button>
+          <button id="btnVoiceConfig" type="button" class="pv-btn pv-btn-sm">管理 / 接口</button>
+          <input id="voicePanelFileInput" type="file" multiple accept=".mp3,.ogg,.oga,.opus,.wav,.m4a,.aac,.flac,.webm,.zip,.json,audio/*" hidden>
+          <input id="voicePanelFolderInput" type="file" webkitdirectory multiple hidden>
+        </div>
+        <div id="voiceCatChips" class="pv-voice-cats" aria-label="台词分类"></div>
+        <div id="voiceClipList" class="pv-voice-list" role="list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="../common/asset-display-overrides.js?v=20261125-studio1"></script>
+  <script src="../common/audio-mix.js?v=20261125-studio1"></script>
+  <script src="../common/kit.js?v=20261227-21"></script>
+  <script src="../common/custom-crop.js?v=20261207-crop-size3"></script>
+  <script src="../common/parts-panel.js?v=20261227-20"></script>
+  <script src="../common/asset-loader.js?v=20261212-loading1"></script>
+  <script src="../common/workspace-catalog.js?v=20261125-studio1"></script>
+  <script src="../common/stage-effects.js?v=20261227-ui163"></script>
+  <script src="../common/stage-ui.js?v=20261227-release1"></script>
+  <script src="../common/interaction-viewer-tools.js?v=20261227-ui163"></script>
+  <script src="../common/interaction-viewer-ui.js?v=20261210-visual1"></script>
+  <script type="module" src="pack-viewer.mjs?v=20261227-21b"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArtHub WebUI</string>
+    <string name="title_activity_main">ArtHub WebUI</string>
+    <string name="package_name">skin.arthub.mobile.webui</string>
+    <string name="custom_url_scheme">skin.arthub.mobile.webui</string>
+</resources>

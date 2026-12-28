@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-accent="gold" data-gav-ui="clean" data-site-ui="1">
+<head>
+  <meta charset="utf-8">
+  <script src="../../common/workspace-entry.js?v=20261225-scroll4" data-game="engine-fated"></script>
+<meta name="color-scheme" content="light dark">
+<script>
+  (() => {
+    let scheme = 'dark';
+    try { scheme = localStorage.getItem('color-scheme') || (localStorage.getItem('arthub.theme-system') === '1' ? null : 'dark'); } catch {}
+    if (scheme !== 'light' && scheme !== 'dark') return;
+    document.documentElement.dataset.siteTheme = scheme;
+    document.querySelector('meta[name="color-scheme"]').content = scheme;
+    const chrome = document.querySelector('meta[name="theme-color"]');
+    if (chrome) chrome.content = scheme === 'dark' ? '#141414' : '#f3f4f6';
+  })();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>多阶段手势互动 | ArtHub</title>
+  <link rel="stylesheet" href="../../common/kit.css?v=20261225-scroll3">
+  <link rel="stylesheet" href="../../common/stage-ui.css?v=20261128-picture-crop">
+  <link rel="stylesheet" href="../../common/library-ui.css?v=20261104-unified-final">
+  <link rel="stylesheet" href="../../common/visual.css?v=20261127-navigation">
+  <link rel="stylesheet" href="../../common/interaction-viewer-shell.css?v=20261127-navigation">
+  <link rel="stylesheet" href="../../common/site-ui.css?v=20261225-scroll3">
+  <link rel="stylesheet" href="../audio-volume.css?v=20261122-unified-viewer">
+  <link rel="stylesheet" href="./fated.css?v=20261202-hint-segmented">
+  <script defer src="../../arthub-cos-config.js?v=20261207-d23-fx2"></script>
+  <script defer src="../../arthub-cos.js?v=20261204-local-assets2"></script>
+  <script defer src="../../common/audio-mix.js?v=20261125-studio1"></script><script defer src="../../common/kit.js?v=20261212-exportcompact4"></script><script defer src="../../common/custom-crop.js?v=20261207-crop-size3"></script>
+  <script defer src="../../common/parts-panel.js?v=20261212-partsbar3"></script>
+  <script defer src="../../common/site-startup.js?v=20261127-hd-placement"></script>
+  <script defer src="../../common/texture-previews.js?v=site1"></script>
+  <script defer src="../../common/asset-loader.js?v=20261206-mod-v42"></script>
+  <script defer src="../../common/workspace-catalog.js?v=20261125-studio1"></script>
+  <script defer src="../../common/stage-effects.js?v=20261219-nested1"></script>
+  <script defer src="../../common/stage-ui.js?v=20261227-hitfix1"></script>
+  <script defer src="../../common/library-ui.js?v=20261127-studio-nav1"></script>
+  <script defer src="../../common/interaction-viewer-ui.js?v=20261210-visual1"></script>
+  <script defer src="../../common/site-ui.js?v=20261212-rightinline1"></script>
+  <script defer src="../audio-volume.js?v=20261122-bd2-controls"></script>
+  <script type="module" src="./viewer.mjs?v=20261225-pinchpan1"></script>
+<link rel="stylesheet" href="../../common/local-view.css">
+</head>
+<body class="game-interaction-viewer fated-viewer">
+  <section class="stage" id="stage" aria-label="互动立绘" hidden>
+    <canvas id="portrait" aria-label="可点按、长按和拖动的立绘"></canvas>
+    <div class="status" id="status" role="status" aria-live="off"></div>
+    <div id="gesture-hints" aria-hidden="true" hidden></div>
+    <label id="score-meter" hidden>互动计量 <progress max="100" value="0"></progress><span></span></label>
+    <p id="hint-status" role="status" hidden></p>
+    <div class="recording-bar" id="recording-bar" aria-label="视频录制" hidden>
+      <span class="recording-indicator" id="recording-state" role="status">录制中</span>
+      <output id="recording-time" aria-label="已录制时长" aria-live="off">0:00</output>
+      <button class="ctl" id="video-save" type="button">停止并保存</button>
+      <button class="ctl" id="video-cancel" type="button" aria-label="取消录制">取消</button>
+    </div>
+    <div class="load" id="load" role="status" hidden>
+      <p id="message"></p>
+      <button class="ctl" id="retry" type="button" hidden>重试</button>
+    </div>
+  </section>
+
+  <div id="toolStrip" class="tool-strip" aria-label="舞台工具">
+    <div class="zoom-bar tool-zoom" aria-label="视图缩放">
+      <button id="zOut" type="button" title="缩小" aria-label="缩小" disabled></button>
+      <button id="zPct" class="zoom-pct" type="button" title="适应窗口" disabled>适应</button>
+      <button id="zIn" type="button" title="放大" aria-label="放大" disabled></button>
+    </div>
+    <button id="btnAnimTab" type="button" hidden disabled></button>
+    <button id="btnStagePan" type="button" data-stage-primary data-action-label="互动" aria-label="互动" aria-pressed="true" disabled></button>
+    <button id="btnPng" type="button" title="导出 PNG 立绘" disabled></button>
+    <button id="btnGif" type="button" title="导出动作或录制互动" disabled></button>
+    <button id="btnBg" type="button" title="画面"></button>
+    <button id="btnLocalTextures" type="button" title="本地替换贴图（Alt+点击清空）" hidden>贴图</button>
+    <button id="btnPresetImmersive" type="button" title="沉浸模式 (I)"></button>
+  </div>
+  <footer class="playbar collapsed" id="playbar" aria-label="播放控制">
+    <button id="playbarToggle" class="playbar-toggle" type="button" aria-expanded="false" title="展开播放控制"></button>
+    <div class="playbar-controls">
+      <button id="pbPlay" class="ctl" type="button" title="暂停" aria-label="暂停"></button>
+      <button id="pbStepB" class="ctl" type="button" title="后退 1 帧"></button>
+      <input id="pbRange" type="range" min="0" max="1000" value="0" aria-label="动画进度">
+      <button id="pbStepF" class="ctl" type="button" title="前进 1 帧"></button>
+      <span class="pb-time" id="pbTime">0.00 / 0.00s</span>
+      <button id="pbLoop" class="ctl" type="button" title="循环" aria-label="循环" aria-pressed="false"></button>
+      <input id="pbSpeed" class="pb-speed" type="range" min="0.05" max="3" step="0.05" value="1" aria-label="播放倍速">
+      <span class="pb-speed-val" id="pbSpeedVal">1x</span>
+    </div>
+  </footer>
+  <button class="ctl" id="immersiveExit" type="button" hidden>退出沉浸</button>
+
+  <main id="gridView" class="library-ui open" aria-label="互动资源库">
+    <header class="grid-head">
+      <a class="kit-home-action" href="../../index.html?ui=20261125-studio1" aria-label="返回 ArtHub 首页" title="ArtHub 首页"></a>
+      <span class="grid-title">互动资源库</span>
+      <span class="grid-sub" id="gridSub" role="status">正在读取资源</span>
+      <div id="filterChips" aria-label="资源类型筛选">
+        <button class="filter-chip on" id="fated-library-all" type="button" aria-pressed="true">互动角色</button>
+        <a class="filter-chip" href="../viewer/cutscene.html?ui=20261125-studio1">普通资源库</a>
+        <button class="filter-chip library-favorites" id="fated-library-stars" type="button" aria-pressed="false">☆ 收藏 <span class="n" id="fated-star-count">0</span></button>
+        <select id="fated-sort" class="sort-sel" aria-label="排序方式">
+          <option value="default">默认顺序</option>
+          <option value="name">名称</option>
+          <option value="updated">最近更新</option>
+        </select>
+        <button id="fated-sort-direction" class="sort-dir-toggle" type="button" title="当前升序，点击切换为降序">↑</button>
+      </div>
+      <input id="gridSearch" class="text-input" type="search" aria-label="搜索互动角色" placeholder="搜索名称或编号" autocomplete="off">
+      <button id="btnTheme" class="edit-btn" type="button" title="打开主题调色板" aria-label="主题调色板"></button>
+      <button id="gridClose" class="ctl" type="button" hidden>返回舞台</button>
+    </header>
+    <div class="thumb-grid" id="thumbGrid"></div>
+    <nav id="gridPagination" class="grid-pagination" aria-label="资源库分页"></nav>
+  </main>
+
+  <aside id="floatPanel" aria-label="立绘编辑面板">
+    <div class="rp-panel-head">
+      <div class="rp-tabs" role="tablist" aria-label="编辑面板分类">
+        <button class="on" type="button" data-panel-tab="anim" disabled>动画</button>
+        <button type="button" data-panel-tab="parts" disabled>部件</button>
+        <button type="button" data-panel-tab="interaction" disabled>互动</button>
+        <button type="button" data-panel-tab="voice" disabled>声音</button>
+      </div>
+      <button class="rp-panel-close" id="panel-close" type="button" title="关闭面板" aria-label="关闭面板"></button>
+    </div>
+    <div class="rp-page on" data-panel-page="anim">
+      <div class="row"><input id="animFilter" class="text-input" type="search" placeholder="搜索动画" aria-label="搜索动画" autocomplete="off" spellcheck="false"></div>
+      <select id="animation-stage" class="ctl" aria-label="动画阶段" hidden></select>
+      <div id="animList" class="anim-list" role="region" aria-label="动画列表"></div>
+    </div>
+    <div class="rp-page parts-tool-panel" id="parts-dialog" data-panel-page="parts">
+      <div class="row">
+        <input id="fated-part-filter" class="text-input" type="search" aria-label="搜索部件名称" autocomplete="off" spellcheck="false">
+        <button id="exitPartEdit" type="button" aria-pressed="false" title="点按画面，确认后隐藏部件">画面点选</button>
+      </div>
+      <div class="parts-tools">
+        <button id="fated-parts-show" type="button">全部显示</button>
+        <button id="fated-parts-hide" type="button">全部隐藏</button>
+        <button id="fated-parts-invert" type="button">反转显示</button>
+      </div>
+      <div id="fated-parts-list" class="slot-list" role="region" aria-label="部件列表" tabindex="0"></div>
+    </div>
+    <div class="rp-page" data-panel-page="interaction">
+      <div class="interaction-content" id="interaction-panel">
+        <div class="ah-interaction-status">
+        <span>当前动作</span><span id="fated-interaction-status" aria-live="off"></span>
+      </div>
+      <div class="ah-field">
+        <span>触点提示</span>
+        <div class="hint-mode-group" id="hints" role="radiogroup" aria-label="互动提示模式">
+          <button type="button" role="radio" data-hint-mode="off" aria-checked="true">关闭</button>
+          <button type="button" role="radio" data-hint-mode="dots" aria-checked="false">圆点</button>
+          <button type="button" role="radio" data-hint-mode="full" aria-checked="false">完整</button>
+        </div>
+      </div>
+      <div id="interaction-more" hidden>
+        <label id="fated-tool-field" class="ah-field" hidden><span>互动道具</span><select id="tool" aria-label="选择道具"></select></label>
+      </div>
+      <p class="ah-instruction">点按、长按或拖动立绘，触发互动。</p>
+      <div class="interaction-actions">
+        <button id="btnNextAnimation" type="button" disabled>下一步</button>
+        <button id="fated-refit" type="button">重置视图</button>
+        <button id="restart" type="button">重置互动</button>
+        <button id="exit-interaction" class="interaction-exit-btn" type="button">退出互动</button>
+      </div>
+    </div>
+  </div>
+    <div class="rp-page" data-panel-page="voice">
+      <div class="interaction-content">
+        <div class="ah-audio-fields">
+            <label>互动声音
+          <select id="sound-mode" aria-label="互动声音">
+            <option value="all">语音与音效</option>
+            <option value="effects">仅音效</option>
+            <option value="off">静音</option>
+          </select>
+        </label>
+          <label>配音语言<select id="ah-locale" aria-label="配音语言"></select></label>
+          <label>多条录音<select id="ah-order" aria-label="录音顺序">
+            <option value="cycle">顺序循环</option><option value="shuffle">随机不连播</option><option value="fixed">固定首条</option>
+          </select></label>
+          <label class="ah-bgm"><span>背景音乐</span><input type="checkbox" role="switch" id="ah-bgm" checked></label>
+          <small role="status" id="ah-sound-status"></small>
+        </div>
+        <div id="fated-voice-volume"></div>
+      </div>
+    </div>
+  </aside>
+<script>window.addEventListener('DOMContentLoaded', () => { try { window.SpineKit?.initUiSections?.(); } catch (error) { /* noop */ } });</script>
+</body>
+</html>

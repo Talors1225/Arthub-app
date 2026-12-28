@@ -1,0 +1,33 @@
+{
+    "schemaVersion":  1,
+    "publishedAt":  "2026-12-28T06:26:11Z",
+    "appVersion":  "1.0 正式版",
+    "minNativeVersionCode":  21,
+    "notes":  [
+                  "ArtHub 1.0 正式版发布",
+                  "支持桌面端与移动端离线预览、互动、滤镜特效、导出与内置热更新"
+              ],
+    "webBundle":  {
+                      "version":  "20261228.1",
+                      "size":  1707545,
+                      "sha256":  "65B51A90D4AC7303B2808299EB8DF427B0F071D30694BA4B823C02882032A037",
+                      "url":  "https://arthub.skin/releases/arthub-web-20261228.1.zip",
+                      "fallbackUrl":  "https://github.com/Talors1225/arthub-app/releases/latest/download/arthub-web-20261228.1.zip"
+                  },
+    "windows":  {
+                    "version":  "1.0 正式版",
+                    "versionCode":  21,
+                    "size":  2000522,
+                    "sha256":  "A8D681AAE5298E3F841EE2B95E4D06A5D7FCAC77EA2C948F74E0F346D31B338A",
+                    "url":  "https://arthub.skin/releases/arthub-desktop-1.0.zip",
+                    "fallbackUrl":  "https://github.com/Talors1225/arthub-app/releases/latest/download/arthub-desktop-1.0.zip"
+                },
+    "android":  {
+                    "version":  "1.0 正式版",
+                    "versionCode":  21,
+                    "size":  4773451,
+                    "sha256":  "34BADBD0C0266CA5B3AC7D006F08CF5107D141B4C346BBB4DAE04B3CB73FACEF",
+                    "url":  "https://arthub.skin/releases/arthub-mobile-1.0.apk",
+                    "fallbackUrl":  "https://github.com/Talors1225/arthub-app/releases/latest/download/arthub-mobile-1.0.apk"
+                }
+}

@@ -1,0 +1,65 @@
+.workspace-pager .page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted, var(--ui-muted));
+  font:
+    13px/1.2 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.workspace-pager .page-turns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.workspace-pager .page-position { white-space: nowrap; font-size: 12px; padding-inline: 2px; }
+.workspace-pager .page-controls button,
+.workspace-pager .page-controls input {
+  color: inherit;
+  height: 32px;
+  min-width: 30px;
+  box-sizing: border-box;
+  background: var(--ui-field);
+  border: 1px solid var(--ui-line);
+  border-radius: var(--ui-radius);
+  padding: 2px 6px;
+}
+.workspace-pager .page-controls button {
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.workspace-pager .page-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.workspace-pager .page-controls input {
+  flex: 0 0 auto;
+  appearance: textfield;
+  min-width: 0;
+  max-width: 64px;
+  width: max(46px, calc(var(--page-digits, 2) * 1ch + 16px));
+  text-align: center;
+  font: inherit;
+  color: var(--ui-ink);
+}
+.workspace-pager input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.workspace-pager .page-controls input::placeholder { font-size: 11px; }
+.workspace-pager .page-controls :focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .workspace-pager .page-controls :is(button,input) { height:44px; }
+  .workspace-pager .page-controls button { min-width:44px; }
+  .workspace-pager .page-controls input { font-size:16px; }
+}

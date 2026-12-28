@@ -1,0 +1,323 @@
+/* Keep the artwork visible, including narrow phone widths. */
+#gridView #packEmpty:not([hidden]) {display:grid;justify-items:center;align-content:center;min-height:42vh;gap:16px;color:var(--ui-muted,#999);font-size:15px}
+#gridView #packEmpty[hidden] {display:none!important}
+#gridView #packEmpty button {border-radius:10px;padding:12px 22px;background:#efaa77;color:#301c13;cursor:pointer;border:0;font:inherit;font-weight:600}
+#gridView .pack-head .pack-head-right :is(#packSort,#btnImportMore,#modSearch,#btnSearchToggle) {box-sizing:border-box;min-height:40px!important;border-radius:10px!important;font-size:14px!important}
+#gridView #btnImportMore {font-weight:650!important}
+#gridView #modList .pack-card {border-radius:14px!important;overflow:hidden;transition:border-color .16s ease,background .16s ease}
+#gridView #modList .pack-card:focus-visible,#gridView #modList .pack-card:hover {outline:2px solid var(--accent,#f0a879);outline-offset:1px}
+#gridView #modList .pack-card-name {font-weight:550; padding:12px 14px;line-height:1.45;display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;box-sizing:border-box}
+
+@layer workspace {
+/* Common tool geometry and form rhythm */
+html.studio-viewer body #workspace-tools {
+ --ah-space:16px;--ah-control:40px;--ah-label:68px;
+ --ah-field:var(--tool-field,var(--ui-field,#ffffff0b));--ah-line:var(--tool-edge,#8884);
+ --ah-secondary:var(--text-dim,var(--ui-muted,#aaa));
+ container-type:inline-size;container-name:tool-drawer;
+}
+html.studio-viewer body #workspace-tools :is(.rp-panel-head,.site-playback-head,.arthub-popup-head){
+ box-sizing:border-box!important;min-height:48px!important;height:48px!important;flex:none!important;
+ padding:0 var(--ah-space)!important;margin:0!important;display:flex!important;align-items:center!important;
+ border:0!important;border-bottom:1px solid var(--ah-line)!important;border-radius:0!important;
+}
+html.studio-viewer body #workspace-tools :is(.rp-panel-close,#sitePlaybackClose,.arthub-popup-close){
+ min-width:42px!important;min-height:40px!important;padding:0!important;border:0!important;background:transparent!important;
+ color:var(--ah-secondary)!important;font-size:13px!important;box-shadow:none!important}
+html.studio-viewer body #workspace-tools #floatPanel .rp-page.on {box-sizing:border-box!important;padding:var(--ah-space)!important}
+html.studio-viewer body #workspace-tools #floatPanel :is(.interaction-content,#interaction-panel,.ah-audio-fields){
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0;align-content:start;
+ gap:12px!important;margin:0!important;padding:0!important;height:auto!important;box-sizing:border-box!important;
+ background:none!important;border:none!important;overflow:visible!important;box-shadow:none!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content :is(.ah-field,label,.ah-interaction-status){
+ display:grid!important;grid-template-columns:var(--ah-label) minmax(0,1fr)!important;gap:10px!important;
+ align-items:center!important;width:100%!important;min-width:0!important;box-sizing:border-box;height:auto!important;
+ padding:0!important;margin:0!important;background:none!important;border:0!important;font-size:14px!important;
+ line-height:1.45!important;font-weight:500!important;color:inherit!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content :is(label,#interaction-more,#fated-voice-volume)[hidden],
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content #fated-voice-volume:empty,
+html.studio-viewer body #workspace-tools #floatPanel #ah-sound-status:empty{display:none!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content :is(select,.interaction-actions button){
+ display:block;min-height:var(--ah-control)!important;max-height:var(--ah-control)!important;height:var(--ah-control)!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ font-family:inherit!important;font-size:14px!important;font-weight:500!important;color:inherit!important;
+ border-radius:9px!important;border:1px solid var(--ah-line)!important;background-color:var(--ah-field)!important;
+ padding:0 10px!important;line-height:1.35!important;text-overflow:ellipsis;margin:0!important;box-shadow:none!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content select{padding-right:20px!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content .interaction-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;padding:0!important;margin:2px 0 0!important;width:100%!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-actions #btnNextAnimation:not(:disabled){background:var(--ui-accent,#efab77)!important;color:var(--ui-accent-ink,#27190e)!important;border-color:transparent!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-actions #exit-interaction{color:#ec968e!important}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-actions button:enabled:hover{filter:brightness(1.15)}
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content #hints{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ border:1px solid var(--ah-line)!important;gap:2px!important;border-radius:10px!important;padding:3px!important;
+ box-sizing:border-box!important;background:var(--ah-field)!important;width:100%!important;margin:0!important}
+html.studio-viewer body #workspace-tools #floatPanel #hints button[data-hint-mode]{display:flex!important;align-items:center;justify-content:center;
+ border:0!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;height:calc(var(--ah-control) - 6px)!important;min-height:0!important;
+ line-height:1!important;padding:0!important;margin:0!important;background:transparent!important;border-radius:7px!important;
+ font-weight:550!important;font-size:13px!important;color:inherit!important;box-shadow:none!important;white-space:nowrap}
+html.studio-viewer body #workspace-tools #floatPanel #hints button[data-hint-mode][aria-checked=true]{background:var(--ui-accent,#efab77)!important;color:var(--ui-accent-ink,#27190e)!important}
+#floatPanel #fated-interaction-status{color:var(--ah-secondary);text-align:right;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#floatPanel .ah-interaction-status{min-height:26px}
+html.studio-viewer body #workspace-tools #floatPanel :is(.ah-instruction,#ah-sound-status){
+ color:var(--ah-secondary)!important;line-height:1.6!important;font-size:13px!important;margin:0!important;padding:0!important;border:none!important;background:none!important}
+html.studio-viewer body #workspace-tools #floatPanel .site-sound-header{
+ display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;padding:0!important;background:none!important;
+ height:36px!important;min-height:36px!important;box-sizing:border-box!important;border:none!important}
+html.studio-viewer body #workspace-tools #floatPanel .site-sound-pct{min-width:40px;text-align:right}
+html.studio-viewer body #workspace-tools #floatPanel .ah-bgm{min-height:34px}
+#floatPanel #ah-bgm{justify-self:end;appearance:none;position:relative;width:42px!important;min-width:42px!important;height:25px!important;min-height:25px!important;border:none;background:#8885;border-radius:16px;margin:0;cursor:pointer}
+#floatPanel #ah-bgm::before{content:'';position:absolute;left:3px;top:3px;background:white;border-radius:50%;height:19px;width:19px}
+#floatPanel #ah-bgm:checked{background:var(--accent,#eaa671)}
+#floatPanel #ah-bgm:checked::before{transform:translateX(17px)}
+#floatPanel #ah-bgm:disabled{opacity:.45;cursor:default}
+#floatPanel .ah-channel-mixers{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--ah-line,rgba(255,255,255,.08))}
+#floatPanel .ah-channel-mixers.is-muted{opacity:.5}
+#floatPanel .ah-channel-row{display:grid!important;grid-template-columns:var(--ah-label,68px) minmax(0,1fr) 36px!important;align-items:center!important;gap:8px!important;min-height:30px;font-size:13px;color:var(--ah-secondary,rgba(255,255,255,.78))}
+#floatPanel .ah-channel-row input[type="range"]{width:100%;min-width:0;margin:0;accent-color:var(--accent,#eaa671);cursor:pointer}
+#floatPanel .ah-channel-row output{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:var(--ah-secondary,rgba(255,255,255,.68))}
+@media(max-width:720px) and (orientation:portrait),(max-width:520px){
+ html.studio-viewer body #workspace-tools{--ah-space:16px;--ah-control:44px;--ah-label:76px}
+ html.studio-viewer body #workspace-tools #floatPanel :is(.interaction-content,#interaction-panel,.ah-audio-fields){gap:10px!important}
+}
+@media(max-width:359px),(max-height:520px) and (orientation:landscape){
+ html.studio-viewer body #workspace-tools{--ah-space:12px;--ah-control:40px;--ah-label:60px}
+}
+@media(min-width:521px) and (max-height:520px) and (orientation:landscape){
+ html.studio-viewer body #workspace-tools.has-open-tool{width:clamp(252px,35vw,316px)!important;min-width:0!important}
+ html.studio-viewer body #workspace-tools #floatPanel :is(.interaction-content,#interaction-panel,.ah-audio-fields){gap:9px!important}
+}
+
+html.studio-viewer body #workspace-tools #floatPanel #interaction-panel #interaction-more{border:0!important;background:transparent!important;padding:0!important;margin:0!important;box-shadow:none!important}
+html.studio-viewer body #workspace-tools #floatPanel #interaction-panel .interaction-actions{display:grid!important;gap:10px!important}
+html.studio-viewer body #workspace-tools #floatPanel #interaction-panel .interaction-actions button,
+html.studio-viewer body #workspace-tools #floatPanel .interaction-content :is(.ah-audio-fields,#interaction-more) select{
+ height:var(--ah-control)!important;min-height:var(--ah-control)!important;font-size:14px!important;box-sizing:border-box!important}
+html.studio-viewer body #workspace-tools #floatPanel .ah-audio-fields > label{display:grid!important;grid-template-columns:var(--ah-label) minmax(0,1fr)!important}
+html.studio-viewer body #workspace-tools #floatPanel #interaction-panel .interaction-actions button#btnNextAnimation:enabled {background:var(--ui-accent,#efab77)!important;color:var(--ui-accent-ink,#27190e)!important;border-color:transparent!important}
+html.studio-viewer body #workspace-tools #floatPanel #interaction-panel .interaction-actions button#exit-interaction{background:var(--ah-field)!important;border-color:var(--ah-line)!important;color:#eb9484!important}
+html[data-site-theme=light] body #workspace-tools #floatPanel #interaction-panel .interaction-actions button#exit-interaction{color:#a13b2d!important}
+}
+
+@layer workspace {
+html body #gridView .pack-head .pack-head-right :is(#modSearch,#btnSearchToggle,#packSort,#btnImportMore,#btnRescan,#btnCatalogEdit){box-sizing:border-box!important;min-height:42px!important;height:42px!important;font:inherit;font-size:14px!important;border-radius:10px!important}
+html body #gridView .pack-head .pack-head-right #btnImportMore{background:var(--ui-accent,#efaa75)!important;border-color:transparent!important;color:var(--ui-accent-ink,#211408)!important}
+html body #gridView #modList .pack-card{border:1px solid var(--ui-line,#8883)!important;border-radius:12px!important;box-shadow:none!important;overflow:hidden}
+html body #gridView #modList .pack-card-name{font-size:14px!important;padding:12px 14px!important;line-height:1.4!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:520px){html body #gridView .pack-head .pack-head-right{gap:8px!important}html body #gridView #modList .pack-card-name{font-size:13px!important;padding:10px!important}}
+}
+
+html body #gridView.ah-new-library .pack-head-right{display:none!important}
+html.offline-catalog-topmeta body #gridView.ah-new-library .pack-head{display:none!important}
+html body #gridView #packEmpty:not([hidden]){border:0!important;background:transparent!important;gap:12px!important}
+html body #gridView #packEmpty button{background:var(--ui-accent,#efaa75)!important;color:var(--ui-accent-ink,#211408)!important;min-height:42px;font-size:14px;font-weight:550;border-radius:10px}
+@media(min-width:721px){
+ html body #gridView .pack-title-box h1{font-size:22px!important;line-height:1.4!important}
+ html body #gridView .pack-title-box #btnCatalogEdit{font-size:13px!important;height:32px!important;border-radius:8px!important;padding:0 10px!important;background:var(--ui-field)!important}
+}
+
+/* Playback, parts, picture and export share the same sheet insets. */
+@layer workspace {
+html.studio-viewer body #workspace-tools.has-open-tool {--tool-pad:var(--ah-space)}
+html.studio-viewer body #workspace-tools #playbar .play-bottom > .play-transport {
+  display:grid!important;align-items:center!important;grid-template-columns:minmax(0,1fr) var(--ah-control) var(--ah-control) minmax(0,1fr)!important;
+  gap:6px!important;padding:0 var(--ah-space) 8px!important;box-sizing:border-box!important;
+}
+html.studio-viewer body #workspace-tools #playbar .play-transport:not(:has(.play-frames)) {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.studio-viewer body #workspace-tools #playbar .play-frames {display:contents!important}
+html.studio-viewer body #workspace-tools #playbar .play-transport :is(#pbPlay,#pbStepB,#pbStepF,#pbLoop):not([hidden]) {
+  grid-area:auto!important;grid-row:1!important;min-width:0!important;max-width:100%!important;width:100%!important;
+  min-height:var(--ah-control)!important;height:var(--ah-control)!important;box-sizing:border-box!important;
+  padding:0 6px!important;border-radius:9px!important;overflow:hidden!important;white-space:nowrap!important;
+}
+@container tool-drawer (max-width: 276px) {
+  html.studio-viewer body #workspace-tools #playbar .play-bottom > .play-transport {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html.studio-viewer body #workspace-tools #playbar .play-transport #pbPlay:not([hidden]) { grid-column:1!important; grid-row:1!important; }
+  html.studio-viewer body #workspace-tools #playbar .play-transport #pbLoop:not([hidden]) { grid-column:2!important; grid-row:1!important; }
+  html.studio-viewer body #workspace-tools #playbar .play-transport #pbStepB:not([hidden]) { grid-column:1!important; grid-row:2!important; }
+  html.studio-viewer body #workspace-tools #playbar .play-transport #pbStepF:not([hidden]) { grid-column:2!important; grid-row:2!important; }
+  html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .stage-background-custom {
+    grid-template-columns:40px minmax(0,1fr)!important;
+    gap:8px!important;
+  }
+  html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .stage-background-custom .stage-background-apply {
+    grid-column:1/-1!important;
+    width:100%!important;
+  }
+  html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .stage-background-presets button,
+  html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .picture-framing button {
+    padding:6px 8px!important;
+    font-size:12px!important;
+  }
+}
+@container tool-drawer (max-width: 240px) {
+  html.studio-viewer body #workspace-tools #playbar,
+  html.studio-viewer body #workspace-tools #floatPanel,
+  html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup {
+    --ah-space:10px;--ah-control:34px;--ah-label:52px;
+  }
+}
+html.studio-viewer body #workspace-tools #playbar :is(#pbPlay,#pbLoop)::after {display:block!important;font-size:13px!important}
+html.studio-viewer body #workspace-tools #playbar :is(#pbStepB,#pbStepF)::after {display:none!important}
+html.studio-viewer body #workspace-tools #playbar .play-timeline {padding:8px var(--ah-space) 6px!important}
+html.studio-viewer body #workspace-tools #playbar .play-timeline .play-label {display:block!important}
+html.studio-viewer body #workspace-tools #playbar .play-timeline .play-field {justify-content:space-between!important}
+html.studio-viewer body #workspace-tools #playbar .play-rate {margin:0 var(--ah-space) 8px!important}
+html.studio-viewer body #workspace-tools #playbar .play-rate > summary {min-height:calc(var(--ah-control) - 2px)!important;font-size:13px!important;box-sizing:border-box!important}
+html.studio-viewer body #workspace-tools #playbar > .rp-page.play-merged-anim {padding:0 var(--ah-space) 8px!important}
+html.studio-viewer body #workspace-tools #playbar :is(#animFilter,#animation-stage):not([hidden]) {
+  width:100%!important;min-width:0!important;max-width:100%!important;min-height:var(--ah-control)!important;height:var(--ah-control)!important;
+  border-radius:9px!important;padding:0 10px!important;box-sizing:border-box!important;font-size:13px!important;
+}
+html.studio-viewer body #workspace-tools #floatPanel .parts-search-row {
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px!important;align-items:center!important;
+}
+html.studio-viewer body #workspace-tools #floatPanel .parts-search-row :is(input[type=search],#exitPartEdit) {
+  min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important;
+  min-height:var(--ah-control)!important;height:var(--ah-control)!important;border-radius:9px!important;font-size:13px!important;
+}
+html.studio-viewer body #workspace-tools #floatPanel .parts-search-row .parts-search-icon {top:50%!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-search-row input {grid-column:1!important;grid-row:1!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-search-row .parts-pick-control {grid-column:2!important;grid-row:1!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-search-row #exitPartEdit {padding:0 10px!important;white-space:nowrap!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar {
+  display:grid!important;grid-template-columns:minmax(0,1fr) var(--ah-control) var(--ah-control)!important;gap:6px!important;align-items:center!important;
+}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar .parts-filters {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;grid-column:1!important;grid-row:1!important;flex:1 1 0!important;min-width:0!important;width:auto!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar .parts-undo {grid-column:2!important;grid-row:1!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar .parts-more {grid-column:3!important;grid-row:1!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar :is(.parts-undo,.parts-more) {min-height:var(--ah-control)!important;max-width:none!important;width:var(--ah-control)!important;flex:0 0 var(--ah-control)!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar button {min-width:0!important;width:100%!important;padding:0 4px!important;min-height:var(--ah-control)!important;font-size:12px!important;white-space:nowrap!important}
+html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar:not(:has(.parts-more)) {grid-template-columns:minmax(0,1fr) var(--ah-control)!important}
+html.studio-viewer body #workspace-tools.has-open-tool > .stage-popup.arthub-tool-popup[data-docked-tool] {
+  padding:0 var(--ah-space) var(--ah-space)!important;box-sizing:border-box!important;
+}
+html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup > .arthub-popup-head {
+  margin:0 calc(-1 * var(--ah-space)) 10px!important;width:auto!important;max-width:none!important;
+}
+html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup :is(.export-actions,.picture-framing,.stage-background-presets) button,
+html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup :is(.stage-background-apply,.stage-background-reset,.export-kind-tabs,.export-choice) {
+  min-height:var(--ah-control)!important;border-radius:8px!important;font-size:13px!important;box-sizing:border-box!important;
+}
+html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .export-actions:not([hidden]) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .export-actions button:is(:only-child,:has(+ [hidden])) {grid-column:1/-1!important}
+@media(max-width:720px) and (orientation:portrait), (max-width:520px), (max-height:520px) {
+ html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .export-actions {
+   position:sticky!important;bottom:0!important;z-index:3;padding:8px 0!important;background:var(--tool-surface,#191919)!important;
+ }
+}
+@media (max-width:720px) and (orientation:portrait), (max-width:520px) {
+ html.studio-viewer body #workspace-tools #playbar > .rp-page.play-merged-anim {min-height:210px!important}
+}
+}
+
+@layer workspace {
+html.studio-viewer body #workspace-tools .stage-popup.arthub-tool-popup .export-options {overflow:visible!important}
+@media (max-width:720px) and (orientation:portrait),(max-width:520px) {
+ html.studio-viewer body #workspace-tools.has-open-tool > .stage-popup.arthub-tool-popup[data-docked-tool="siteExport"].export-popup {
+    overflow:visible!important;max-height:none!important;
+    padding-bottom:10px!important;
+ }
+}
+@container tool-drawer (max-width: 240px) {
+  /* Placed AFTER base rules so narrow drawer overrides always win */
+  html.studio-viewer body #workspace-tools :is(button,[role="button"],select,input,summary,label) {
+    min-width:0!important;
+  }
+  html.studio-viewer body #workspace-tools :is(button,[role="button"],select,summary) {
+    min-height:34px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-search-row {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:6px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-search-row .parts-search-icon {
+    top:calc(var(--ah-control, 34px) / 2)!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-search-row .parts-pick-control {
+    grid-column:1!important;
+    grid-row:2!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar .parts-filters {
+    grid-column:1 / -1!important;
+    grid-row:1!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:6px!important;
+    width:100%!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-filters button {
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+    font-size:11.5px!important;
+    padding:0 4px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar .parts-undo {
+    grid-column:1!important;
+    grid-row:2!important;
+    width:100%!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar .parts-more {
+    grid-column:2!important;
+    grid-row:2!important;
+    width:100%!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .parts-toolbar button {
+    font-size:11.5px!important;
+    padding:0 4px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .interaction-content :is(.ah-field,label,.ah-interaction-status),
+  html.studio-viewer body #workspace-tools #floatPanel .ah-audio-fields > label {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:4px!important;
+    font-size:12px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel #hints button[data-hint-mode] {
+    font-size:11.5px!important;
+    padding:0 2px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .interaction-content .interaction-actions button {
+    font-size:12px!important;
+    padding:0 6px!important;
+  }
+  html.studio-viewer body #workspace-tools #floatPanel .ah-channel-row {
+    grid-template-columns:42px minmax(0,1fr) 32px!important;
+    gap:4px!important;
+    font-size:12px!important;
+  }
+  html.studio-viewer body #workspace-tools .arthub-fx-panel,
+  html.studio-viewer body #workspace-tools .arthub-fx-section-body,
+  html.studio-viewer body #workspace-tools .arthub-fx-group {
+    min-width:0!important;
+  }
+  html.studio-viewer body #workspace-tools .arthub-fx-presets,
+  html.studio-viewer body #workspace-tools .arthub-fx-actions,
+  html.studio-viewer body #workspace-tools .arthub-fx-file {
+    gap:5px!important;
+  }
+  html.studio-viewer body #workspace-tools .arthub-fx-presets button,
+  html.studio-viewer body #workspace-tools .arthub-fx-actions button,
+  html.studio-viewer body #workspace-tools .arthub-fx-file button {
+    min-height:34px!important;
+    padding:4px 4px!important;
+    font-size:11.5px!important;
+  }
+  html.studio-viewer body #workspace-tools .arthub-fx-row2 {
+    flex-wrap:wrap!important;
+    gap:4px!important;
+  }
+  html.studio-viewer body #workspace-tools .arthub-fx-row2 .arthub-fx-title {
+    flex:1 0 100%!important;
+  }
+  html.studio-viewer body #workspace-tools .arthub-fx-save-preset {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:5px!important;
+  }
+}
+}

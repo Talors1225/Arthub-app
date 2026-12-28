@@ -1,0 +1,947 @@
+@import url('./catalog-editor.css?v=20261127-nav-edit');
+@import url('./workspace-catalog.css?v=20261225-scroll3');
+@import url('./workspace-panels.css?v=20261225-scroll3');
+
+@property --rail-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --rail-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* Keep the native stage and editing controls. The workspace owns placement. */
+@layer workspace {
+  .studio-viewer .stage-zoom-hud { display: none !important; }
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+    .studio-viewer { --mobile-dock-size: var(--workspace-dock-height); }
+  }
+  .studio-viewer.directory-catalog #gridView { display: none !important; }
+  .studio-viewer.has-art :is(#status, #stage-info) {
+    visibility: hidden !important;
+    pointer-events: none;
+  }
+  .studio-viewer #playbar.collapsed,
+  .studio-viewer #playbarToggle {
+    display: none !important;
+  }
+  .studio-viewer .site-more-menu {
+    height: auto !important;
+  }
+  .studio-viewer .workspace-variants:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px 0 9px;
+    font-size: 12px;
+  }
+  .studio-viewer .workspace-variants select {
+    flex: 1;
+    min-width: 0;
+  }
+  .studio-viewer .stage-popup:has(.alias-input) {
+    top: 55px !important;
+  }
+  .studio-viewer #floatPanel .bd2-voice-controls {
+    position: static !important; display: grid; width: 100%; max-width: 100%;
+    padding: 0; gap: 8px; border: 0; background: transparent; box-shadow: none;
+  }
+  .studio-viewer .bd2-voice-controls:not([hidden]) + .bd2-voice-availability { display: none; }
+  .studio-viewer body:has(#workspace-tools > #kPal.open) {
+    --tools-display: flex;
+  }
+  .studio-viewer #workspace-tools:has(#kPal.open) { z-index: 301; }
+  .studio-viewer #workspace-tools > #kPal.open {
+    display: flex !important;
+    flex-direction: column;
+    padding: 0;
+    background: var(--tool-surface) !important;
+    backdrop-filter: none !important;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-panel {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--tool-gap);
+    min-width: 0;
+    min-height: 0;
+    padding: var(--tool-pad) !important;
+  }
+  .studio-viewer #workspace-tools #kPalInput {
+    flex: none;
+    min-width: 0;
+    height: 38px;
+    margin: 0;
+    padding: 0 9px !important;
+    border: 1px solid var(--tool-edge);
+    border-radius: 6px;
+    background: var(--tool-field);
+    font-size: 14px;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-list {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-item {
+    display: grid;
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 8px;
+    padding: 8px !important;
+    overflow-wrap: anywhere;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-group {
+    justify-self: start;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-title {
+    min-width: 0;
+    font-weight: 550;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-sub {
+    grid-column: 2;
+  }
+  .studio-viewer #workspace-tools #kPal .kpal-sub:empty {
+    display: none;
+  }
+    .studio-viewer :is(#toolStrip, #siteMobileDock) :is(#siteAnim, #siteParts):not(:has(svg))::before {
+      content: '';
+      flex: none !important;
+      display: block !important;
+      width: 16px;
+      height: 16px;
+      background: currentColor;
+      mask: center/contain no-repeat var(--action-icon);
+    }
+    .studio-viewer :is(#toolStrip, #siteMobileDock) > button > span {
+      display: none !important;
+    }
+    .studio-viewer #siteAnim {
+      --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect fill='none' stroke='black' stroke-width='2' x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m10 8 6 4-6 4z'/%3E%3C/svg%3E");
+    }
+    .studio-viewer #siteParts {
+      --action-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E");
+    }
+  .studio-viewer .site-picking-bar { display: none !important; }
+  .studio-viewer #sitePlaybackGroup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    background: var(--tool-field);
+    border: 1px solid var(--tool-edge);
+    border-radius: 6px;
+    box-sizing: border-box;
+  }
+  .studio-viewer #sitePlaybackGroup > button {
+    display: grid !important;
+    place-items: center;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: var(--tool-muted) !important;
+  }
+  .studio-viewer #sitePlaybackGroup > button:hover {
+    background: var(--tool-current) !important;
+    color: var(--tool-ink) !important;
+  }
+  .studio-viewer #sitePlaybackGroup > #sitePlayback[aria-expanded='true'] {
+    background: var(--tool-current) !important;
+    color: var(--accent) !important;
+  }
+  .studio-viewer #burstAccess {
+    left: calc(var(--stage-left, 0px) + max(12px, env(safe-area-inset-left))) !important;
+    top: calc(max(52px, env(safe-area-inset-top)) + 10px) !important;
+  }
+  @media (min-width: 721px), (min-width: 521px) and (orientation: landscape) {
+    .studio-viewer {
+      --studio-rail: var(--workspace-rail-width);
+      --studio-right-safe: var(--studio-rail);
+    }
+    .studio-viewer #burstAccess {
+      /* The desktop resource title occupies a separate row below the toolbar. */
+      top: calc(max(8px, env(safe-area-inset-top)) + 92px) !important;
+    }
+    .studio-viewer
+      body:not(.immersive, .viewer-immersive):not(:has(#gridView.open)):has(
+        #workspace-tools
+          > :is(#playbar:not(.collapsed), #floatPanel.open, [data-docked-tool], .site-more-menu)
+      ) {
+      --studio-right-safe: calc(var(--studio-rail) + var(--workspace-tool-width));
+    }
+    .studio-viewer body:is(.immersive, .viewer-immersive) {
+      --studio-right-safe: 0px;
+    }
+    .studio-viewer #interaction-hint-nav {
+      right: calc(var(--studio-right-safe) + 14px) !important;
+      bottom: max(14px, env(safe-area-inset-bottom)) !important;
+      z-index: 55 !important;
+      max-width: calc(100vw - var(--studio-right-safe) - 28px);
+      box-shadow: var(--ui-shadow-sm);
+    }
+    .studio-viewer .toast-wrap {
+      right: calc(var(--studio-right-safe) + 14px) !important;
+      bottom: max(14px, env(safe-area-inset-bottom)) !important;
+      max-width: calc(100vw - var(--studio-right-safe) - 28px);
+    }
+    .studio-viewer .recording-bar {
+      left: calc((100vw - var(--studio-right-safe)) / 2) !important;
+    }
+    .studio-viewer #siteMobileDock {
+      display: none !important;
+    }
+    .studio-viewer body:not(.immersive, .viewer-immersive) #stage {
+      position: fixed !important;
+      inset: 0 !important;
+      width: auto !important;
+      height: 100% !important;
+    }
+    .studio-viewer body:not(.immersive,.viewer-immersive) #skillBurstLayer {
+      left: 0 !important;
+      right: 0 !important;
+    }
+    .studio-viewer #toolStrip {
+      position: fixed !important;
+      top: max(12px, calc(50dvh - var(--rail-total-h, 408px) / 2)) !important;
+      right: 12px !important;
+      bottom: auto !important;
+      left: auto !important;
+      z-index: 42;
+      width: var(--studio-rail) !important;
+      height: var(--rail-top-h, 342px) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center;
+      justify-content: flex-start !important;
+      transform: none !important;
+      padding: 10px 6px 14px !important;
+      gap: 4px !important;
+      border: 1px solid color-mix(in srgb, var(--tool-edge) 76%, transparent) !important;
+      border-bottom: 0 !important;
+      border-radius: 14px 14px 0 0 !important;
+      box-shadow: 0 14px 36px rgb(0 0 0 / 0.36) !important;
+      overflow-y: auto;
+      scrollbar-width: none;
+      scroll-padding-block: 18px;
+      box-sizing: border-box;
+      background: color-mix(in srgb, var(--tool-surface) 82%, transparent) !important;
+      backdrop-filter: blur(16px);
+    }
+    @supports (animation-timeline: scroll()) {
+      .studio-viewer #toolStrip {
+        --rail-fade-size: 18px;
+        mask:
+          linear-gradient(black, black) no-clip subtract,
+          linear-gradient(to bottom, black, transparent) 0 0 / 100% var(--rail-fade-start) no-repeat no-clip,
+          linear-gradient(to bottom, transparent, black) 0 100% / 100% var(--rail-fade-end) no-repeat no-clip;
+        animation: rail-fade-start linear both, rail-fade-end linear both;
+        animation-timeline: scroll(self block);
+        animation-range: 0 var(--rail-fade-size), calc(100% - var(--rail-fade-size)) 100%;
+      }
+    }
+    .studio-viewer #toolStrip > :is(.strip-sep, .rail-sep, .tool-zoom) {
+      display: none !important;
+    }
+    .studio-viewer #toolStrip > button:not([hidden], .kit-secondary-tool) {
+      flex: 0 0 42px !important;
+      display: flex !important;
+      width: 100% !important;
+      height: 42px !important;
+      min-width: 0 !important;
+      min-height: 42px !important;
+      padding: 2px 3px !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 2px !important;
+      border: 0 !important;
+      border-radius: var(--ui-radius) !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      background: transparent !important;
+      color: var(--text-dim);
+      transition: background-color 0.14s, color 0.14s;
+    }
+    .studio-viewer #toolStrip > button svg {
+      width: 16px !important;
+      height: 16px !important;
+      flex: none !important;
+      display: block !important;
+    }
+    .studio-viewer #toolStrip > button:hover {
+      background: var(--panel2) !important;
+      color: var(--tool-ink) !important;
+    }
+    .studio-viewer #toolStrip > button:not([hidden], .kit-secondary-tool)::after {
+      content: attr(data-action-label);
+      display: block !important;
+      max-width: 100%;
+      text-align: center;
+      white-space: nowrap;
+      font:
+        500 10.5px/1.15 system-ui,
+        'Microsoft YaHei UI',
+        sans-serif !important;
+    }
+    .studio-viewer #toolStrip > #sitePlayback {
+      order: -6;
+    }
+    .studio-viewer #toolStrip > #sitePlaybackGroup {
+      display: none !important;
+    }
+    .studio-viewer #toolStrip > button[aria-expanded='true'],
+    .studio-viewer #toolStrip > #btnStagePan[aria-pressed='true'] {
+      color: var(--tool-ink) !important;
+      background: var(--tool-current) linear-gradient(var(--accent), var(--accent)) 2px center / 2.5px 18px no-repeat !important;
+      box-shadow: none !important;
+    }
+    .studio-viewer #toolStrip > button[aria-expanded='true'] svg,
+    .studio-viewer #toolStrip > #btnStagePan[aria-pressed='true'] svg {
+      color: var(--accent) !important;
+    }
+    .studio-viewer #toolStrip > :is(#siteAnim, #siteParts)[aria-expanded='true']::before {
+      background: var(--accent);
+    }
+    .studio-viewer.minimal-mode #toolStrip > :is(#siteParts, #siteExport, #btnBg, .kit-more-tool, #btnNextAnimation) {
+      display: none !important;
+    }
+    .studio-viewer #toolStrip > #siteAnim {
+      order: -5;
+    }
+    .studio-viewer #toolStrip > #siteParts {
+      order: -4;
+    }
+    .studio-viewer #toolStrip > #siteVoice {
+      order: -3;
+    }
+    .studio-viewer #toolStrip > #siteVoice.is-muted svg {
+      opacity: 0.52;
+    }
+    .studio-viewer #toolStrip > :is(#btnVoice, #btnVoiceSettings) {
+      display: none !important;
+    }
+    .studio-viewer #toolStrip > :is(#btnStagePan, #btnNextAnimation, #btnSwitchForm) {
+      order: -2;
+    }
+    .studio-viewer #workspace-tools > .stage-popup[data-docked-tool='siteVoice'] {
+      height: 100% !important;
+      overflow: hidden !important;
+    }
+    .studio-viewer #toolStrip > #siteExport {
+      order: -1;
+    }
+    .studio-viewer #toolStrip > #btnBg {
+      order: 0;
+    }
+    .studio-viewer #toolStrip > #btnPresetImmersive {
+      order: 1;
+    }
+    .studio-viewer #toolStrip > :is(.workspace-settings-trigger.kit-more-tool, #btnLocalTextures) {
+      display: none !important;
+    }
+    .studio-viewer .rail-tooltip {
+      position: fixed;
+      z-index: 90;
+      padding: 5px 9px;
+      border: 1px solid var(--tool-edge);
+      border-radius: 6px;
+      background: var(--tool-surface);
+      color: var(--tool-ink);
+      font: 12px/1.3 system-ui, 'Microsoft YaHei UI', sans-serif;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: var(--ui-shadow-md, 0 6px 18px rgb(0 0 0 / 0.24));
+    }
+    .studio-viewer [popover="hint"].rail-tooltip {
+      inset: auto;
+      margin: 0 8px 0 0;
+      position-area: inline-start;
+      position-try-fallbacks: flip-inline;
+    }
+    .studio-viewer #toolStrip [interestfor] {
+      interest-delay: 0.2s 0.1s;
+    }
+    .studio-viewer body:is(.immersive, .viewer-immersive) #toolStrip {
+      display: none !important;
+    }
+  }
+  @media (min-width: 521px) and (orientation: landscape) and (max-height: 520px) {
+    .studio-viewer #toolStrip {
+      top: 12px !important;
+      bottom: calc(var(--workspace-utilities-height) + 12px) !important;
+      height: auto !important;
+      justify-content: stretch !important;
+      padding: 4px 3px 0 !important;
+      gap: 0 !important;
+    }
+    .studio-viewer #toolStrip > button:not([hidden], .kit-secondary-tool) {
+      flex: 1 1 0 !important;
+      height: auto !important;
+      min-height: 30px !important;
+      padding: 2px !important;
+      gap: 2px !important;
+    }
+    .studio-viewer #toolStrip > button svg {
+      width: 15px !important;
+      height: 15px !important;
+    }
+    .studio-viewer #toolStrip > button:not([hidden], .kit-secondary-tool)::after {
+      font: 500 10px/1.1 system-ui, 'Microsoft YaHei UI', sans-serif !important;
+    }
+  }
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+    /* Navigation already owns all input until dismissed. Preserve the selected
+       tool and its footprint while clearing the inactive controls from view. */
+    .studio-viewer.navigation-open :is(#workspace-tools,.stage-zoom-hud) {
+      visibility: hidden !important;
+    }
+    .studio-viewer body.site-settings-open :is(#workspace-tools,.stage-zoom-hud) {
+      visibility: hidden !important;
+    }
+    /* Keep artwork continuously visible on the left: dock mobile tools as a narrow right-side drawer. */
+    .studio-viewer #workspace-tools,
+    .studio-viewer #workspace-tools:has(> #playbar:not(.collapsed)),
+    .studio-viewer #workspace-tools:has(> #floatPanel.open),
+    .studio-viewer #workspace-tools:has(> .stage-popup.arthub-tool-popup),
+    .studio-viewer #workspace-tools:has(> .site-more-menu) {
+      top: calc(52px + env(safe-area-inset-top));
+      bottom: var(--mobile-dock-size);
+      right: 0;
+      left: auto;
+      width: clamp(164px, 44vw, 200px);
+      height: auto;
+      max-height: none;
+      border: 0 !important;
+      border-left: 1px solid var(--tool-edge) !important;
+      border-radius: 12px 0 0 12px !important;
+      background: var(--tool-surface, #15171c) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: var(--ui-shadow-md, -8px 0 24px rgb(0 0 0 / 0.28)) !important;
+    }
+    .studio-viewer #workspace-tools > :is(#playbar:not(.collapsed), #floatPanel.open, .arthub-tool-popup, .site-more-menu) {
+      background: transparent !important;
+    }
+    .studio-viewer.minimal-mode #siteMobileDock > :is(#siteParts, #siteExport) {
+      display: none !important;
+    }
+    .studio-viewer #workspace-tools:has(#floatPanel.open[data-tab='parts'] #exitPartEdit[aria-pressed='true']) {
+      top: auto;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: auto;
+      border-left: 0 !important;
+      border-top: 1px solid var(--tool-edge) !important;
+      border-radius: 12px 12px 0 0 !important;
+    }
+    .studio-viewer #workspace-tools:has(#floatPanel.open[data-tab='parts'] #exitPartEdit[aria-pressed='true']) #floatPanel {
+      display: none !important;
+    }
+    .studio-viewer #workspace-tools:has(#floatPanel.open[data-tab='parts'] #exitPartEdit[aria-pressed='true']) > .site-picking-bar {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px !important;
+      color: var(--tool-muted);
+      font: 12.5px/1.3 system-ui, sans-serif;
+    }
+    .studio-viewer .site-picking-bar button {
+      flex: none;
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font: 600 13px/1 system-ui, sans-serif;
+    }
+    .studio-viewer body:not(.immersive,.viewer-immersive) #skillBurstLayer {
+      top: calc(52px + env(safe-area-inset-top)) !important;
+      bottom: var(--mobile-dock-size) !important;
+      left: 0 !important;
+      right: var(--stage-inset, 0px) !important;
+    }
+    .studio-viewer #skillBurstLayer canvas { width: min(100%, calc((100dvh - 52px - env(safe-area-inset-top) - var(--mobile-dock-size)) * .8)) !important; }
+    .studio-viewer body:not(.immersive,.viewer-immersive):not(:has(#gridView.open)) #siteMobileDock:not([hidden]) {
+      position: fixed !important;
+      inset: auto 0 0 0 !important;
+      z-index: 45;
+      display: grid !important;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      touch-action: manipulation;
+      align-items: center;
+      gap: 2px !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: var(--mobile-dock-size) !important;
+      min-height: var(--mobile-dock-size) !important;
+      box-sizing: border-box !important;
+      transform: none !important;
+      padding: 2px max(4px, env(safe-area-inset-right)) max(2px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)) !important;
+      margin: 0 !important;
+      border: 0 !important;
+      border-top: 1px solid var(--tool-edge) !important;
+      border-radius: 0 !important;
+      background: var(--tool-surface) !important;
+    }
+    .studio-viewer #siteMobileDock > #sitePlaybackGroup {
+      display: none !important;
+    }
+    .studio-viewer #siteMobileDock > button:not([hidden]) {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      height: 46px !important;
+      min-height: 44px !important;
+      padding: 2px !important;
+      margin: 0 !important;
+      font-size: 0 !important;
+      line-height: 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 7px !important;
+      box-shadow: none !important;
+      color: var(--tool-muted) !important;
+      transition: background-color 0.14s, color 0.14s;
+    }
+    .studio-viewer #siteMobileDock > button:not([hidden]) svg {
+      width: 16px !important;
+      height: 16px !important;
+      flex: none !important;
+      display: block !important;
+    }
+    .studio-viewer #siteMobileDock > button:not([hidden])::after {
+      display: block !important;
+      content: attr(data-action-label);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font: 500 10.5px/1.1 system-ui, 'Microsoft YaHei UI', sans-serif !important;
+    }
+    .studio-viewer #siteMobileDock > :is(#siteAnim, #siteParts)::before {
+      flex: none;
+      width: 16px;
+      height: 16px;
+    }
+    .studio-viewer #siteMobileDock > button[aria-expanded='true'] {
+      background: var(--tool-current) !important;
+      color: var(--tool-ink) !important;
+      box-shadow: inset 0 2px var(--accent) !important;
+    }
+    .studio-viewer #siteMobileDock > button[aria-expanded='true'] svg {
+      color: var(--accent) !important;
+    }
+    .studio-viewer #siteMobileDock > :is(#siteAnim, #siteParts)[aria-expanded='true']::before {
+      background: var(--accent);
+    }
+    .studio-viewer #siteMobileDock > #siteVoice.is-muted svg {
+      opacity: 0.55;
+    }
+    .studio-viewer #toolStrip { display: none !important; }
+    .studio-viewer #workspace-tools :is(.site-playback-head,.rp-panel-head,.arthub-popup-head) {
+      height: 40px !important;
+      min-height: 40px !important;
+      padding: 0 6px 0 10px !important;
+      gap: 4px !important;
+      background: transparent !important;
+      touch-action: none;
+      user-select: none;
+    }
+    .studio-viewer #workspace-tools :is(.site-playback-head,.rp-panel-head,.arthub-popup-head)::before {
+      display: none !important;
+    }
+    .studio-viewer #workspace-tools :is(.site-playback-head > span, #site-panel-title, .arthub-popup-head strong) {
+      font-size: 13.5px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .studio-viewer #workspace-tools :is(#sitePlaybackClose,.rp-panel-close,.arthub-popup-close) {
+      min-width: 34px !important;
+      min-height: 32px !important;
+      height: 32px !important;
+      padding: 0 5px !important;
+      font-size: 11.5px !important;
+      margin-left: auto !important;
+    }
+    .studio-viewer #workspace-tools #playbar .site-playback-head .play-anim-count {
+      margin-left: 0;
+      font-size: 10.5px;
+    }
+    .studio-viewer #workspace-tools :is(#floatPanel, #playbar, .arthub-tool-popup) :is(input[type='text'], input[type='search'], input[type='number'], select) {
+      font-size: 14px !important;
+      height: 34px !important;
+      min-height: 34px !important;
+      padding: 0 8px !important;
+    }
+    .studio-viewer #workspace-tools #floatPanel .parts-controls .parts-search-row input {
+      padding: 0 8px 0 30px !important;
+    }
+    .studio-viewer #workspace-tools .site-more-menu > button { min-height: 38px !important; }
+    .studio-viewer #status {
+      top: 56px !important;
+      max-width: calc(100vw - var(--stage-inset, 0px) - 20px) !important;
+    }
+    .studio-viewer #interaction-hint-nav {
+      right: max(10px, env(safe-area-inset-right)) !important;
+      bottom: calc(var(--mobile-dock-size) + 10px) !important;
+      z-index: 55 !important;
+      max-width: calc(100vw - 20px);
+      box-shadow: var(--ui-shadow-sm);
+    }
+    .studio-viewer
+      body:has(
+        #workspace-tools
+          > :is(#playbar:not(.collapsed), #floatPanel.open, [data-docked-tool], .site-more-menu)
+      )
+      #interaction-hint-nav {
+      left: max(10px, env(safe-area-inset-left)) !important;
+      right: auto !important;
+      max-width: calc(100vw - clamp(164px, 44vw, 200px) - 18px);
+    }
+    .studio-viewer .toast-wrap {
+      right: max(10px, env(safe-area-inset-right)) !important;
+      left: max(10px, env(safe-area-inset-left)) !important;
+      bottom: calc(var(--mobile-dock-size) + 10px) !important;
+      align-items: center;
+    }
+    .studio-viewer body:has(#workspace-tools > :is(#floatPanel.open, #playbar:not(.collapsed), [data-docked-tool], .site-more-menu))
+      :is(.toast-wrap, .recording-bar) {
+      --message-inset: max(8px, env(safe-area-inset-left));
+      left: var(--message-inset) !important;
+      right: auto !important;
+      max-width: calc(100vw - var(--offline-drawer-width, clamp(164px, 44vw, 200px)) - var(--message-inset) - 8px);
+      transform: none;
+    }
+  }
+
+  @media (max-width: 720px) and (orientation: portrait) and (prefers-reduced-motion: no-preference), (max-width: 520px) and (prefers-reduced-motion: no-preference) {
+    .studio-viewer #workspace-tools { animation: open-touch-side 140ms ease-out; }
+    @keyframes open-touch-side {
+      from { transform: translateX(12px); opacity: .75; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  }
+
+  @keyframes rail-fade-start {
+    to { --rail-fade-start: var(--rail-fade-size); }
+  }
+  @keyframes rail-fade-end {
+    from { --rail-fade-end: var(--rail-fade-size); }
+  }
+}
+
+
+
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer .stage-popup.arthub-tool-popup .export-kind-tabs,
+  .studio-viewer .stage-popup.arthub-tool-popup .opt-row { gap: 6px !important; }
+  .studio-viewer .stage-popup.arthub-tool-popup :is(.export-options, .video-options) {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+/* ===== Android WebView 不支持 :has() 的兜底：用 JS 同步的类名控制工具面板 ===== */
+.studio-viewer #workspace-tools.has-open-tool {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+    .studio-viewer #workspace-tools.has-open-tool :is(.arthub-popup-head, .panel-head, .site-playback-head) {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 5 !important;
+    background: var(--tool-surface, var(--panel, #17181c)) !important;
+  }
+  .studio-viewer #workspace-tools.has-open-tool > .site-picking-bar,
+  .studio-viewer #workspace-tools.has-open-tool > .panel-resize-handle {
+    display: none !important;
+  }
+}
+/* 手机底部功能栏：增大可点区域，防止点不中 */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer #siteMobileDock:not([hidden]) {
+    width: min(340px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+  .studio-viewer #siteMobileDock > button:not([hidden]) {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 38px !important;
+    height: 44px !important;
+  }
+}
+
+/* WebView 不支持 color-mix，面板背景用实色，避免出现半透明空框 */
+.studio-viewer #workspace-tools.has-open-tool {
+  background: var(--tool-surface, var(--panel, #17181c)) !important;
+}
+
+/* 右侧抽屉本身不拦截舞台拖动，只有里面的面板接收触摸 */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer #workspace-tools.has-open-tool {
+    pointer-events: none !important;
+  }
+  .studio-viewer #workspace-tools.has-open-tool > :is(#floatPanel.open, #playbar:not(.collapsed), .stage-popup.arthub-tool-popup, .export-popup, .site-picking-bar) {
+    pointer-events: auto !important;
+  }
+}
+
+/* 手机部件面板：全部/已隐藏/撤销/更多 一行排列，不再互相重叠 */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer #floatPanel .parts-toolbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+  }
+  .studio-viewer #floatPanel .parts-filters {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+    overflow: hidden !important;
+  }
+  .studio-viewer #floatPanel .parts-filters button {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    padding: 0 5px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .studio-viewer #floatPanel .parts-toolbar :is(.parts-undo, .parts-more) {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: inline-grid !important;
+    place-items: center !important;
+  }
+}
+
+/* 部件筛选文字完整显示：筛选按钮独占一行，撤销/更多另起一行靠右 */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer #floatPanel .parts-toolbar {
+    flex-wrap: wrap !important;
+    row-gap: 5px !important;
+  }
+  .studio-viewer #floatPanel .parts-filters {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+  .studio-viewer #floatPanel .parts-filters button {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    padding: 0 6px !important;
+  }
+  .studio-viewer #floatPanel .parts-toolbar .parts-undo {
+    margin-left: auto !important;
+  }
+}
+
+/* 高优先级兜底：无论父级抽屉怎样定位，手机工具面板都固定在右侧 */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer #workspace-tools > .stage-popup.arthub-tool-popup,
+  .studio-viewer #workspace-tools > .export-popup {
+    position: fixed !important;
+    left: auto !important;
+    right: 8px !important;
+    top: calc(52px + env(safe-area-inset-top, 0px)) !important;
+    bottom: calc(var(--mobile-dock-size, 64px) + 8px) !important;
+    width: min(212px, 66vw) !important;
+    max-width: 80vw !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    z-index: 340 !important;
+    box-sizing: border-box !important;
+  }
+  .studio-viewer #workspace-tools > .export-popup {
+    width: min(244px, 72vw) !important;
+  }
+}
+
+/* 手机底部功能栏：互动等激活按钮显示橙色，不被通用 tool-muted 颜色覆盖 */
+@media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+  .studio-viewer #siteMobileDock > button:not([hidden]):is(.on, [aria-pressed='true']) {
+    color: var(--accent) !important;
+    background: var(--accent-dim-bg) !important;
+    box-shadow: inset 0 -2px var(--accent) !important;
+  }
+  .studio-viewer #siteMobileDock > button:not([hidden]):is(.on, [aria-pressed='true']) svg {
+    color: var(--accent) !important;
+  }
+  .studio-viewer #siteMobileDock > button:not([hidden]):is(.on, [aria-pressed='true'])::before {
+    background: var(--accent) !important;
+  }
+}
+
+@layer workspace {
+/* Restore 1.0 / 1.1 narrow right-side drawer on portrait phones so full artwork remains visible on the left. */
+@media (max-width:720px) and (orientation:portrait), (max-width:520px) {
+ html.studio-viewer body #workspace-tools.has-open-tool {
+   position:fixed!important;
+   top:calc(52px + env(safe-area-inset-top,0px))!important;
+   bottom:var(--mobile-dock-size,60px)!important;
+   right:0!important;left:auto!important;inset:calc(52px + env(safe-area-inset-top,0px)) 0 var(--mobile-dock-size,60px) auto!important;
+   width:clamp(176px,46vw,214px)!important;max-width:78vw!important;min-width:0!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;
+   touch-action:pan-y;-webkit-overflow-scrolling:touch;
+   display:flex!important;flex-direction:column!important;z-index:320!important;box-sizing:border-box!important;
+   padding:0!important;border:0!important;border-left:1px solid var(--tool-edge,#393939)!important;
+   border-radius:12px 0 0 12px!important;
+   box-shadow:-6px 0 24px rgb(0 0 0 / 0.28)!important;transform:none!important;
+   pointer-events:auto!important;
+   background: var(--tool-surface, #15171c) !important;
+   backdrop-filter: none !important;
+   -webkit-backdrop-filter: none !important;
+ }
+ html.studio-viewer body #workspace-tools.has-open-tool.ah-export-open {
+   width:clamp(224px,60vw,268px)!important;max-width:82vw!important;
+ }
+ html.studio-viewer body #workspace-tools.has-open-tool > :is(#floatPanel.open,.stage-popup.arthub-tool-popup,.export-popup,#playbar:not(.collapsed)){
+   flex:0 0 auto!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;
+   min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;
+   overflow:visible!important;background:transparent!important;border:none!important;box-sizing:border-box!important;
+   pointer-events:auto!important;
+ }
+ html.studio-viewer body #workspace-tools .panel-resize-handle{display:none!important}
+ html.studio-viewer body #workspace-tools .rp-page.on{height:auto!important;max-height:none!important;overflow:visible!important}
+ html.studio-viewer body #workspace-tools :is(#animList,#animChips,#skinChips,.parts-list,#fated-parts-list,#slotList,.viewer-parts-list){height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch}
+ html.studio-viewer body #workspace-tools :is(#animList,#animChips,#skinChips,.parts-list,#fated-parts-list,#slotList,.viewer-parts-list) :is(button,label,.anim-row,.part-row,.slot-row){touch-action:pan-y!important}
+ html.studio-viewer body #workspace-tools :is(button,summary,label,a,select):not(.panel-resize-handle){touch-action:pan-y!important}
+ html.studio-viewer body #workspace-tools input[type="range"]{touch-action:pan-x!important}
+ html.studio-viewer body #workspace-tools :is(.rp-panel-head,.arthub-popup-head,.site-playback-head){position:sticky!important;top:0!important;z-index:10;background:var(--tool-surface,#191919)!important}
+ html.studio-viewer body #workspace-tools.has-open-tool:has(#exitPartEdit[aria-pressed="true"]){
+   top:auto!important;left:0!important;right:0!important;bottom:var(--mobile-dock-size,60px)!important;
+   inset:auto 0 var(--mobile-dock-size,60px) 0!important;
+   width:100%!important;max-width:none!important;height:auto!important;max-height:30dvh!important;
+   border-left:0!important;border-top:1px solid var(--tool-edge,#393939)!important;
+   border-radius:12px 12px 0 0!important;
+ }
+}
+@media(min-width:521px) and (max-height:520px) and (orientation:landscape) {
+  html.studio-viewer body #workspace-tools.has-open-tool {
+    position:fixed!important;inset:0 var(--workspace-rail-width,52px) 0 auto!important;
+    width:clamp(220px,32vw,300px)!important; height:100dvh!important;max-height:100dvh!important;
+    overflow:auto!important; padding:0!important;border-radius:0!important;box-sizing:border-box;
+  }
+  html.studio-viewer body #workspace-tools.has-open-tool > :is(#floatPanel.open,.stage-popup.arthub-tool-popup,.export-popup,#playbar:not(.collapsed)) {
+    inset:auto!important;position:relative!important;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;overflow:auto!important;
+  }
+}
+}
+
+/* Unlayered mobile touch-scroll guarantee (runs inside viewer iframes on ALL viewports) */
+#workspace-tools.has-open-tool,
+#workspace-tools .rp-page.on,
+#animList,
+#animChips,
+#skinChips,
+.parts-list,
+#fated-parts-list,
+#slotList,
+.viewer-parts-list,
+.char-list,
+.site-more-menu,
+#gridView #thumbGrid,
+.export-popup .export-options,
+.export-popup .video-options {
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+#workspace-tools :is(button, summary, label, a, select, .anim-row, .part-row, .slot-row):not(.panel-resize-handle),
+#animList > .anim-row,
+#animList button,
+#animChips > button,
+#skinChips > button,
+.parts-list :is(button, label),
+#fated-parts-list :is(button, label),
+#slotList button,
+.viewer-parts-list button,
+.char-list :is(button, a, .char-item, .char-card),
+.site-more-menu :is(button, a, label, summary),
+#gridView #thumbGrid :is(button, a, .thumb-card),
+.export-popup :is(.export-options, .video-options) :is(button, label, summary, select) {
+  touch-action: pan-y !important;
+}
+#workspace-tools input[type="range"] {
+  touch-action: pan-x !important;
+}
+
+@layer workspace {
+  html.studio-viewer.offline-handheld body :is(#toolStrip,#siteMobileDock) > button.workspace-settings-trigger.kit-more-tool {
+    display:none!important;
+  }
+  html.studio-viewer.offline-handheld body #toolStrip {
+    /* The phone has no bottom settings section. Drop the generic 96px cap,
+       align both edges with the drawer, and distribute the seven targets. */
+    --workspace-utilities-height:0px;
+    top:max(12px,env(safe-area-inset-top))!important;bottom:max(12px,env(safe-area-inset-bottom))!important;
+    min-height:0!important;max-height:none!important;box-sizing:border-box!important;
+    border-bottom:1px solid color-mix(in srgb,var(--tool-edge) 76%,transparent)!important;border-radius:12px!important;
+    gap:clamp(1px,calc((100dvh - 304px) / 22),8px)!important;
+    padding-block:4px!important;justify-content:space-evenly!important;
+    @media (max-height:319px) {padding-block:1px!important;gap:0!important}
+  }
+  html.studio-viewer.offline-handheld body #toolStrip > button:not([hidden],.kit-secondary-tool){
+    min-height:37px!important;max-height:60px!important;height:auto!important;flex:1 1 44px!important;box-sizing:border-box!important;
+    @media (max-height:310px) {min-height:34px!important;gap:1px!important;padding:0!important}
+    gap:3px!important;padding:2px!important;
+  }
+  html.studio-viewer.offline-handheld body #toolStrip > button:not([hidden],.kit-secondary-tool)::after{
+    font:550 11px/1.12 system-ui,'Microsoft YaHei UI',sans-serif!important;
+  }
+  html.studio-viewer.offline-handheld body :is(#toolStrip,#siteMobileDock) > button:not([hidden]) svg {
+    width:18px!important;height:18px!important;
+  }
+  html.studio-viewer.offline-handheld body #siteMobileDock > button:not([hidden]) {
+    gap:4px!important;border-radius:9px!important;
+  }
+  html.studio-viewer.offline-handheld body #siteMobileDock > button:not([hidden])::after {
+    font-size:12px!important;line-height:1.15!important;
+  }
+  html.studio-viewer body.pack-viewer-body :is(#toolStrip,#siteMobileDock) > #btnInteractTab {order:-3!important}
+  html.studio-viewer body.pack-viewer-body :is(#toolStrip,#siteMobileDock) > #btnVoiceTab {order:-2!important}
+  html.studio-viewer body.pack-viewer-body :is(#toolStrip,#siteMobileDock) > #btnBg {order:-1!important}
+  html.studio-viewer body.pack-viewer-body :is(#toolStrip,#siteMobileDock) > #siteExport {order:0!important}
+  html.studio-viewer body.pack-viewer-body :is(#toolStrip,#siteMobileDock) > #sitePlayback {order:-5!important}
+  html.studio-viewer body.pack-viewer-body :is(#toolStrip,#siteMobileDock) > #siteParts {order:-4!important}
+}

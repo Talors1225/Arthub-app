@@ -1,0 +1,300 @@
+@import url('./workspace-pager.css?v=20261125-studio1');
+@layer workspace {
+  .studio-viewer:not(.directory-catalog) #gridView.open:not(.mod-library) {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+    overflow: hidden !important;
+    box-sizing: border-box;
+  }
+  .studio-viewer #gridView :is(.kit-home-action, .grid-sponsor, #gridPaginationTop),
+  .studio-viewer .mod-head :is(a:first-child, a[href*='index.html'], #localSponsor) {
+    display: none !important;
+  }
+  .studio-viewer #gridView .grid-head {
+    flex: none;
+    position: relative !important;
+    top: auto !important;
+    z-index: 4;
+    padding: 6px 18px 9px !important;
+    gap: 6px !important;
+  }
+  .studio-viewer #gridView .library-top-row {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 40px !important;
+    gap: 9px !important;
+    padding-left: var(--context-space, 124px) !important;
+    box-sizing: border-box;
+  }
+  .studio-viewer #gridView .grid-title {
+    display: block !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 15px !important;
+  }
+  .studio-viewer #gridView #filterChips {
+    padding-top: 6px !important;
+  }
+  .studio-viewer #gridView #thumbGrid {
+    --tile-min: 176px;
+    --tile-target-height: 180px;
+    box-sizing: border-box;
+    display: grid !important;
+    grid-template-columns: repeat(var(--tile-columns, 5), minmax(0, 1fr)) !important;
+    grid-auto-rows: var(--tile-height, 190px) !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+  }
+  .studio-viewer #gridView #thumbGrid[data-density='compact'] {
+    --tile-min: 139px;
+    --tile-target-height: 143px;
+  }
+  .studio-viewer #gridView #thumbGrid[data-density='large'] {
+    --tile-min: 290px;
+    --tile-target-height: 290px;
+  }
+  .studio-viewer #thumbGrid .thumb-card {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative;
+    box-sizing: border-box;
+    min-height: 0 !important;
+    height: 100% !important;
+    max-height: 100%;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    animation: none !important;
+  }
+  .studio-viewer #thumbGrid .thumb-card.workspace-current {
+    border-color: var(--accent) !important;
+  }
+  .studio-viewer #thumbGrid .fated-card-link {
+    min-height: 0;
+    display: flex !important;
+    flex: 1 1 0;
+    flex-direction: column;
+    height: 100%;
+  }
+  .studio-viewer #thumbGrid .ph {
+    display: block !important;
+    position: relative;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 1 1 0 !important;
+    aspect-ratio: auto !important;
+    height: auto !important;
+    width: 100% !important;
+    overflow: hidden;
+  }
+  .studio-viewer #thumbGrid .ph :is(img, canvas) {
+    padding: 0 !important;
+  }
+  .studio-viewer #thumbGrid .tm {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    flex: 0 0 auto !important;
+    min-height: 49px; /* Reserve the detail row while catalog metadata arrives. */
+    padding: 6px 40px 7px 10px !important;
+    position: static !important;
+  }
+  .studio-viewer #thumbGrid .tn,
+  .studio-viewer #thumbGrid .resource-detail {
+    display: block !important;
+    overflow: hidden;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
+    text-overflow: ellipsis;
+    text-align: left;
+    max-width: 100%;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .studio-viewer #thumbGrid .tn {
+    line-height: 20px !important;
+    font-size: 14px !important;
+  }
+  .studio-viewer #thumbGrid .resource-detail {
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--text-dim, #afb5bf);
+    font-weight: 400;
+  }
+  .studio-viewer #thumbGrid .tstar {
+    position: absolute !important;
+    inset: auto 2px 2px auto !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 37px !important;
+    height: 43px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    color: var(--text-dim, #abb1bb) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    font-size: 16px !important;
+  }
+  .studio-viewer #thumbGrid .tstar svg {
+    width: 15px !important;
+    height: 15px !important;
+  }
+  .studio-viewer #thumbGrid .tstar:is(.on, [aria-pressed='true']) {
+    color: var(--star) !important;
+  }
+  .studio-viewer #thumbGrid .tstar:hover {
+    background: var(--panel2) !important;
+  }
+  .studio-viewer #thumbGrid .tt {
+    top: 7px !important;
+    left: 7px !important;
+    padding: 1px 5px !important;
+  }
+  .studio-viewer #gridView #gridPagination.workspace-pager {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 42px !important;
+    margin: 0 !important;
+    padding: 4px 8px max(4px, env(safe-area-inset-bottom)) !important;
+    flex: none !important;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .studio-viewer #gridView #gridPagination.workspace-pager .page-controls {
+    display: flex !important;
+    justify-content: center;
+  }
+  @media (min-width: 721px), (min-width: 521px) and (orientation: landscape) {
+    .studio-viewer #gridView .library-title-block {
+      display: block !important;
+      min-width: 0;
+    }
+    .studio-viewer #gridView .library-top-row {
+      height: 40px !important;
+      flex: 0 0 40px !important;
+      flex-wrap: nowrap !important;
+    }
+    .studio-viewer #gridView .library-top-row .kit-grid-search {
+      height: 36px !important;
+    }
+    .studio-viewer #gridView .kit-search-toggle {
+      display: none !important;
+    }
+  }
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 520px) {
+    .studio-viewer #gridView .grid-head {
+      padding: 5px 8px 6px !important;
+      gap: 5px !important;
+    }
+    .studio-viewer #gridView .library-top-row {
+      padding-left: var(--context-space, 112px) !important;
+      gap: 4px !important;
+      flex-wrap: wrap;
+    }
+    .studio-viewer #gridView .library-top-row .library-title-block {
+      margin-right: auto;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .studio-viewer #gridView .grid-title {
+      font-size: 13px !important;
+      line-height: 16px !important;
+    }
+    .studio-viewer #gridView .library-top-row:has(.kit-grid-search:not(.is-collapsed)) {
+      display: grid !important;
+      grid-template-columns: var(--context-space, 112px) 1fr auto auto !important;
+      grid-template-rows: 40px 40px;
+      padding-left: 0 !important;
+    }
+    .studio-viewer
+      #gridView
+      .library-top-row:has(.kit-grid-search:not(.is-collapsed))
+      .library-title-block {
+      grid-column: 2 !important;
+    }
+    .studio-viewer #gridView .library-top-row:has(.kit-grid-search:not(.is-collapsed)) #btnTheme {
+      grid-column: 3 !important;
+    }
+    .studio-viewer
+      #gridView
+      .library-top-row:has(.kit-grid-search:not(.is-collapsed))
+      :is(#gridClose, .library-return-action) {
+      grid-column: 4 !important;
+    }
+    .studio-viewer #gridView .library-top-row .kit-grid-search:not(.is-collapsed) {
+      grid-row: 2 !important;
+      grid-column: 1/-1 !important;
+      width: 100% !important;
+      max-width: 100%;
+    }
+    .studio-viewer #gridView #filterChips {
+      flex-wrap: nowrap !important;
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scrollbar-width: thin; gap: 6px !important;
+    }
+    .studio-viewer #gridView #filterChips > * { flex-shrink: 0; }
+    .studio-viewer #gridView .filter-chip { min-height: 42px !important; }
+    .studio-viewer .kit-grid-search input { font-size: 16px !important; }
+    .studio-viewer #gridView #thumbGrid {
+      --tile-min: 112px;
+      --tile-target-height: 158px;
+      gap: 8px !important;
+      padding: 8px !important;
+    }
+    .studio-viewer #gridView #thumbGrid[data-density='compact'] {
+      --tile-min: 95px;
+      --tile-target-height: 115px;
+    }
+    .studio-viewer #gridView #thumbGrid[data-density='large'] {
+      --tile-min: 218px;
+    }
+    .studio-viewer #thumbGrid .tm {
+      min-height: 44px;
+      padding: 5px 42px 5px 7px !important;
+    }
+    .studio-viewer #thumbGrid .tn {
+      font-size: 12px !important;
+      line-height: 18px !important;
+    }
+    .studio-viewer #thumbGrid .tstar {
+      width: 42px !important;
+      height: 42px !important;
+      bottom: 1px !important;
+      right: 0 !important;
+    }
+    .studio-viewer .mod-wrap {
+      padding-top: 48px;
+    }
+  }
+}

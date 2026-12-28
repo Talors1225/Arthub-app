@@ -1,0 +1,158 @@
+html.studio-viewer #stage #stageZoomHud {
+  padding: 3px;
+  gap: 1px;
+  opacity: 0;
+  background: var(--tool-surface, var(--pv-glass));
+  border-color: var(--tool-edge, var(--pv-border-strong));
+}
+html.studio-viewer #stage #stageZoomHud:is(:hover, :focus-within, .is-active) {
+  opacity: 1;
+}
+html.studio-viewer #stage #stageZoomHud button {
+  min-width: 36px;
+  height: 36px;
+  padding-inline: 6px;
+  color: var(--tool-ink, var(--pv-ink));
+}
+@media (hover:none), (pointer:coarse) {
+  /* Hidden controls must not consume a tap intended for the artwork. */
+  html.studio-viewer #stage #stageZoomHud:not(.is-active,:focus-visible,:has(:focus-visible)),
+  html.studio-viewer #stage #stageZoomHud:not(.is-active) button:not(:focus-visible) {
+    pointer-events:none!important;
+  }
+}
+html.studio-viewer #stage #stageZoomHud :is(#hudZoomOut,#hudZoomIn) { font-size: 17px; }
+html.studio-viewer #stage #stageZoomHud button:hover {
+  background: var(--tool-field, var(--pv-surface-hover));
+  color: var(--ui-accent, var(--pv-accent));
+}
+@media (min-width: 721px), (min-width: 521px) and (orientation: landscape) {
+  html.studio-viewer #stage #stageZoomHud {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@layer workspace {
+  @media (min-width: 721px), (min-width: 521px) and (orientation: landscape) {
+    /* The saved desktop width can exceed the drag limit after a rotation.
+       Respect the same limit as the handle, retaining the saved preference. */
+    html.studio-viewer body.pack-viewer-body #workspace-tools.has-open-tool {
+      max-width: calc(100vw - 280px) !important;
+    }
+  }
+  @media (orientation: portrait) and (max-width: 720px), (max-width: 520px) {
+    html.studio-viewer[data-offline-drawer] {
+      --offline-drawer-width: min(clamp(190px, 58vw, 300px), 100vw - 104px);
+    }
+    html.studio-viewer[data-offline-drawer="wide"] {
+      --offline-drawer-width: min(78vw, 100vw - 104px, 376px);
+    }
+    /* Very narrow landscape WebViews still use the phone's bottom dock. */
+    @media (orientation: landscape) {
+      html.studio-viewer[data-offline-drawer] {
+        --offline-drawer-width: min(max(190px, 45vw), 100vw - 104px);
+      }
+      html.studio-viewer[data-offline-drawer="wide"] {
+        --offline-drawer-width: min(max(216px, 60vw), 100vw - 104px);
+      }
+    }
+
+    /* Toast text must fit the actual remaining canvas, including wide mode. */
+    html.studio-viewer[data-offline-drawer] body.pack-viewer-body .toast-wrap .toast {
+      box-sizing: border-box;
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      padding: 8px;
+      gap: 5px;
+    }
+
+    /* Keep the stage full-width behind the adaptive floating right card so short
+       panels never leave an empty dark column and the artwork stays un-squished. */
+    html.studio-viewer[data-offline-drawer]:not([data-offline-drawer="picking"]) body.pack-viewer-body > #stage {
+      right: 0 !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+    /* The percentage button already resets the view. Keep that operation and
+       both zoom buttons within the canvas, including at the widest setting. */
+    html.studio-viewer[data-offline-drawer]:not([data-offline-drawer="picking"]) body.pack-viewer-body #stage #stageZoomHud:not([hidden]) {
+      left: 6px !important;
+      bottom: calc(var(--mobile-dock-size, 52px) + 12px) !important;
+      display: grid !important;
+      grid-template-columns: 1fr 42px 1fr !important;
+      width: min(142px, 100vw - var(--offline-drawer-width) - 12px) !important;
+      box-sizing: border-box !important;
+      padding: 2px !important;
+      gap: 0 !important;
+    }
+    html.studio-viewer[data-offline-drawer]:not([data-offline-drawer="picking"]) #stage #stageZoomHud :is(.pv-stage-zoom-sep,#hudZoomFit) {
+      display: none !important;
+    }
+    html.studio-viewer[data-offline-drawer]:not([data-offline-drawer="picking"]) #stage #stageZoomHud button {
+      min-width: 0 !important;
+      height: 36px !important;
+      padding: 0 !important;
+    }
+    @media (max-width: 470px) {
+      html.studio-viewer[data-offline-drawer="wide"]:not([data-offline-drawer="picking"]) body.pack-viewer-body #stage #stageZoomHud:not([hidden]) {
+        grid-template-columns: 1fr !important;
+        width: 54px !important;
+        left: calc((100vw - var(--offline-drawer-width) - 54px) / 2) !important;
+        border-radius: 18px !important;
+      }
+      html.studio-viewer[data-offline-drawer="wide"] #stage #stageZoomHud #hudZoomIn { grid-row: 1; }
+      html.studio-viewer[data-offline-drawer="wide"] #stage #stageZoomHud #hudZoomOut { grid-row: 3; }
+    }
+    html.studio-viewer[data-offline-drawer]:not([data-offline-drawer="picking"]) body.pack-viewer-body #workspace-tools.has-open-tool {
+      inset: auto 8px calc(var(--drawer-bottom, var(--mobile-dock-size, 52px)) + 8px) auto !important;
+      width: var(--offline-drawer-width) !important;
+      max-width: calc(100vw - 16px) !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: calc(100dvh - var(--drawer-top, 52px) - var(--drawer-bottom, var(--mobile-dock-size, 52px)) - 16px) !important;
+      box-sizing: border-box !important;
+      border-radius: 14px !important;
+      border: 1px solid color-mix(in srgb, var(--tool-edge) 76%, transparent) !important;
+      background: color-mix(in srgb, var(--tool-surface, #171717) 88%, transparent) !important;
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+      box-shadow: 0 12px 32px rgb(0 0 0 / 0.42) !important;
+      overflow: hidden !important;
+    }
+    /* The picker needs a full canvas. Replace the drawer with only its exit
+       control until the selection has been confirmed or cancelled. */
+    html.studio-viewer[data-offline-drawer="picking"] body.pack-viewer-body #workspace-tools {
+      display: flex !important;
+      position: fixed !important;
+      inset: calc(var(--drawer-top, 52px) + 8px) 8px auto auto !important;
+      width: 98px !important;
+      max-width: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      z-index: 320 !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      border-radius: 12px !important;
+      border: 1px solid var(--tool-edge) !important;
+      background: var(--tool-surface, #171717) !important;
+      pointer-events: auto !important;
+    }
+    html.studio-viewer[data-offline-drawer="picking"] body.pack-viewer-body #workspace-tools #floatPanel.open,
+    html.studio-viewer[data-offline-drawer="picking"] body.pack-viewer-body #workspace-tools .site-picking-bar > span {
+      display: none !important;
+    }
+    html.studio-viewer[data-offline-drawer="picking"] body.pack-viewer-body #workspace-tools > .site-picking-bar {
+      display: flex !important;
+      padding: 0 !important;
+      pointer-events: auto !important;
+    }
+    html.studio-viewer[data-offline-drawer="picking"] #workspace-tools .site-picking-bar button {
+      width: 100% !important;
+      min-height: 44px !important;
+      padding: 0 !important;
+      color: var(--accent, #eda56d) !important;
+    }
+  }
+}

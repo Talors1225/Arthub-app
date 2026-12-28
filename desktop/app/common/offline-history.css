@@ -1,0 +1,359 @@
+/* Model shortcuts share the library toolbar. Keep the native grid mounted so
+   that returning to All preserves its search, sorting and cover cache. */
+@layer offline-history {
+  #offline-lib-section.ah-show-models :is(#offline-lib-grid, .ah-home-display) {
+    display: none !important;
+  }
+  #gridView #modList .pack-card:not(.is-editing) > .pack-card-name {
+    max-width: calc(100% - 34px) !important;
+    min-height: 41px !important;
+  }
+}
+#ah-history-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -10px 0 16px;
+  border-bottom: 1px solid var(--library-edge);
+}
+#ah-history-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 14px;
+  color: var(--library-muted);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 550;
+  background: none;
+  border: none;
+}
+#ah-history-nav .ah-history-tab {
+  flex: none;
+  position: relative;
+}
+#ah-history-nav .ah-history-tab[aria-pressed=true] { color: var(--ui-accent-text); }
+#ah-history-nav .ah-history-tab[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ui-accent);
+}
+#ah-history-nav .ah-history-resume {
+  margin-left: auto;
+  padding: 0 6px;
+  gap: 6px;
+  color: var(--ui-accent-text);
+  font-size: 13px;
+}
+#ah-history-nav .ah-history-resume svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+#ah-history-nav .ah-history-resume span {
+  color: var(--library-muted);
+  margin-left: 4px;
+  max-width: min(340px, 34vw);
+}
+#ah-history-list {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+#ah-history-list .ah-no-results {
+  grid-column: 1 / -1;
+  padding: 42px 12px;
+  font-size: 14px;
+  color: var(--library-muted);
+  text-align: center;
+}
+#ah-history-list .ah-history-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--library-edge);
+  background: var(--library-panel);
+}
+#ah-history-list .ah-history-open {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 3px;
+  align-items: center;
+  flex: 1;
+  padding: 10px 0 10px 10px;
+  border-radius: 11px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--library-ink);
+  min-width: 0;
+}
+#ah-history-list .ah-history-open small { color: var(--library-muted); font-size: 12px; }
+#ah-history-list .ah-history-open :is(strong,small), #ah-history-nav .ah-history-resume span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#ah-history-list .ah-history-preview {
+  display: grid;
+  grid-row: 1 / 3;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--library-control);
+  color: var(--ui-accent-text);
+  border-radius: 7px;
+  font-size: 12px;
+}
+#ah-history-list .ah-history-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+#ah-history-list .ah-history-star,
+#gridView #modList .pack-card > .ah-history-star {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  opacity: 1;
+  color: var(--ui-muted);
+  cursor: pointer;
+  backdrop-filter: none;
+}
+#gridView #modList .pack-card > .ah-history-star {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  width: 40px;
+  height: 40px;
+}
+#ah-history-list .ah-history-star svg, #gridView #modList .ah-history-star svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+#ah-history-list .ah-history-star[aria-pressed=true] svg,
+#gridView #modList .ah-history-star[aria-pressed=true] svg {
+  color: var(--ui-accent);
+  fill: currentColor;
+}
+#gridView #modList .ah-history-star:focus-visible { outline-offset: -3px; }
+@media (hover: hover) {
+  #ah-history-nav button:hover { color: var(--library-ink); }
+  #ah-history-list .ah-history-card:hover { border-color: var(--ui-accent); }
+  #ah-history-list .ah-history-star:hover svg, #gridView #modList .ah-history-star:hover svg { color: var(--ui-accent); }
+}
+@media (max-width: 760px) {
+  #ah-history-nav { margin: -6px 0 12px; }
+  #ah-history-nav .ah-history-tab { padding-inline: 12px; font-size: 13px; }
+  #ah-history-nav .ah-history-resume span { display: none; }
+}
+@media (max-width: 359px) {
+  #ah-history-nav .ah-history-tab { padding-inline: 9px; }
+  #ah-history-list .ah-history-open { grid-template-columns: 70px minmax(0,1fr); gap: 3px 8px; }
+}
+
+/* Catalog editing. Keep the action bar and the final card independently reachable. */
+#gridView.is-selecting {
+  --catalog-clearance: calc(92px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: var(--catalog-clearance);
+}
+#gridView.is-selecting .pack-wrap { padding-bottom: var(--catalog-clearance) !important; }
+#gridView.is-selecting #modList { padding-bottom: 0 !important; }
+#gridView.is-selecting #gridClose { display: none !important; }
+#gridView #modList .pack-card { min-width: 0; }
+#gridView #modList .pack-card.is-editing { user-select: none; }
+#gridView #modList .pack-card.is-editing .pack-card-thumb::after {
+  content: '';
+  position: absolute;
+  left: auto;
+  right: 8px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 65%);
+  background: rgb(20 20 20 / 66%);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 32%);
+}
+#gridView #modList .pack-card.is-selected .pack-card-thumb::after {
+  content: '✓';
+  color: var(--ui-accent-ink);
+  background: var(--ui-accent) !important;
+  border: 0;
+  font-size: 15px;
+  font-weight: 750;
+}
+#gridView #modList .pack-card.is-selected {
+  outline: 2px solid var(--ui-accent) !important;
+  outline-offset: -2px;
+}
+#gridView #modList .pack-card.is-selected .pack-card-name { color: var(--ui-accent-text); }
+#gridView #modList .pack-card.is-editing:focus-visible { outline-offset: 1px; }
+#gridView #catalogEditBar:not([hidden]) {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto 0 calc(14px + env(safe-area-inset-bottom, 0px));
+  margin-inline: auto;
+  transform: none;
+  z-index: 70;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 9px;
+  gap: 8px;
+  color: var(--ui-ink);
+  border: 1px solid var(--ui-edge);
+  background: var(--ui-panel);
+  border-radius: 14px;
+  box-shadow: var(--ui-shadow-md);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#gridView #catalogEditBar .csb-info {
+  display: block !important;
+  font-size: 13px !important;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-ink) !important;
+  padding: 0 6px !important;
+  flex: none !important;
+  max-width: none !important;
+  white-space: nowrap;
+}
+#gridView #catalogEditBar .csb-actions { display: contents; }
+#gridView #catalogEditBar .csb-btn {
+  min-width: 0;
+  height: 40px;
+  flex: none;
+  padding: 0 11px;
+  background: var(--ui-field);
+  font-weight: 550;
+  line-height: 1.3;
+  font-size: 13px;
+  color: var(--ui-ink);
+  flex-direction: row;
+  gap: 5px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#gridView #catalogEditBar .csb-btn svg { width: 15px; height: 15px; }
+#gridView #catalogEditBar .csb-btn:disabled { opacity: .43; }
+#gridView #catalogEditBar .csb-btn:hover:not(:disabled) { background: var(--ui-selected); }
+#gridView #catalogEditBar #catalogEditDelete { color: #ff9393; }
+html[data-site-theme=light] #gridView #catalogEditBar #catalogEditDelete { color: #b73136; }
+#gridView #catalogEditBar #catalogEditDone {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  font-weight: 650;
+}
+#gridView #catalogEditBar #catalogEditDone:hover { filter: brightness(1.08); }
+#gridView #catalogEditBar :focus-visible, #gridView #catalogMoveSheet :focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 1px;
+}
+#gridView:has(#catalogMoveSheet:not([hidden])) { overflow: hidden; }
+#gridView #catalogMoveSheet:not([hidden]) {
+  align-items: center;
+  background: rgb(0 0 0 / 68%);
+  backdrop-filter: none;
+}
+#gridView .catalog-move-card {
+  box-sizing: border-box;
+  max-height: min(520px, calc(100dvh - 56px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-edge);
+  color: var(--ui-ink);
+  box-shadow: var(--ui-shadow-lg);
+}
+#gridView #catalogMoveList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 4px;
+  gap: 6px;
+}
+#gridView .catalog-move-item {
+  min-width: 0;
+  padding: 8px 12px;
+  background: var(--ui-field);
+  color: var(--ui-ink);
+  border-radius: 8px;
+}
+#gridView .catalog-move-item span {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#gridView .catalog-move-item small { flex: none; color: var(--ui-muted); }
+#gridView .catalog-move-item:hover { background: var(--ui-selected); }
+#gridView #catalogMoveCancel {
+  flex: none;
+  background: var(--ui-field);
+  color: var(--ui-accent-text);
+  border-radius: 8px;
+}
+@media (max-width: 810px) {
+  #gridView #catalogEditBar .csb-btn { padding-inline: 9px; height: 42px; }
+  #gridView #catalogEditBar .csb-btn svg { display: none; }
+  #gridView #catalogEditBar:not([hidden]) { gap: 5px; padding: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 630px) {
+  #gridView.is-selecting { --catalog-clearance: calc(126px + env(safe-area-inset-bottom, 0px)); }
+  #gridView #catalogEditBar:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    width: min(460px, calc(100vw - 16px));
+    gap: 5px;
+  }
+  #gridView #catalogEditBar .csb-info { grid-column: 1 / 4; }
+  #gridView #catalogEditBar #catalogEditAll { grid-column: 4 / 6; grid-row: 1; }
+  #gridView #catalogEditBar #catalogEditDone { grid-column: 6; grid-row: 1; }
+  #gridView #catalogEditBar .csb-btn { padding: 0 2px; width: 100%; }
+  #gridView #catalogEditBar .csb-btn:not(#catalogEditAll, #catalogEditDone) { grid-row: 2; }
+}
+@media (max-width: 520px) {
+  #gridView #modList .pack-card .pack-card-name {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    padding: 0 9px !important;
+    margin: 8px 0 !important;
+    line-height: 18px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    text-align: left;
+  }
+  #gridView #modList .pack-card > .ah-history-star { bottom: 5px; }
+  #gridView #modList .pack-card-tools { top: 5px; right: 5px; }
+  #gridView #modList .pack-card-tools .pack-card-rename { opacity: 1; }
+}
+@media (max-width: 359px) {
+  #gridView #catalogEditBar .csb-info { padding: 0 2px !important; font-size: 12px !important; }
+  #gridView #catalogEditBar .csb-btn { font-size: 12px; }
+}
+
+

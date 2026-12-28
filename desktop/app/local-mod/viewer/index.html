@@ -1,0 +1,107 @@
+<!doctype html>
+<html data-site-ui="1" lang="zh-CN" data-accent="gold" data-gav-ui="clean">
+<head>
+<meta charset="utf-8">
+<script src="../../common/workspace-entry.js?v=20261225-scroll4" data-game="local-mod"></script>
+<meta name="color-scheme" content="light dark">
+<script>
+  (() => {
+    let scheme = 'dark';
+    try { scheme = localStorage.getItem('color-scheme') || (localStorage.getItem('arthub.theme-system') === '1' ? null : 'dark'); } catch {}
+    if (scheme !== 'light' && scheme !== 'dark') return;
+    document.documentElement.dataset.siteTheme = scheme;
+    document.querySelector('meta[name="color-scheme"]').content = scheme;
+    const chrome = document.querySelector('meta[name="theme-color"]');
+    if (chrome) chrome.content = scheme === 'dark' ? '#141414' : '#f3f4f6';
+  })();
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导入本地资源 · ArtHub</title>
+<link rel="stylesheet" href="../../common/kit.css?v=20261225-scroll3">
+<link rel="stylesheet" href="../../common/stage-ui.css?v=20261128-picture-crop">
+<link rel="stylesheet" href="../../common/library-ui.css?v=20261104-unified-final">
+<link rel="stylesheet" href="../../common/visual.css?v=20261127-navigation">
+<link rel="stylesheet" href="../../common/interaction-viewer-shell.css?v=20261127-navigation">
+<link rel="stylesheet" href="local.css?v=20261125-studio1">
+<link rel="stylesheet" href="../../common/site-ui.css?v=20261225-scroll3"><script defer src="../../common/site-ui.js?v=20261212-rightinline1"></script>
+</head>
+<body class="game-interaction-viewer crosscore-interaction-viewer local-mod-viewer">
+  <main class="stage" id="stage" aria-label="本地资源舞台">
+    <canvas id="canvas"></canvas>
+
+    <div class="status" id="status" role="status">请先导入本地立绘</div>
+    <div class="hint" id="touch-hint"></div>
+  </main>
+
+
+
+
+  <div id="toolStrip" class="tool-strip" aria-label="舞台工具">
+    <div class="zoom-bar tool-zoom" aria-label="视图缩放">
+      <button id="zOut" type="button" title="缩小" aria-label="缩小" disabled></button>
+      <button id="zPct" class="zoom-pct" type="button" title="适应窗口" aria-label="适应窗口" disabled>100%</button>
+      <button id="zIn" type="button" title="放大" aria-label="放大" disabled></button>
+    </div>
+    <button id="btnNextAnimation" class="next-animation" type="button" data-stage-primary title="下一动作" aria-label="下一动作" disabled>下一动作</button>
+    <button id="btnAnimTab" type="button" title="动画、互动与声音" aria-label="动画、互动与声音" aria-expanded="false"></button>
+    <button id="btnStagePan" type="button" title="拖动画面" aria-label="拖动画面" aria-pressed="true"></button>
+    <button id="fit" type="button" title="适应窗口">适应</button>
+  </div>
+
+  <footer class="playbar collapsed" id="playbar" aria-label="播放控制">
+    <button id="playbarToggle" class="playbar-toggle" type="button" aria-expanded="false" title="展开播放控制"></button>
+    <div class="playbar-controls">
+      <button id="pbPlay" class="ctl active" type="button" title="暂停" aria-label="暂停"></button>
+      <button id="pbStepB" class="ctl" type="button" title="后退 1 帧" aria-label="后退 1 帧">«</button>
+      <input id="pbRange" type="range" min="0" max="1000" value="0" aria-label="动画进度">
+      <button id="pbStepF" class="ctl" type="button" title="前进 1 帧" aria-label="前进 1 帧">»</button>
+      <span class="pb-time" id="pbTime">0.00 / 0.00s</span>
+      <button id="pbLoop" class="ctl active" type="button" title="循环" aria-label="循环" aria-pressed="true"></button>
+      <input id="pbSpeed" class="pb-speed" type="range" min="0.05" max="3" step="0.05" value="1" title="播放速度" aria-label="播放速度">
+      <span class="pb-speed-val" id="pbSpeedVal">1x</span>
+    </div>
+  </footer>
+
+  <div class="viewer-legacy-controls" hidden aria-hidden="true">
+    <select id="animation" disabled></select><button id="play" type="button" disabled>暂停</button><input type="checkbox" id="loop" checked>
+    <select id="speed"><option value="1" selected>1</option></select>
+  </div>
+
+  <section id="gridView" class="open mod-library" aria-label="导入本地资源">
+    <div class="mod-wrap"><header class="mod-head"><a href="../../">← 返回首页</a><button id="btnTheme" title="主题调色板" aria-label="主题调色板" hidden></button><button id="gridClose" hidden>返回舞台</button></header>
+    <h1>本地立绘浏览</h1><p class="mod-sub">选择或拖入本地文件夹 / ZIP，直接在本机预览、编辑与导出动态立绘。</p>
+    <div id="dropZone" class="mod-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M4 14v6h16v-6"/></svg><strong>拖入文件夹、ZIP，或模型与贴图文件</strong>
+      <div class="mod-actions"><button id="chooseFolder" class="mod-primary">选择文件夹</button><button id="chooseFiles">选择 ZIP / 文件</button></div>
+      <small>Spine 3.8 / 4.0 / 4.1 / 4.2：骨骼＋atlas＋贴图<br>Live2D Cubism 4：model3.json＋moc3＋贴图，动作文件可一并导入</small>
+      <input id="folderInput" type="file" webkitdirectory multiple hidden><input id="filesInput" type="file" multiple hidden>
+    </div>
+    <p id="importStatus" class="mod-status" role="status" aria-live="polite">支持标准 Spine / Live2D 本地资源文件夹或 ZIP 压缩包。</p>
+    <div id="importBusy" hidden><progress aria-label="正在导入"></progress><button id="cancelLoad">取消加载</button></div>
+    <details id="issuesBox" hidden><summary>查看文件提示</summary><ul id="issuesList"></ul></details>
+    <div id="modelSection" hidden><div class="model-heading"><h2>本次导入的立绘</h2><input id="modSearch" type="search" placeholder="搜索本地文件名" aria-label="搜索导入的立绘"></div><div id="modelList" class="mod-models"></div><button id="clearFiles" class="mod-clear">关闭本地资源</button></div>
+    </div>
+  </section>
+  <aside id="floatPanel" aria-label="立绘互动面板">
+    <div class="rp-panel-head">
+      <div class="rp-tabs" role="tablist" aria-label="互动面板分类">
+        <button class="on" type="button" data-panel-tab="anim" aria-selected="true">动画</button>
+      </div>
+      <button class="rp-panel-close" id="panel-close" type="button" title="关闭面板" aria-label="关闭面板">×</button>
+    </div>
+        <div class="rp-page on" data-panel-page="anim">
+      <label id="skinRow" class="mod-skin" hidden>皮肤<select id="skinSelect" aria-label="切换模型皮肤"></select></label><div class="row"><input id="animFilter" class="text-input" type="search" placeholder="过滤动画名" aria-label="过滤动画名"></div>
+      <div id="animList" class="anim-list"></div>
+    </div>
+  </aside>
+
+  <script src="../../common/asset-display-overrides.js?v=20261125-studio1"></script>
+  <script src="../../common/audio-mix.js?v=20261125-studio1"></script><script src="../../common/kit.js?v=20261212-exportcompact4"></script><script src="../../common/custom-crop.js?v=20261207-crop-size3"></script>
+  <script src="../../common/parts-panel.js?v=20261212-partsbar3"></script>
+  <script src="../../common/asset-loader.js?v=20261104-unified-final"></script>
+  <script src="../../common/workspace-catalog.js?v=20261125-studio1"></script>
+  <script src="../../common/stage-effects.js?v=20261219-nested1"></script>
+  <script src="../../common/stage-ui.js?v=20261227-hitfix1"></script>
+  <script src="../../common/interaction-viewer-tools.js?v=20261210-visual1"></script>
+  <script src="../../common/interaction-viewer-ui.js?v=20261210-visual1"></script>
+  <script type="module" src="viewer.mjs?v=20261227-release1"></script>
+</body>
+</html>

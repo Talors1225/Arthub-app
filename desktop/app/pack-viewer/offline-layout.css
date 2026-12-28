@@ -1,0 +1,195 @@
+/* Use the same type scale and 4px spacing grid inside the six right-hand tools.
+   The navigation capsule, floating rail and canvas retain the viewer geometry. */
+@layer workspace {
+  html.studio-viewer:not([data-offline-drawer="picking"]) body.pack-viewer-body #workspace-tools.has-open-tool {
+    --panel-body:400 14px/20px var(--panel-font);
+    --panel-title:650 16px/24px var(--panel-font);
+    --panel-note:400 12px/16px var(--panel-font);
+    --panel-height:40px;
+    --panel-gap:8px;
+    --panel-space:12px;
+    --panel-inset:12px;
+    --panel-row:48px;
+    --panel-head:48px;
+    --ah-space:12px;
+    --tool-pad:var(--ah-space);
+    --ah-control:var(--panel-height);
+    --tool-gap:var(--panel-space);
+    --panel-room:calc(100dvh - 24px);
+    @media (pointer:coarse) {
+      --panel-body:400 12.5px/18px var(--panel-font);
+      --panel-title:600 14px/20px var(--panel-font);
+      --panel-note:400 11px/15px var(--panel-font);
+      --panel-height:34px;
+      --panel-row:36px;
+      --panel-head:40px;
+      --panel-gap:6px;
+      --panel-space:8px;
+      --ah-space:10px;
+    }
+    @media (max-height:520px) and (orientation:landscape) {
+      --panel-body:400 12px/16px var(--panel-font);
+      --panel-title:600 13.5px/18px var(--panel-font);
+      --panel-note:400 11px/14px var(--panel-font);
+      --panel-height:32px;
+      --panel-row:32px;
+      --panel-head:36px;
+      --panel-gap:6px;
+      --panel-space:6px;
+      --ah-space:8px;
+    }
+    /* Match the web inspector height. Only the contents scroll. */
+    &:has(> :is(#floatPanel.open,#playbar:not(.collapsed),[data-docked-tool])) {
+      bottom:auto!important;height:var(--panel-room)!important;min-height:0!important;max-height:var(--panel-room)!important;
+    }
+    & > :is(#floatPanel.open,#playbar:not(.collapsed),.stage-popup.arthub-tool-popup[data-docked-tool]) {
+      flex:1 1 auto!important;min-height:0!important;height:100%!important;
+      max-height:calc(var(--panel-room) - 2px)!important;
+    }
+    & :is(#floatPanel.open .rp-page.on,#playbar .play-merged-anim) {
+      flex:0 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+    }
+    & :is(#floatPanel #slotList,#playbar #animList) {
+      flex:0 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;
+      padding-bottom:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+    }
+    & #floatPanel #site-page-parts #slotList {padding-top:var(--panel-space)!important}
+    & :is(.rp-panel-head,.site-playback-head,.arthub-popup-head) {
+      flex:none!important;height:var(--panel-head)!important;min-height:var(--panel-head)!important;
+      padding-left:var(--ah-space)!important;padding-right:calc(var(--ah-space) - 8px)!important;
+      & :is(button.offline-drawer-width,.rp-panel-close,#sitePlaybackClose,.arthub-popup-close) {
+        padding-inline:8px!important;font:var(--panel-body)!important;
+      }
+    }
+    & .stage-popup.arthub-tool-popup > .arthub-popup-head {margin-bottom:var(--ah-space)!important}
+    & #floatPanel :is(#site-page-parts,#site-page-interact,#site-page-voice).rp-page.on {
+      padding:var(--ah-space)!important;
+    }
+    & #floatPanel #site-page-parts .parts-controls {gap:var(--panel-space) var(--panel-gap)!important}
+    & #floatPanel #site-page-parts #slotList .parts-group-row {min-height:var(--panel-row)!important}
+    & #floatPanel #site-page-parts #slotList .parts-group {min-height:var(--panel-row)!important;gap:8px!important}
+    & #floatPanel #site-page-parts #slotList .parts-group-eye {width:44px!important;height:var(--panel-row)!important}
+    & #floatPanel #site-page-parts #slotList .parts-group-count {font:var(--panel-note)!important;font-variant-numeric:tabular-nums!important}
+    & #floatPanel #site-page-interact #interaction-panel {
+      & #interActionList .pv-inter-chip {min-height:var(--panel-row)!important;gap:8px!important}
+    }
+    & #playbar.offline-play .play-merged-anim {padding:0 var(--ah-space) var(--ah-space)!important}
+    & #playbar.offline-play #animList button.anim-row {min-height:var(--panel-row)!important}
+    & #playbar.offline-play .play-bottom {padding-bottom:var(--panel-space)!important}
+    & #playbar.offline-play .play-timeline {padding:8px var(--ah-space) 4px!important}
+    & #playbar :is(.anim-row .ad,#pbTime) {font:var(--panel-note)!important;font-variant-numeric:tabular-nums!important}
+    & #floatPanel #site-page-voice .pv-voice-box {gap:var(--panel-space)!important}
+    & #floatPanel #site-page-voice #voiceClipList .pv-voice-row {padding:12px!important;font:var(--panel-body)!important}
+    & #floatPanel #site-page-voice #voiceClipList .pv-voice-row-title {line-height:20px!important}
+    & :is(#floatPanel #voiceFilter,#floatPanel #partFilter,#playbar #animFilter) {height:var(--panel-height)!important;font:var(--panel-body)!important}
+    & .stage-popup.arthub-tool-popup[data-docked-tool] {
+      & :is(.output-export,.output-picture) :is(button:not(.export-go),select,label,input:not([type=range]),summary):not([hidden]) {font:var(--panel-body)!important}
+      & .output-export label:has(>.png-alpha,>.export-level):not([hidden]) {align-self:stretch!important;width:100%!important}
+      & .output-export .export-detail {text-wrap:pretty}
+      & .output-export .export-go {font:600 13px/18px var(--panel-font)!important}
+    }
+    & :is(#floatPanel #site-page-parts .parts-filters,.stage-popup .picture-tabs,.stage-popup .export-kind-tabs,#interaction-panel .hint-mode-group)>button {
+       height:calc(var(--panel-height) - 4px)!important;min-height:28px!important;
+    }
+  }
+  @media (min-width:521px) and (orientation:landscape) and (max-height:520px) {
+    html.studio-viewer:not([data-offline-drawer="picking"]) body.pack-viewer-body #workspace-tools.has-open-tool {
+      top:12px!important;
+      /* The rail occupies 50px and sits 12px from the edge. */
+      right:72px!important;
+      max-width:clamp(190px,100vw - 338px,376px)!important;
+      border-radius:12px!important;
+      @media (max-width:527px) {
+        top:52px!important;
+        --panel-room:calc(100dvh - 64px);
+      }
+      & #floatPanel #site-page-parts.rp-page.on {padding-block:8px!important}
+    }
+  }
+  @media (orientation:portrait) and (max-width:720px), (max-width:520px) {
+    html.studio-viewer[data-offline-drawer]:not([data-offline-drawer="picking"]) body.pack-viewer-body #workspace-tools.has-open-tool {
+      /* Portrait right-side drawer: fit content height cleanly above the bottom dock. */
+      --panel-room:calc(100dvh - var(--drawer-top,52px) - var(--drawer-bottom,56px) - 16px);
+      top:auto!important;
+      bottom:calc(var(--drawer-bottom,56px) + 8px)!important;
+      right:8px!important;
+      left:auto!important;
+      &:has(> :is(#floatPanel.open,#playbar:not(.collapsed),[data-docked-tool])) {
+        top:auto!important;bottom:calc(var(--drawer-bottom,56px) + 8px)!important;
+        height:auto!important;min-height:0!important;max-height:var(--panel-room)!important;
+      }
+      & > :is(#floatPanel.open,#playbar:not(.collapsed),.stage-popup.arthub-tool-popup[data-docked-tool]) {
+        flex:0 1 auto!important;height:auto!important;min-height:0!important;max-height:calc(var(--panel-room) - 2px)!important;
+      }
+      border:1px solid color-mix(in srgb, var(--tool-edge) 76%, transparent)!important;
+      border-radius:14px!important;
+      & #floatPanel #site-page-parts.rp-page.on {padding-inline:10px!important}
+      @media (max-width:359px) {
+        & #floatPanel #site-page-parts.rp-page.on {padding-inline:6px!important}
+        & #floatPanel #site-page-parts #slotList .parts-group-title {font-size:13px!important}
+      }
+      --panel-body:400 12.5px/18px var(--panel-font);
+      --panel-title:600 14px/20px var(--panel-font);
+      --panel-note:400 11px/15px var(--panel-font);
+      --panel-gap:6px;
+      --panel-space:8px;
+      --ah-space:10px;
+      --panel-height:34px;
+      --panel-row:36px;
+      --panel-head:40px;
+    }
+  }
+  @container tool-drawer (max-width:249px) {
+    html.studio-viewer body.pack-viewer-body #workspace-tools.has-open-tool {
+      & #floatPanel #site-page-parts #slotList .parts-group {gap:4px!important;padding-left:8px!important}
+      & #floatPanel #site-page-parts #slotList .parts-group-eye {width:36px!important;min-width:36px!important}
+      & #playbar.offline-play .play-bottom {grid-template-columns:1fr 1fr minmax(52px,1.1fr) 1fr!important}
+    }
+  }
+  @container tool-drawer (max-width:210px) {
+    html.studio-viewer body.pack-viewer-body #workspace-tools.has-open-tool {
+      & #floatPanel #site-page-parts #slotList .parts-group-title {font-size:13px!important}
+      & #playbar.offline-play .play-bottom, & #floatPanel #site-page-parts .parts-controls {grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:4px!important}
+      & #floatPanel #site-page-parts .parts-controls .parts-undo {grid-area:3/1!important}
+      & #floatPanel #site-page-parts .parts-controls .parts-more {grid-area:3/2!important}
+    }
+  }
+}
+@layer workspace {
+  html.studio-viewer body.pack-viewer-body #gridView.open {
+    --catalog-edge:24px;
+    --catalog-gap:16px;
+    --catalog-col:236px;
+    & .pack-head #packTitle {font-size:20px!important;line-height:28px!important}
+    & #packTypeFilter .pv-filter-pill {font-size:14px!important;line-height:20px!important}
+    & #modList .pack-card > span.pack-card-name {font-size:14px!important;line-height:20px!important;font-weight:600!important}
+    & #thumbProgressWrap {
+      padding:4px 0!important;background:none!important;border:0!important;margin:8px 0!important;
+      & progress {appearance:none;height:4px!important;border:0;accent-color:var(--ui-accent,#efaa75)!important}
+      & progress::-webkit-progress-bar {background:var(--ui-edge);border-radius:4px}
+      & progress::-webkit-progress-value {background:var(--ui-accent,#efaa75);border-radius:4px}
+    }
+    @media (max-width:1050px) {--catalog-col:192px;--catalog-gap:12px;--catalog-edge:16px}
+    @media (max-width:840px) {--catalog-col:168px}
+    @media (max-width:720px),(max-height:520px) {
+      & .pack-head #packTitle {font-size:18px!important;line-height:24px!important}
+    }
+    @media (max-width:520px) {
+      & #modList .pack-card > span.pack-card-name {
+        height:auto!important;min-height:0!important;max-height:none!important;
+        padding:10px 36px 10px 10px!important;white-space:nowrap!important;overflow:hidden!important;
+        text-overflow:ellipsis!important;word-break:normal!important;line-height:20px!important;
+      }
+    }
+    @media (max-width:359px) {
+      --catalog-edge:12px;--catalog-gap:8px;
+      & #modList .pack-card > span.pack-card-name {font-size:13px!important}
+    }
+  }
+}
+/* User-adjusted width takes precedence over the adaptive desktop default. */
+@layer workspace {
+  @media (min-width:721px) and (min-height:521px) {
+    html.studio-viewer:not([style*="--workspace-tool-width:"]) body.pack-viewer-body #workspace-tools.has-open-tool {--tool-width:clamp(264px,21.5vw,300px)!important;width:var(--tool-width)!important}
+  }
+}

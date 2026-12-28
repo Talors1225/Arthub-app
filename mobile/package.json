@@ -1,0 +1,22 @@
+﻿{
+  "name": "arthub-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ArtHub Android wrapper (Capacitor) synchronized from desktop build",
+  "scripts": {
+    "sync": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-from-desktop.ps1",
+    "build:debug": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-from-desktop.ps1 -Build",
+    "check:env": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-env.ps1",
+    "cap:sync": "cap sync android",
+    "cap:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/filesystem": "^6.0.1",
+    "@capacitor/share": "^6.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}

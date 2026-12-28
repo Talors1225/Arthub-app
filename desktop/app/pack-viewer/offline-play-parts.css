@@ -1,0 +1,165 @@
+/* Use the drawer's actual width, including when it is resized while open. */
+@layer workspace {
+/* K.showMenu appends the parts menu to body. Keep it above the phone
+   drawer (z-index 320) without changing any other viewer context menu. */
+html.studio-viewer body.pack-viewer-body:has(.parts-more[aria-expanded=true]) > .ctx-menu {
+  z-index:350!important;
+  left:auto!important;
+  right:calc(var(--workspace-rail-width) + 10px);
+  max-height:calc(100dvh - 16px);
+  box-sizing:border-box;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  background:var(--tool-surface);
+  border-color:var(--tool-edge);
+  & button {min-height:36px;color:var(--tool-ink)}
+  & button:disabled {opacity:.5}
+  & button:not(:disabled):hover {background:var(--tool-field);color:var(--ui-accent)}
+}
+@media (max-width:520px), (orientation:portrait) and (max-width:720px) {
+  html.studio-viewer body.pack-viewer-body:has(.parts-more[aria-expanded=true]) > .ctx-menu {
+    right:8px;
+    max-height:calc(100dvh - 120px)!important;
+    overflow-y:auto!important;
+  }
+}
+@media (max-width:520px) and (max-height:490px) {
+  html.studio-viewer body.pack-viewer-body:has(.parts-more[aria-expanded=true]) > .ctx-menu {
+    top:60px!important;
+    & button {min-height:34px!important}
+    & .sep {margin-block:3px!important}
+  }
+}
+html.studio-viewer body.pack-viewer-body #workspace-tools #playbar.offline-play {
+  & .playbar-controls {padding:0!important;gap:0!important;flex:none!important}
+  & .play-timeline {
+    display:flex!important;flex-direction:row-reverse!important;align-items:center!important;
+    padding:5px var(--ah-space) 3px!important;gap:9px!important;margin:0!important
+  }
+  & .play-timeline .play-field {width:auto!important;flex:none!important;margin:0!important}
+  & .play-timeline .play-label {display:none!important}
+  & .play-timeline #pbRange {flex:1 1 0!important;min-width:0!important;height:28px!important;margin:0!important}
+  & .play-timeline #pbTime {color:var(--tool-muted)!important;font-size:11px!important}
+  & .play-bottom {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    padding:0 var(--ah-space) 8px!important;gap:var(--panel-gap)!important;align-items:center!important}
+  & .play-bottom>.play-transport {display:contents!important}
+  & .play-bottom .play-rate {margin:0!important;padding:0!important;border:0!important;background:none!important}
+  & .play-bottom :is(#pbPlay,#pbLoop,.offline-anim-search,summary):not([hidden]) {
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    height:var(--panel-height)!important;min-height:var(--panel-height)!important;min-width:0!important;width:100%!important;
+    gap:0!important;padding:0!important;margin:0!important;box-sizing:border-box!important;
+    background:var(--tool-field)!important;color:var(--tool-ink)!important;
+    border:0!important;border-radius:var(--panel-radius)!important;font:var(--panel-body)!important
+  }
+  & .play-bottom :is(#pbPlay,#pbLoop) svg, & .play-rate>summary::before {display:none!important}
+  & .play-bottom :is(#pbPlay,#pbLoop)::after, & .play-bottom #pbSpeedVal {display:block!important;font:var(--panel-body)!important}
+  & .play-bottom #pbSpeedVal {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & .play-bottom .play-rate>summary {flex-direction:row-reverse!important}
+  & .play-rate .play-disclosure-status {margin:0!important;padding:0!important}
+  & .play-rate .play-disclosure-title {display:none!important}
+  & .play-bottom :is(#pbLoop[aria-pressed=true],.offline-anim-search[aria-expanded=true],.play-rate[open]>summary,#pbPlay:not(.active)),
+  & .play-bottom :is(button,summary):hover {color:var(--ui-accent)!important;background:var(--soft-accent)!important}
+  & .play-rate:not([open]) #pbSpeedVal {color:var(--tool-ink)!important}
+  & .play-rate[open] #pbSpeedVal {color:var(--ui-accent)!important}
+  & #offline-play-fine[hidden] {display:none!important}
+  & #offline-play-fine:not([hidden]) {
+    display:grid!important;gap:4px!important;padding:0 var(--ah-space) 8px!important;border:0!important
+  }
+  & #offline-play-fine .play-presets {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+  & #offline-play-fine .play-frames {display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important}
+  & #offline-play-fine :is(.rate-preset,#pbStepB,#pbStepF):not([hidden]) {
+    width:100%!important;grid-area:auto!important;padding:0!important;margin:0!important;border-radius:7px!important
+  }
+  & #offline-play-fine :is(#pbStepB,#pbStepF)::after {display:block!important;content:attr(data-workspace-label)}
+  & .play-merged-anim .row:has(#animFilter) {margin:0 0 6px!important;padding:0!important;border:0!important}
+  & .play-merged-anim .row:has(#animFilter[hidden]):not(:has(#pvCutsceneModes:not([hidden]))),
+  & :is(#animFilter,#pvCutsceneModes)[hidden] {display:none!important}
+  & #animList {border-top:0!important;padding-top:0!important;gap:0!important;
+    & button.anim-row {
+      background:var(--ah-field)!important;box-shadow:inset 0 -1px var(--tool-line)!important;
+      border-radius:0!important;min-height:44px!important;font:var(--panel-body)!important
+    }
+    & button.anim-row:first-child {border-radius:var(--panel-radius) var(--panel-radius) 0 0!important}
+    & button.anim-row:last-child {border-radius:0 0 var(--panel-radius) var(--panel-radius)!important}
+    & button.anim-row:is(.on,:hover) {background:var(--soft-accent)!important;color:var(--ui-accent-text)!important}
+  }
+}
+html.studio-viewer body.pack-viewer-body #workspace-tools #floatPanel #site-page-parts {
+  & .parts-controls {
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    align-items:center!important;gap:var(--panel-space) var(--panel-gap)!important;padding:0!important;margin:0!important;border:0!important
+  }
+  & .parts-controls>:is(.parts-filters,.parts-status,.parts-search-row,.parts-actions) {grid-column:1/-1!important}
+  & .parts-controls .parts-toolbar {display:contents!important}
+  & .parts-controls #exitPartEdit {grid-area:2/1!important}
+  & .parts-controls .parts-search-toggle {grid-area:2/2!important}
+  & .parts-controls .parts-undo {grid-area:2/3!important}
+  & .parts-controls .parts-more {grid-area:2/4!important}
+  & .parts-controls :is(#exitPartEdit,.parts-toolbar>button):not([hidden]) {
+    display:flex!important;justify-content:center!important;align-items:center!important;
+    margin:0!important;padding:0!important;min-width:0!important;max-width:none!important;
+    width:100%!important;height:var(--panel-height)!important;min-height:var(--panel-height)!important;
+    font:var(--panel-body)!important;letter-spacing:0!important;white-space:nowrap!important;
+    background:var(--ah-field)!important;color:var(--tool-ink)!important;border:0!important;
+    box-shadow:none!important;border-radius:var(--panel-radius)!important;
+    &::after,&::before {display:none!important}
+    &:is(:hover,[aria-pressed=true],[aria-expanded=true]):not(:disabled) {
+      background:var(--soft-accent)!important;color:var(--ui-accent-text)!important
+    }
+    &:disabled {color:var(--tool-muted)!important;opacity:.6!important;cursor:default!important}
+  }
+  & #slotList {
+    margin-top:0!important;padding-top:var(--panel-space)!important;row-gap:0!important;
+    /* Long flat lists reserve space above and below the displayed rows.
+       Keep the scroll coordinate stable while replacing offscreen rows. */
+    &.parts-windowed {
+      display:block!important;overflow-anchor:none;padding-block:0!important;
+      & > .viewer-part-row:not([hidden]) {
+        box-sizing:border-box!important;height:var(--mesh-row-height)!important;min-height:var(--mesh-row-height)!important;
+      }
+    }
+    & .parts-group-row {
+      gap:0!important;min-height:44px!important;height:auto!important;margin:0!important;padding:0!important;
+      background:var(--ah-field)!important;border:0!important;border-radius:0!important;
+      box-shadow:inset 0 -1px var(--tool-line)!important;
+      &:first-child{border-radius:var(--panel-radius) var(--panel-radius) 0 0!important}
+      &:last-child{border-radius:0 0 var(--panel-radius) var(--panel-radius)!important;box-shadow:none!important}
+    }
+    & .parts-group {
+      min-height:42px!important;min-width:0!important;padding:0 0 0 12px!important;gap:8px!important;
+      font:var(--panel-body)!important;
+      &::before {
+        content:""!important;display:block!important;box-sizing:content-box;
+        width:6px!important;height:6px!important;flex:none;
+        border:solid var(--tool-muted)!important;border-width:0 1.5px 1.5px 0!important;
+        transform:rotate(-45deg)!important;margin:0 3px 0 -2px!important
+      }
+      &[aria-expanded=true]::before {transform:rotate(45deg)!important}
+      &:hover {color:var(--ui-accent-text)!important}
+    }
+    & :is(.parts-group-title,.parts-group-count,.parts-part-name) {font:var(--panel-body)!important}
+    & .parts-group-count {margin-left:auto!important;color:var(--tool-muted)!important;font-variant-numeric:tabular-nums!important}
+    & .parts-group-hidden {margin:0 0 0 auto!important;font-size:12px!important}
+    & .parts-group:has(.parts-group-hidden) .parts-group-count {display:none!important}
+    & .parts-group-eye {width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+    & .eye svg {width:17px!important;height:17px!important}
+  }
+}
+@container tool-drawer (max-width:205px) {
+  html.studio-viewer body.pack-viewer-body #workspace-tools #floatPanel #site-page-parts #slotList {
+    & .parts-group {gap:4px!important;padding-left:8px!important}
+    & .parts-group-eye {width:36px!important;min-width:36px!important}
+  }
+}
+@media (max-height:520px) {
+  html.studio-viewer body.pack-viewer-body #workspace-tools #playbar.offline-play {
+    & .playbar-controls {max-height:calc(100dvh - 114px)!important;overflow-y:auto!important}
+    & #animList button.anim-row {min-height:34px!important}
+  }
+  html.studio-viewer body.pack-viewer-body #workspace-tools #floatPanel #site-page-parts {
+    padding-top:8px!important;gap:0!important;--panel-space:6px;
+    & #slotList .parts-group-row {min-height:40px!important}
+    & #slotList :is(.parts-group,.parts-group-eye) {min-height:38px!important}
+  }
+}
+}
