@@ -343,9 +343,14 @@ html[data-site-theme="dark"] dialog:is(#settings, #offline-lib-dialog) {
   position: absolute;
   inset: 0;
 }
+html.has-custom-bg-image,
 html.has-custom-bg-image body,
+html.has-custom-bg-image body:has(#home),
 html.has-custom-bg-image #home {
   background: transparent !important;
+}
+html.has-custom-bg-image #offline-home-topbar {
+  background: color-mix(in srgb, var(--home-canvas, var(--ui-canvas, #121212)) 58%, transparent) !important;
 }
 html.has-custom-bg-image #home {
   position: relative;

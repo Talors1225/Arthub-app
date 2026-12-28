@@ -1,18 +1,17 @@
 {
     "schemaVersion":  1,
-    "publishedAt":  "2026-12-28T07:47:47Z",
+    "publishedAt":  "2026-12-28T07:53:43Z",
     "appVersion":  "1.0 正式版",
     "minNativeVersionCode":  21,
     "notes":  [
-                  "修复主题外观 4 个选项并排一行显示，点击「自定义」不再抢先覆盖当前底色",
-                  "修复 Windows 端热更新重开程序后因 UTF-8 BOM 未生效的问题"
+                  "修复自定义主题底色同步覆盖首页画布、顶栏与卡片背景（整套界面底色完全跟随）"
               ],
     "webBundle":  {
-                      "version":  "20261228.6",
-                      "size":  1713118,
-                      "sha256":  "3286B51C3EC96E7BC704887A962A825ADA28E97E9CE2603BEFE70987588247CE",
-                      "url":  "https://arthub.skin/releases/arthub-web-20261228.6.zip",
-                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.6.zip"
+                      "version":  "20261228.7",
+                      "size":  1713190,
+                      "sha256":  "5B54688895A00FDED09DFFE4AF90CE8455E71CE9183571C07DC1E0C5F46FA6AC",
+                      "url":  "https://arthub.skin/releases/arthub-web-20261228.7.zip",
+                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.7.zip"
                   },
     "windows":  {
                     "version":  "1.0 正式版",

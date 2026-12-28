@@ -243,6 +243,7 @@ function applyThemeSurface(doc) {
     '--ui-selected-light', '--ui-selected-dark',
     '--ui-line-light', '--ui-line-dark',
     '--ui-edge-light', '--ui-edge-dark',
+    '--home-canvas', '--home-card-bg', '--home-card-bg-hover',
   ];
   let effectiveDark = scheme === 'dark' || (scheme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
   const hasCustomBgHex = scheme === 'custom' && /^#[0-9a-f]{6}$/i.test(preferences.customThemeBg || '');
@@ -268,6 +269,9 @@ function applyThemeSurface(doc) {
     root.style.setProperty(`--ui-selected-${mode}`, selected);
     root.style.setProperty(`--ui-line-${mode}`, line);
     root.style.setProperty(`--ui-edge-${mode}`, edge);
+    root.style.setProperty('--home-canvas', hex);
+    root.style.setProperty('--home-card-bg', panel);
+    root.style.setProperty('--home-card-bg-hover', field);
   } else {
     surfaceVars.forEach(v => root.style.removeProperty(v));
     delete root.dataset.siteCustomTheme;
