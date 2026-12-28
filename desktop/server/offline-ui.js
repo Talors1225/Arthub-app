@@ -798,8 +798,8 @@
           const settingsBtn = document.querySelector('[data-action="settings"], #btn-settings, .offline-settings-btn');
           if (settingsBtn) settingsBtn.click();
           setTimeout(() => {
-            const aboutTab = document.querySelector('#settings .settings-nav-item[data-tab="about"]');
-            if (aboutTab) aboutTab.click();
+            const updateTab = document.querySelector('#settings .settings-nav-item[data-tab="update"]');
+            if (updateTab) updateTab.click();
           }, 60);
         });
       }
@@ -836,7 +836,7 @@
     } catch {}
   }
 
-  function buildAboutPane() {
+  function buildUpdatePane() {
     const versionText = el('span', { id: 'offline-updater-version', text: 'ArtHub 1.0 正式版' });
     const patchBadge = el('span', { id: 'offline-updater-badge', class: 'offline-updater-badge', text: '热更新生效中' });
     patchBadge.hidden = true;
@@ -985,21 +985,28 @@
       }
     });
 
-    const aboutFs = el('fieldset', { id: 'offline-about', class: 'settings-group' }, [
-      el('legend', { text: '关于与更新' }),
+    const updateFs = el('fieldset', { id: 'offline-update', class: 'settings-group' }, [
+      el('legend', { text: '软件更新' }),
       el('div', { class: 'offline-updater-meta' }, [versionText, patchBadge]),
-      el('p', { class: 'settings-hint', text: '在本设备上离线管理、播放和导出动态立绘。' }),
+      el('p', { class: 'settings-hint', text: '支持前端热更新与整包升级，更新过程不影响已导入的资源库与设置。' }),
       autoCheckRow,
       el('div', { class: 'offline-updater-actions' }, [checkBtn, rollbackBtn]),
       statusOut,
       card,
-      el('div', { class: 'offline-about-links' }, [
-        el('a', { class: 'offline-about-link', href: 'https://github.com/Talors1225/arthub-app', target: '_blank', rel: 'noopener noreferrer', text: '开源仓库 (GitHub)' }),
-      ]),
     ]);
 
     refreshInfo();
-    return aboutFs;
+    return updateFs;
+  }
+
+  function buildAboutPane() {
+    return el('fieldset', { id: 'offline-about', class: 'settings-group' }, [
+      el('legend', { text: '关于' }),
+      el('p', { class: 'settings-hint', text: 'ArtHub 1.0 正式版 · 在本设备上离线管理、播放和导出动态立绘。' }),
+      el('div', { class: 'offline-about-links' }, [
+        el('a', { class: 'offline-about-link', href: 'https://github.com/Talors1225/Arthub-app', target: '_blank', rel: 'noopener noreferrer', text: '开源仓库 (GitHub)' }),
+      ]),
+    ]);
   }
 
   function enhanceSettingsModal() {    const dlg = document.getElementById('settings');
@@ -1020,9 +1027,10 @@
     }
     const existingFieldsets = $all(':scope > fieldset', form);
 
-    // 构建「显示与窗口」和「关于与支持」
+    // 构建「显示与窗口」、「关于与帮助」和「软件更新」
     const displayFs = buildDisplayPane();
     const aboutFs = buildAboutPane();
+    const updateFs = buildUpdatePane();
 
     // 手机端才显示的「存储占用」：导入会复制到应用私有目录，方便用户看占用并清理历史临时文件
     let storageFs = null;
@@ -1056,7 +1064,7 @@
       valid.forEach(n => pane.appendChild(n));
       content.appendChild(pane);
 
-      const short = {display:'窗口',stage:'播放',export:'导出',appearance:'外观',mods:'贴图',about:'帮助'};
+      const short = {display:'窗口',stage:'播放',export:'导出',appearance:'外观',mods:'贴图',about:'帮助',update:'更新'};
       const btn = el('button', { type: 'button', class: 'settings-nav-item', 'data-tab': id, 'aria-label':label }, [
         el('span', { class: 'settings-nav-icon', html: iconHtml }),
         el('span', { class:'ah-tab-full',text:label }),
@@ -1110,6 +1118,7 @@
     registerTab('appearance', '界面与外观', LIB_ICONS.palette, [uiFs]);
     registerTab('mods', '贴图替换', LIB_ICONS.layers, [modFs]);
     registerTab('about', '关于与帮助', UI_ICONS.info, [aboutFs, storageFs, dataFs]);
+    registerTab('update', '软件更新', '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>', [updateFs]);
 
     function activateTab(id) {
       tabs.forEach(t => {

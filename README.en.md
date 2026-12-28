@@ -15,7 +15,7 @@
 
 [简体中文](README.md) · **English**
 
-[Download](#quick-download) · [Previews](#demo--screenshots) · [Features](#key-features) · [Built-in Updater](#built-in-updater--offline-privacy) · [Support](#support-the-project)
+[Download](#quick-download) · [Features](#feature-overview) · [Previews](#previews--demo) · [Updater](#built-in-updater--offline-privacy) · [Support](#support-the-project)
 
 </div>
 
@@ -23,84 +23,75 @@
 
 ## Quick Download
 
-Grab the official **v1.0** release binaries from [Releases v1.0](https://github.com/Talors1225/Arthub-app/releases/tag/v1.0):
+Download the official **v1.0** release from [Releases v1.0](https://github.com/Talors1225/Arthub-app/releases/tag/v1.0):
 
 | Platform | Package | Supported Devices | Notes |
 | --- | --- | --- | --- |
-| **Desktop** | `arthub-desktop-1.0.zip` | Windows 10 / 11 (x64) | Extract the full folder and launch `ArtHub.exe` |
-| **Mobile** | `arthub-mobile-1.0.apk` | Android phones/tablets & APK-compatible HarmonyOS devices | Full portrait & landscape layouts; overwrite-install preserves libraries (iOS not supported) |
+| **Desktop** | `arthub-desktop-1.0.zip` | Windows 10 / 11 (x64) | Extract the full directory and run `ArtHub.exe` |
+| **Mobile** | `arthub-mobile-1.0.apk` | Android phones/tablets & APK-compatible HarmonyOS devices | Portrait & landscape layouts; overwrite-install preserves libraries (iOS not supported) |
 
-> **Note**: ArtHub does **not** bundle any third-party models, artwork, or audio. All assets are imported locally by the user.
+> **Note**: ArtHub bundles **no** third-party models, artwork, or audio. All assets are imported locally by the user.
 
 ---
 
-## Demo & Screenshots
+## Feature Overview
 
-### Live Filter Presets & Real-Time Particle Effects
+| Module | Capabilities |
+| --- | --- |
+| **Local Library Management** | One-click folder/ZIP import with automatic Spine & Live2D detection; All / Favorites / Recent filters, quick search, custom thumbnail cropping, and resume-last-viewed. |
+| **Playback & Animation** | Switch animations and skins freely; play/pause, speed control, loop toggle, intro playback, configurable FPS limit, and auto-pause in background. |
+| **Parts & Slot Visibility** | Virtualized part list with instant search and per-slot/layer visibility toggles for inspecting details or customizing outfits. |
+| **Touch & Multi-Stage Interaction** | Supports tap, long-press, and drag gestures across multi-stage interactions; 3 hint modes (Hidden / Dots / Detailed); full pinch-to-zoom & pan even while interacting. |
+| **Audio & Stage Subtitles** | Search voice lines by transcript, ID, name, or category; independent voice/BGM/ambient volume controls and toggleable stage subtitles. |
+| **Post-Processing & Particle FX** | Unified framing & custom backgrounds, 12 color filter presets + manual grading, 10 real-time Canvas particle effects (stardust, snow, sakura, fireflies, embers, etc.), and image overlays. |
+| **Export & Texture Modding** | High-resolution PNG snapshots and MP4 / WebM video recording with saved-path feedback; non-destructive local texture replacement with instant reset. |
+| **Immersive & Cross-Device UI** | Auto-hiding immersive exit button (reveals on pointer/touch), remembered window bounds & fullscreen state on Desktop, and dedicated portrait/landscape layouts on Mobile. |
+| **Backup & Storage Tools** | Export/import all preferences as JSON and reset to defaults; Mobile includes imported storage stats and one-click temporary file cleanup. |
+
+---
+
+## Previews & Demo
 
 <div align="center">
-  <img src="docs/media/demo-effects.gif" alt="ArtHub Filter Presets and Particle Effects Demo" width="760" />
+  <img src="docs/media/demo-effects.gif" alt="ArtHub Live Stage and Post-Processing Demo" width="760" />
 </div>
-
-### Desktop Experience
 
 <table>
   <tr>
     <td width="50%" align="center">
       <img src="docs/media/desktop-home.png" alt="Desktop Library Home" /><br />
-      <sub><b>Local Library Home</b> · Clean dark top bar, one-click import & favorites</sub>
+      <sub><b>Local Library</b> · Clean dark header, quick import & favorites</sub>
     </td>
     <td width="50%" align="center">
-      <img src="docs/media/desktop-viewer.png" alt="Desktop Viewer and Filters" /><br />
-      <sub><b>Frosted-Glass Stage</b> · 12 filter presets & 10 real-time particle effects</sub>
+      <img src="docs/media/desktop-viewer.png" alt="Desktop Stage Viewer" /><br />
+      <sub><b>Desktop Stage</b> · Compact frosted-glass rail & live grading</sub>
     </td>
   </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="docs/media/desktop-updater.png" alt="Settings and Built-in Updater" width="72%" /><br />
-      <sub><b>Settings & Built-in OTA Updater</b> · Zero external requests by default, SHA-256 verified hot updates & rollback</sub>
-    </td>
-  </tr>
-</table>
-
-### Mobile Portrait & Landscape
-
-<table>
   <tr>
     <td width="35%" align="center">
-      <img src="docs/media/mobile-portrait.png" alt="Mobile Portrait UI" width="240" /><br />
-      <sub><b>Portrait</b> · Compact bottom bar & adaptive floating inspector</sub>
+      <img src="docs/media/mobile-portrait.png" alt="Mobile Portrait UI" width="230" /><br />
+      <sub><b>Mobile Portrait</b> · Compact bottom bar & adaptive inspector</sub>
     </td>
     <td width="65%" align="center">
       <img src="docs/media/mobile-landscape.png" alt="Mobile Landscape UI" /><br />
-      <sub><b>Landscape</b> · Evenly proportioned right rail maximizing stage viewport</sub>
+      <sub><b>Mobile Landscape</b> · Evenly proportioned right rail for wide viewing</sub>
     </td>
   </tr>
 </table>
-
----
-
-## Key Features
-
-- **Dual-Engine & Interactive Gestures**: Native support for local **Spine** and **Live2D** asset folders/ZIPs, including pan/zoom (even during interaction mode) and tap/drag/hold multi-stage interactions.
-- **Post-Processing & Particle FX**: Includes **12 filter presets** (Original, Vivid, Soft Bloom, Cinematic Dark, Warm Dream, Anime Clear, Cyber Neon, Vintage Film, Cool Moonlight, Sunset Glow, Soft Mist, Grayscale) and **10 real-time Canvas particle effects** (Stardust, Snow, Sakura Petals, Bubbles, Fireflies, Embers, Rain, Autumn Leaves, Hearts, etc.).
-- **High-Res Export & Texture Modding**: Export crisp PNG snapshots and MP4 / WebM videos; supports non-destructive local texture replacement, slot/part visibility toggles, searchable voice lines, and stage subtitle toggles.
-- **Immersive Mode & Window Memory**: Auto-hiding exit button in immersive mode (reveals on pointer/touch movement); Desktop remembers window bounds and fullscreen state across restarts.
-- **Cross-Device Polish**: Compact frosted-glass desktop rail and dedicated portrait/landscape mobile layouts.
 
 ---
 
 ## Built-in Updater & Offline Privacy
 
-- **Zero External Requests by Default**: ArtHub stays 100% offline unless you manually check for updates or opt in to startup checks.
-- **Instant Web Hot-Updates (OTA)**: Open **Settings → About & Updates** and click **Check for Updates**. Frontend/UI fixes download a lightweight ~1–2 MB patch without reinstalling or touching your imported libraries.
-- **Integrity & Rollback**: Every update package is strictly **SHA-256 verified** before applying, with a one-click **Restore Built-in Version** rollback button.
+- **100% Offline by Default**: Makes zero external network requests unless you explicitly check for updates or opt in to startup checks.
+- **Dedicated "Software Update" Tab**: Open **Settings → Software Update** to view your client/web version and check for updates on demand.
+- **Instant Web Hot-Updates & Rollback**: Frontend/UI patches download ~1–2 MB without reinstalling or touching your libraries; every bundle is strictly **SHA-256 verified** with one-click **Restore Built-in Version** rollback.
 
 ---
 
 ## Support the Project
 
-ArtHub is **100% free and open-source** with no paywalls, memberships, or locked features. If you enjoy using it and would like to support ongoing maintenance and hosting costs, you can sponsor the project on Afdian:
+ArtHub is **100% free and open-source** with no paywalls or locked features. If you enjoy using it and would like to support maintenance and hosting costs, you can buy the author a coffee on Afdian:
 
 <div align="center">
 
@@ -112,5 +103,5 @@ ArtHub is **100% free and open-source** with no paywalls, memberships, or locked
 
 ## License & Disclaimer
 
-- Released under the **[PolyForm Noncommercial 1.0.0](LICENSE)** license: **free for personal, non-commercial use, study, and modification; commercial sale, resale, or commercial redistribution is strictly prohibited**.
-- ArtHub is solely a local preview and export utility and includes no third-party assets. All user-imported models, images, and audio remain the property of their respective rights holders.
+- Released under **[PolyForm Noncommercial 1.0.0](LICENSE)**: **free for personal, non-commercial use, study, and modification; commercial sale, resale, or commercial redistribution is strictly prohibited**.
+- ArtHub is solely a local viewer and export utility with no bundled assets. All imported models, images, and audio remain the property of their respective rights holders.
