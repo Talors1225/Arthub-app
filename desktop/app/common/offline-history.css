@@ -12,36 +12,41 @@
 #ah-history-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin: -10px 0 16px;
-  border-bottom: 1px solid var(--library-edge);
+  gap: 6px;
+  margin: -4px 0 18px;
+  border-bottom: none;
 }
 #ah-history-nav button {
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
-  min-height: 42px;
-  padding: 0 14px;
+  min-height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
   color: var(--library-muted);
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 550;
   background: none;
-  border: none;
+  border: 1px solid transparent;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 #ah-history-nav .ah-history-tab {
   flex: none;
   position: relative;
 }
-#ah-history-nav .ah-history-tab[aria-pressed=true] { color: var(--ui-accent-text); }
+#ah-history-nav .ah-history-tab:hover {
+  color: var(--library-ink);
+  background: color-mix(in srgb, var(--ui-ink, #fff) 6%, transparent);
+}
+#ah-history-nav .ah-history-tab[aria-pressed=true] {
+  color: var(--ui-accent-text);
+  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--ui-accent) 26%, transparent);
+}
 #ah-history-nav .ah-history-tab[aria-pressed=true]::after {
-  content: '';
-  position: absolute;
-  inset: auto 10px -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ui-accent);
+  display: none;
 }
 #ah-history-nav .ah-history-resume {
   margin-left: auto;
