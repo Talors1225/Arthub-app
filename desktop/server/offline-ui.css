@@ -143,30 +143,8 @@ body:has(#home) {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(var(--offline-bar-height) + 4px) 14px 14px;
+  padding: 82px 28px 48px;
   box-sizing: border-box;
-}
-
-#home #offline-lib-section {
-  background: color-mix(in srgb, var(--ui-panel, #16171a) 72%, var(--home-canvas, #121212));
-  border: 1px solid color-mix(in srgb, var(--ui-ink, #ffffff) 7%, transparent);
-  border-radius: 16px;
-  padding: 20px 24px 28px;
-  min-height: calc(100vh - var(--offline-bar-height) - 18px);
-  box-sizing: border-box;
-}
-html.has-custom-bg-image #home #offline-lib-section {
-  background: color-mix(in srgb, var(--ui-panel, #16171a) 62%, transparent);
-  backdrop-filter: blur(16px);
-}
-@media (max-width: 720px) {
-  #home .home-main {
-    padding: calc(var(--offline-bar-height) + 2px) 8px 10px;
-  }
-  #home #offline-lib-section {
-    border-radius: 14px;
-    padding: 14px 14px 22px;
-  }
 }
 
 /* 顶栏和资源库内容共用高度，避免在小窗口、横屏和刘海屏上遮挡库名。 */
@@ -189,7 +167,7 @@ html.has-custom-bg-image #home #offline-lib-section {
   align-items: center;
   justify-content: space-between;
   background: var(--home-canvas, #121212);
-  border-bottom: none;
+  border-bottom: 1px solid var(--ui-edge);
   backdrop-filter: blur(12px);
   user-select: none;
   -webkit-user-select: none;

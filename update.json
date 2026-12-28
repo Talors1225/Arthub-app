@@ -1,31 +1,31 @@
 {
     "schemaVersion":  1,
-    "publishedAt":  "2026-12-28T08:20:18Z",
+    "publishedAt":  "2026-12-28T09:25:35Z",
     "appVersion":  "1.0 正式版",
     "minNativeVersionCode":  21,
     "notes":  [
-                  "首页改为无分割线大圆角容器风格，去掉顶栏与分类栏的生硬横线，分类切换改为柔和胶囊高亮"
+                  "首页恢复经典简洁布局，移动端安装包更换为官方 ArtHub 深色圆角图标"
               ],
     "webBundle":  {
-                      "version":  "20261228.8",
-                      "size":  1713404,
-                      "sha256":  "F2B4A13EC0D159760BD2AFBD85BBC6E47B988309D2545815E993BBCBB23763FF",
-                      "url":  "https://arthub.skin/releases/arthub-web-20261228.8.zip",
-                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.8.zip"
+                      "version":  "20261228.9",
+                      "size":  1713190,
+                      "sha256":  "DAF9E8619FCB5333110F1CAAD85AF617F44F068438D3792DD1A4082F8329A1E1",
+                      "url":  "https://arthub.skin/releases/arthub-web-20261228.9.zip",
+                      "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-web-20261228.9.zip"
                   },
     "windows":  {
                     "version":  "1.0 正式版",
                     "versionCode":  21,
-                    "size":  2001999,
-                    "sha256":  "FA3E56D0522D6FB89E4974BE4FF411B80E5742C3C93D8C9B21960754204DAD5A",
+                    "size":  2006272,
+                    "sha256":  "8FFB5A245BEFAD6E9D14A43E6486408D54A28F0D7246FF3ADD6135E94CCBB2E6",
                     "url":  "https://arthub.skin/releases/arthub-desktop-1.0.zip",
                     "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-desktop-1.0.zip"
                 },
     "android":  {
                     "version":  "1.0 正式版",
                     "versionCode":  21,
-                    "size":  4773451,
-                    "sha256":  "34BADBD0C0266CA5B3AC7D006F08CF5107D141B4C346BBB4DAE04B3CB73FACEF",
+                    "size":  4770509,
+                    "sha256":  "E9A6B8C38769FA5D007C8ACD82A6E0578AB3FD28B2FAA52FC8177824CE82AEB3",
                     "url":  "https://arthub.skin/releases/arthub-mobile-1.0.apk",
                     "fallbackUrl":  "https://github.com/Talors1225/Arthub-app/releases/latest/download/arthub-mobile-1.0.apk"
                 }
