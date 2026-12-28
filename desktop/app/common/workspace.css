@@ -1232,7 +1232,7 @@ body.in-workspace:has(#workspace.in-library) #settings {
   cursor: pointer;
 }
 #settings .accent-swatch:has(input[type="radio"]:checked) {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--swatch);
+  box-shadow: none;
 }
 #settings .accent-swatch-custom input[type="radio"] {
   pointer-events: none;
