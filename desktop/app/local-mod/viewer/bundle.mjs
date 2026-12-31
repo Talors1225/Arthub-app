@@ -107,6 +107,14 @@ export class LocalBundle {
       if (this.files.has(full)) return full;
       const matches = this.folded.get(full.toLowerCase());
       if (matches?.length === 1) return matches[0];
+      // 兼容用户将老包内资产展平到 .model3.json 同级目录的情况
+      const stripped = reference.replace(/^\/azurlane-interaction\/assets\/live2d\/[^/]+\//i, '');
+      if (stripped && stripped !== reference) {
+        const localFlat = relativePath(owner, stripped);
+        if (this.files.has(localFlat)) return localFlat;
+        const nearFlat = this.folded.get(localFlat.toLowerCase());
+        if (nearFlat?.length === 1) return nearFlat[0];
+      }
       throw Error('缺少包内模型文件：' + reference);
     }
     const candidate=relativePath(owner,reference);
@@ -115,9 +123,15 @@ export class LocalBundle {
     const flat=this.basenames.get(candidate.split('/').pop().toLowerCase())||[];
     if(flat.length===1)return flat[0];
     if(near.length>1||flat.length>1)throw Error('同名文件无法确定对应关系，请选择完整文件夹或 ZIP：'+reference);
+    if(/\.(?:png|jpe?g)$/i.test(candidate)){
+      const webp=candidate.replace(/\.(?:png|jpe?g)$/i,'.webp');
+      if(this.files.has(webp))return webp;
+      const nearW=this.folded.get(webp.toLowerCase())||[];if(nearW.length===1)return nearW[0];
+      const flatW=this.basenames.get(webp.split('/').pop().toLowerCase())||[];if(flatW.length===1)return flatW[0];
+    }
     throw Error('缺少文件：'+reference);
   }
-  async json(name){const file=this.files.get(name);if(!file)throw Error('缺少文件：'+name);if(file.size>32*1024*1024)throw Error('JSON 文件过大：'+name);try{return JSON.parse(await file.text());}catch(e){throw Error('JSON 无法读取：'+name);}}
+  async json(name){const file=this.files.get(name);if(!file)throw Error('缺少文件：'+name);if(file.size>32*1024*1024)throw Error('JSON 文件过大：'+name);try{return JSON.parse((await file.text()).replace(/^\uFEFF/,''));}catch(e){throw Error('JSON 无法读取：'+name);}}
   url(name){
     if(this.disposed)throw Error('本地资源已关闭，请重新选择');
     if(!this.files.has(name))throw Error('缺少文件：'+name);
@@ -155,7 +169,7 @@ export async function discoverModels(bundle) {
   for(const path of paths){
     try{
       let json=null,version='',format='binary';
-      if(/\.json$/i.test(path)&&!/(?:motion3|exp3|physics3|pose3|cdi3)\.json$/i.test(path)){
+      if(/\.json(?:\.txt)?$/i.test(path)&&!/(?:motion3|exp3|physics3|pose3|cdi3)\.json(?:\.txt)?$/i.test(path)){
         try{json=await bundle.json(path);}catch(e){if(/model3\.json$/i.test(path))issues.push(e.message);continue;}
         if(json?.FileReferences?.Moc){
           const refs=json.FileReferences,required=[refs.Moc,...(refs.Textures||[])];
@@ -164,14 +178,24 @@ export async function discoverModels(bundle) {
         }
         if(!Array.isArray(json?.bones)||!json?.skeleton?.spine)continue;
         version=String(json.skeleton.spine);format='json';
-      }else if(/\.(?:skel|skel\.bytes|skel\.txt)$/i.test(path))version=spineVersion(new Uint8Array(await bundle.files.get(path).slice(0,180).arrayBuffer()));
+      }else if(/\.(?:skel|skel\.bytes|skel\.txt)$/i.test(path)){
+        const head=new Uint8Array(await bundle.files.get(path).slice(0,180).arrayBuffer());
+        let i=head.length>=3&&head[0]===0xef&&head[1]===0xbb&&head[2]===0xbf?3:0;
+        while(i<head.length&&(head[i]===0x20||head[i]===0x09||head[i]===0x0a||head[i]===0x0d))i++;
+        if(head[i]===0x7b){
+          json=await bundle.json(path);
+          if(!Array.isArray(json?.bones)||!json?.skeleton?.spine)continue;
+          version=String(json.skeleton.spine);format='json';
+        }else version=spineVersion(head);
+      }
       else continue;
-      if(!/^(?:3\.8|4\.[012])(?:\.|$)/.test(version)){issues.push(path+'：暂不支持 Spine '+(version||'未知版本')+'，当前支持 3.8 / 4.0 / 4.1 / 4.2');continue;}
-      const stem=path.replace(/\.(?:json|skel(?:\.(?:bytes|txt))?)$/i,''),same=atlases.filter(p=>p.replace(/\.atlas(?:\.txt)?$/i,'')===stem);
-      const siblings=atlases.filter(p=>p.slice(0,p.lastIndexOf('/'))===path.slice(0,path.lastIndexOf('/')));
+      if(!/^(?:3\.8|4\.[0123])(?:\.|$)/.test(version)){issues.push(path+'：暂不支持 Spine '+(version||'未知版本')+'，当前支持 3.8 / 4.0 / 4.1 / 4.2 / 4.3');continue;}
+      const stem=path.replace(/\.(?:json(?:\.txt)?|skel(?:\.(?:bytes|txt))?)$/i,''),stemLower=stem.toLowerCase();
+      const same=atlases.filter(p=>p.replace(/\.atlas(?:\.txt)?$/i,'').toLowerCase()===stemLower);
+      const siblings=atlases.filter(p=>p.slice(0,p.lastIndexOf('/')).toLowerCase()===path.slice(0,path.lastIndexOf('/')).toLowerCase());
       let atlas=same[0];if(!atlas&&siblings.length===1)atlas=siblings[0];if(!atlas&&atlases.length===1)atlas=atlases[0];
       if(!atlas)throw Error('缺少或无法确定图集 .atlas：'+path);
-      models.push({path,name:path.split('/').pop().replace(/\.(?:json|skel(?:\.(?:bytes|txt))?)$/i,''),type:'spine',format,atlas,version,json});
+      models.push({path,name:path.split('/').pop().replace(/\.(?:json(?:\.txt)?|skel(?:\.(?:bytes|txt))?)$/i,''),type:'spine',format,atlas,version,json});
     }catch(error){issues.push(error.message);}
   }
   return {models,issues};

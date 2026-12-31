@@ -528,27 +528,35 @@ function downloadJsonFile(filename, data) {
 /* ---------- 按需单模型流式加载 ---------- */
 
 async function fetchModelBundle(item, onProgress) {
-  const files = Array.isArray(item.files) ? item.files : [];
-  if (!files.length) throw new Error('模型没有文件清单');
+  const rawFiles = Array.isArray(item.files) ? item.files : [];
+  if (!rawFiles.length) throw new Error('模型没有文件清单');
+  // 音频由 voice-bridge 按需流式播放，不占模型内存包和移动端 WebView 并发通道
+  const files = rawFiles.filter((rel) => !/\.(?:mp3|ogg|wav|m4a|aac|flac|opus)$/i.test(String(rel || '')));
+  if (!files.length) throw new Error('模型没有可加载的骨架或贴图文件');
   const base = `/__packs/${encodeURIComponent(item.__packId || state.packId)}/files/`;
   let done = 0;
   // 单个资源兜底超时，避免请求卡住导致 state.loading 一直为 true、整个网格点不动
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(new Error('读取超时（120 秒），请检查资源大小或重新添加资源库')), 120000);
-  let built;
+  const built = new Array(files.length);
+  const concurrency = Math.min(8, files.length);
+  let cursor = 0;
+  async function worker() {
+    while (cursor < files.length) {
+      const idx = cursor++;
+      const rel = files[idx];
+      const url = base + rel.split('/').map(encodeURIComponent).join('/');
+      const res = await fetch(url, { cache: 'force-cache', signal: abort.signal });
+      if (!res.ok) throw new Error(`拉取文件失败：${rel}`);
+      const blob = await res.blob();
+      done += 1;
+      if (onProgress) onProgress(done, files.length);
+      const name = rel.split('/').pop() || rel;
+      built[idx] = new File([blob], name, { type: blob.type || 'application/octet-stream' });
+    }
+  }
   try {
-    built = await Promise.all(
-      files.map(async (rel) => {
-        const url = base + rel.split('/').map(encodeURIComponent).join('/');
-        const res = await fetch(url, { cache: 'force-cache', signal: abort.signal });
-        if (!res.ok) throw new Error(`拉取文件失败：${rel}`);
-        const blob = await res.blob();
-        done += 1;
-        if (onProgress) onProgress(done, files.length);
-        const name = rel.split('/').pop() || rel;
-        return new File([blob], name, { type: blob.type || 'application/octet-stream' });
-      })
-    );
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
   } catch (error) {
     clearTimeout(timer);
     if (abort.signal.aborted) throw abort.signal.reason || error;
@@ -2011,9 +2019,11 @@ async function loadModel(item, silentNav) {
     setStatus(`${modelLabel(item)} · ${(eng.animations || []).length} 个动作`);
     historyUI?.viewed(item);
   } catch (err) {
-    setStatus(`加载失败：${(err && err.message) || err}`);
+    const reason = (err && err.message) ? String(err.message).trim() : String(err || '').trim();
+    setStatus(`加载失败：${reason || '未知错误'}`);
     try { loadingPreview?.cancel?.(); } catch (e) { /* noop */ }
-    K.toast?.('打开失败，请检查模型文件是否完整', 'err');
+    const brief = reason ? (reason.length > 88 ? reason.slice(0, 88) + '…' : reason) : '';
+    K.toast?.(brief ? `打开失败：${brief}` : '打开失败，请检查模型文件是否完整', 'err');
     if (!silentNav) console.error(err);
   }
 }

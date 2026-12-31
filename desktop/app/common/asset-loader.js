@@ -34,7 +34,7 @@
       const blob = lt?.blob(assetFileName(skeletonURL));
       if (blob) {
         const head = new TextDecoder('latin1').decode(await blob.slice(0, 512).arrayBuffer());
-        const m = head.match(/\b(4\.[012])\.\d+/);
+        const m = head.match(/\b(4\.[0123])\.\d+/);
         return m ? m[1] : null;
       }
       // 本地导入的骨骼现在可能以 blob: URL 传进来（含 .skel→.json 跨格式回退），
@@ -43,7 +43,7 @@
         const res = await fetch(skeletonURL);
         if (!res.ok) return null;
         const head = new TextDecoder('latin1').decode(await (await res.blob()).slice(0, 512).arrayBuffer());
-        const m = head.match(/\b(4\.[012])\.\d+/);
+        const m = head.match(/\b(4\.[0123])\.\d+/);
         return m ? m[1] : null;
       }
       return null;
@@ -55,10 +55,46 @@
     while (i < bytes.length && (bytes[i] === 0x20 || bytes[i] === 0x09 || bytes[i] === 0x0a || bytes[i] === 0x0d)) i++;
     return bytes[i] === 0x7b;
   };
+  K.sanitizeSpineJson = (raw) => {
+    if (!raw || typeof raw !== 'object' || !raw.animations || !raw.skins) return raw;
+    const skinMap = new Map();
+    const skins = Array.isArray(raw.skins)
+      ? raw.skins
+      : Object.entries(raw.skins).map(([name, attachments]) => ({ name, attachments }));
+    for (const s of skins) {
+      if (!s?.name || !s.attachments) continue;
+      const slotMap = new Map();
+      for (const [slotName, atts] of Object.entries(s.attachments)) {
+        if (atts && typeof atts === 'object') slotMap.set(slotName, new Set(Object.keys(atts)));
+      }
+      skinMap.set(s.name, slotMap);
+    }
+    const cleanSkinTimelines = (timelines) => {
+      if (!timelines || typeof timelines !== 'object') return;
+      for (const [skinName, slots] of Object.entries(timelines)) {
+        const validSlots = skinMap.get(skinName);
+        if (!validSlots) { delete timelines[skinName]; continue; }
+        for (const [slotName, atts] of Object.entries(slots || {})) {
+          const validAtts = validSlots.get(slotName);
+          if (!validAtts) { delete slots[slotName]; continue; }
+          for (const attName of Object.keys(atts || {})) {
+            if (!validAtts.has(attName)) delete atts[attName];
+          }
+        }
+      }
+    };
+    for (const [animName, anim] of Object.entries(raw.animations)) {
+      if (!anim || typeof anim !== 'object') { delete raw.animations[animName]; continue; }
+      cleanSkinTimelines(anim.attachments);
+      cleanSkinTimelines(anim.deform);
+    }
+    return raw;
+  };
   K.readSpineSkeletonData = (SP, atlas, bytes, preferJson = false) => {
     const loader = new SP.AtlasAttachmentLoader(atlas);
     if (preferJson || K.isJsonSkeletonBytes(bytes)) {
-      return new SP.SkeletonJson(loader).readSkeletonData(JSON.parse(new TextDecoder().decode(bytes)));
+      const parsed = K.sanitizeSpineJson(JSON.parse(new TextDecoder().decode(bytes).replace(/^\uFEFF/, '')));
+      return new SP.SkeletonJson(loader).readSkeletonData(parsed);
     }
     return new SP.SkeletonBinary(loader).readSkeletonData(bytes);
   };

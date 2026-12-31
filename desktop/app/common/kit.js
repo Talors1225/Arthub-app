@@ -881,11 +881,12 @@
       skeleton.scaleX = scaleX; skeleton.scaleY = scaleY;
     }
     for (const bone of skeleton.bones) {
-      if (!bone.active) continue;
-      bone.a *= scaleX; bone.b *= scaleX;
-      bone.c *= scaleY; bone.d *= scaleY;
-      bone.worldX = bone.worldX * scaleX + x;
-      bone.worldY = bone.worldY * scaleY + y;
+      if (bone.active === false) continue;
+      const bp = bone.appliedPose || bone;
+      bp.a *= scaleX; bp.b *= scaleX;
+      bp.c *= scaleY; bp.d *= scaleY;
+      bp.worldX = bp.worldX * scaleX + x;
+      bp.worldY = bp.worldY * scaleY + y;
     }
   };
 
@@ -909,24 +910,32 @@
     }
   };
 
+  K.spineDrawOrder = skeleton => {
+    const d = skeleton?.drawOrder;
+    if (Array.isArray(d)) return d;
+    const arr = (d?.appliedPose || d?.pose)?.drawOrder;
+    return Array.isArray(arr) ? arr : (skeleton?.slots || []);
+  };
+
   // 遍历可见附件的世界顶点 → 包围盒
   // ns: 该骨架所属的 spine 命名空间(多版本运行时), 省略时用 window.spine。
-  // 4.0/4.1/4.2 附件类互相 instanceof 都会失败, 必须用骨架自己的版本类判断。
+  // 4.0/4.1/4.2/4.3 附件类互相 instanceof 都会失败, 必须用骨架自己的版本类判断。
   const measureBoundsRaw = (skeleton, ns) => {
     const sp = ns || window.spine;
     if (!sp) return null;
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const slot of skeleton.slots) {
-      const a = slot.attachment;
-      if (!a || !slot.bone.active || slot.color.a <= 0.001 || a.color?.a <= 0.001 || skeleton.color?.a <= 0.001) continue;
+      const spose = slot.appliedPose || slot.pose || slot;
+      const a = spose.attachment ?? slot.attachment;
+      const sc = spose.color || slot.color;
+      if (!a || slot.bone.active === false || (sc && sc.a <= 0.001) || a.color?.a <= 0.001 || skeleton.color?.a <= 0.001) continue;
       let n = 0;
       if (a instanceof sp.RegionAttachment) {
         n = 8;
-        // Sequence support changed this argument from Bone (4.0) to Slot (4.1+).
-        a.computeWorldVertices('sequence' in a ? slot : slot.bone, SCRATCH, 0, 2);
+        K.computeRegionVertices(a, slot, SCRATCH, 0, 2);
       } else if (a instanceof sp.MeshAttachment) {
         n = a.worldVerticesLength;
-        if (n > 0 && n < SCRATCH.length) a.computeWorldVertices(slot, 0, n, SCRATCH, 0, 2);
+        if (n > 0 && n < SCRATCH.length) K.computeMeshVertices(a, slot, n, SCRATCH, 0, 2);
       } else continue;
       for (let i = 0; i < n; i += 2) {
         const x = SCRATCH[i], y = SCRATCH[i + 1];
@@ -970,7 +979,7 @@
 
   K.hitTestSlot = (skeleton, wx, wy, ns) => {
     const sp = ns || window.spine;
-    const slots = (skeleton.drawOrder && skeleton.drawOrder.length) ? skeleton.drawOrder : skeleton.slots;
+    const slots = K.spineDrawOrder(skeleton);
     for (let i = slots.length - 1; i >= 0; i--) {
       const slot = slots[i];
       const a = slot.attachment;

@@ -4,6 +4,14 @@
 
 ---
 
+## `v1.0.1 正式版` (`20261231.3`, 2026-12-31)
+- **新增 Spine 4.3 运行时支持**：集成官方 `spine-webgl-4.3.js` 与全链路兼容层（`setupPose` / `appliedPose` / `drawSkeleton` / `tracks`），现已完整支持 **Spine 3.8 – 4.3** 与 **Live2D Cubism 4**。
+- **修复 Spine 4.2.38 悬空变形轨道崩溃与目录兼容**：新增 `K.sanitizeSpineJson` 清洗动画中的悬空附件引用；兼容 `.json.txt` / UTF-8 BOM / JSON 伪 `.skel` / 大小写不敏感 `.atlas` / `.webp` 贴图回落；桌面端与移动端扫描器均放宽同目录单图集匹配并递归收录子目录贴图；加载失败弹窗改为透出具体原因。
+- **修复移动端根目录 Live2D 包导入**：修复 `.model3.json` 位于根目录时漏收子目录导致无缩略图且打不开的问题，同时兼容旧版根路径与新版相对路径包；模型资源拉取改用 8 路并发池并跳过纯音频预读，降低移动端内存与桥接压力。
+- **修复点击一次性动画播完停住无待机**：Spine 非导出态一次性动作自动追加待机循环，Live2D 队列播完自动平滑切回待机。
+- **渲染清晰度升级**：对齐高分超采样策略（`maxBuffer` 保护下 `Math.max(2, dpr)`），Spine 贴图强制 `Linear` 过滤消除 Mipmap 缩糊。
+- **Windows 启动壳防黑屏加固**：补齐 `shell-error.log` 诊断日志、缺失 WebView2 Runtime 弹窗引导、UDF 异常切临时目录重试、`ProcessFailed` 自动重载与 `--disable-gpu` 软件渲染降级、导航失败自动重试与 `WaitHealthy` 超时提示。
+- **音频流式与防爆音优化**：本地服务支持 `Accept-Ranges: bytes` 与 `HTTP 206 Partial Content`；语音播放优先原生流式 `HTMLAudioElement`，WebAudio 回落路径增加 `DynamicsCompressorNode` 限幅与 8ms 淡入淡出。
 ## Web 热更新 `20261228.12` & 双端 1.0 正式版底包同步 (2026-12-28)
 - **手机横屏紧凑布局**：顶栏收紧至 40px，目录页改为紧凑单行并适配横屏多列卡片排布。
 - **WebView 110 完整兼容**：修复 2 处未定义颜色 Token，全量 CSS 校验零失效。

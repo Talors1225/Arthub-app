@@ -46,8 +46,8 @@ import java.util.zip.ZipInputStream;
  */
 @CapacitorPlugin(name = "ArthubUpdater")
 public class ArthubUpdaterPlugin extends Plugin {
-    public static final String APP_VERSION_DISPLAY = "1.0 正式版";
-    public static final String BUILTIN_WEB_VERSION = "20261228.12";
+    public static final String APP_VERSION_DISPLAY = "1.0.1 正式版";
+    public static final String BUILTIN_WEB_VERSION = "20261231.3";
 
     private static final String PRIMARY_MANIFEST_URL = "https://arthub.skin/releases/update.json";
     private static final String FALLBACK_MANIFEST_URL = "https://raw.githubusercontent.com/Talors1225/Arthub-app/main/update.json";

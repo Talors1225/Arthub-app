@@ -264,10 +264,10 @@ namespace ArtHubOffline
                 ReadExact(stream, contentLength);
             }
 
-            Route(stream, method, rawTarget, body);
+            Route(stream, method, rawTarget, headers, body);
         }
 
-        private static void Route(NetworkStream stream, string method, string rawTarget, byte[] body)
+        private static void Route(NetworkStream stream, string method, string rawTarget, Dictionary<string, string> reqHeaders, byte[] body)
         {
             string path;
             string query;
@@ -380,7 +380,9 @@ namespace ArtHubOffline
             Match fileMatch = Regex.Match(path, "^/__packs/([^/]+)/files/(.+)$");
             if (method == "GET" && fileMatch.Success)
             {
-                HandlePackFile(stream, DecodeSegment(fileMatch.Groups[1].Value), fileMatch.Groups[2].Value);
+                string rangeHeader = null;
+                if (reqHeaders != null) { reqHeaders.TryGetValue("Range", out rangeHeader); }
+                HandlePackFile(stream, DecodeSegment(fileMatch.Groups[1].Value), fileMatch.Groups[2].Value, rangeHeader);
                 return;
             }
 
@@ -702,7 +704,7 @@ namespace ArtHubOffline
             }
         }
 
-        private static void HandlePackFile(NetworkStream stream, string id, string rawRelPath)
+        private static void HandlePackFile(NetworkStream stream, string id, string rawRelPath, string rangeHeader)
         {
             string folderPath;
             lock (SyncRoot)
@@ -753,7 +755,7 @@ namespace ArtHubOffline
             }
 
             string mime = GuessMime(Path.GetExtension(targetFull));
-            WriteFile(stream, targetFull, mime, null, 0, -1, true);
+            WriteFileRange(stream, targetFull, mime, null, rangeHeader, true);
         }
 
         private static void HandleStaticApp(NetworkStream stream, string path)
@@ -941,7 +943,9 @@ namespace ArtHubOffline
                 bool isJsonSpine = false;
                 if (!isSkel && !live2dDirs.Contains(dir))
                 {
-                    if (fileName.EndsWith(".json.gz", StringComparison.OrdinalIgnoreCase) || fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+                    if (fileName.EndsWith(".json.gz", StringComparison.OrdinalIgnoreCase)
+                        || fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
+                        || fileName.EndsWith(".json.txt", StringComparison.OrdinalIgnoreCase))
                     {
                         string lowerFn = fileName.ToLowerInvariant();
                         bool ignored = lowerFn.StartsWith("package_manifest.")
@@ -962,7 +966,30 @@ namespace ArtHubOffline
                 string atlasA = Path.Combine(dir, baseName + ".atlas");
                 string atlasB = Path.Combine(dir, baseName + ".atlas.txt");
                 string atlasC = Path.Combine(dir, baseName + ".atlas.gz");
-                if (!fileSet.Contains(atlasA) && !fileSet.Contains(atlasB) && !fileSet.Contains(atlasC)) { continue; }
+                string matchedAtlas = null;
+                if (fileSet.Contains(atlasA)) { matchedAtlas = atlasA; }
+                else if (fileSet.Contains(atlasB)) { matchedAtlas = atlasB; }
+                else if (fileSet.Contains(atlasC)) { matchedAtlas = atlasC; }
+                else
+                {
+                    // 若同目录恰好只有 1 个图集文件，放宽同名限制以兼容非常规命名
+                    string[] dirFiles;
+                    try { dirFiles = Directory.GetFiles(dir); }
+                    catch (Exception) { dirFiles = new string[0]; }
+                    List<string> dirAtlases = new List<string>();
+                    for (int a = 0; a < dirFiles.Length; a++)
+                    {
+                        string dn = Path.GetFileName(dirFiles[a]);
+                        if (dn.EndsWith(".atlas", StringComparison.OrdinalIgnoreCase)
+                            || dn.EndsWith(".atlas.txt", StringComparison.OrdinalIgnoreCase)
+                            || dn.EndsWith(".atlas.gz", StringComparison.OrdinalIgnoreCase))
+                        {
+                            dirAtlases.Add(dirFiles[a]);
+                        }
+                    }
+                    if (dirAtlases.Count == 1) { matchedAtlas = dirAtlases[0]; }
+                }
+                if (string.IsNullOrEmpty(matchedAtlas)) { continue; }
 
                 string dirRel = MakeRel(rootDir, dir);
                 string modelId = HashId("spine:" + dirRel + "/" + baseName);
@@ -970,7 +997,7 @@ namespace ArtHubOffline
 
                 Dictionary<string, object> model = new Dictionary<string, object>();
                 model["id"] = modelId;
-                model["name"] = DeriveModelName(fileName, new string[] { ".skel.gz", ".skel.bytes", ".skel.txt", ".skel", ".json.gz", ".json" }, false, dir);
+                model["name"] = DeriveModelName(fileName, new string[] { ".skel.gz", ".skel.bytes", ".skel.txt", ".skel", ".json.gz", ".json.txt", ".json" }, false, dir);
                 model["engine"] = "spine";
                 model["dir"] = dirRel;
                 model["entry"] = MakeRel(rootDir, file);
@@ -980,21 +1007,12 @@ namespace ArtHubOffline
                 modelOrder.Add(modelId);
 
                 AddFileIfPresent(fileSet, rootDir, list, file);
+                AddFileIfPresent(fileSet, rootDir, list, matchedAtlas);
                 AddFileIfPresent(fileSet, rootDir, list, atlasA);
                 AddFileIfPresent(fileSet, rootDir, list, atlasB);
                 AddFileIfPresent(fileSet, rootDir, list, atlasC);
 
-                string[] siblings;
-                try { siblings = Directory.GetFiles(dir); }
-                catch (Exception) { siblings = new string[0]; }
-                for (int s = 0; s < siblings.Length; s++)
-                {
-                    string ext = Path.GetExtension(siblings[s]).ToLowerInvariant();
-                    if (ext == ".png" || ext == ".jpg" || ext == ".jpeg" || ext == ".webp" || ext == ".mp3" || ext == ".ogg" || ext == ".wav")
-                    {
-                        AddFileIfPresent(fileSet, rootDir, list, siblings[s]);
-                    }
-                }
+                CollectSpineAssets(dir, fileSet, rootDir, list, 0);
             }
 
             List<object> models = new List<object>();

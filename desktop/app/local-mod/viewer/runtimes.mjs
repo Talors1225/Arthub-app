@@ -15,7 +15,7 @@ function image(url,signal){return new Promise((resolve,reject)=>{
   img.onload=()=>{signal.removeEventListener('abort',cancel);resolve(img);};img.onerror=()=>{signal.removeEventListener('abort',cancel);reject(Error('贴图无法解码'));};img.src=url;
 });}
 const check=signal=>{if(signal.aborted)throw new DOMException('已取消加载','AbortError');};
-function resize(canvas){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),density=Math.min(2,devicePixelRatio||1),pw=Math.round(w*density),ph=Math.round(h*density);if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;return {w,h,density};}
+function resize(canvas,maxBuffer=4096){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),cap=Math.max(2048,Number(maxBuffer)||4096),density=Math.min(Math.max(2,devicePixelRatio||1),cap/Math.max(w,h)),pw=Math.round(w*density),ph=Math.round(h*density);if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;return {w,h,density};}
 function stageFrame(canvas){
   const area=K.stageViewArea(canvas),rect=canvas.getBoundingClientRect(),pill=document.getElementById('status'),info=pill?.getBoundingClientRect(),bottom=area.top+area.height;
   const top=info?.height&&info.top<rect.top+rect.height*.3&&getComputedStyle(pill).opacity!=='0'?Math.max(area.top,info.bottom+10):area.top;
@@ -26,25 +26,29 @@ export async function loadSpine(bundle,model,canvas,signal,onProgress){
   const hitTransform=interactionTransform(model.path);
   const ns=await spineRuntime(model.version);check(signal);
   const context=K.createGL(canvas,ns);if(!context)throw Error('无法创建 WebGL，请开启浏览器硬件加速');
-  const {mgl,renderer}=context,gl=mgl.gl,atlasText=await bundle.files.get(model.atlas).text(),legacy=model.version.startsWith('3.8.');
+  const {mgl,renderer}=context,gl=mgl.gl,maxBuffer=Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096,8192),atlasText=await bundle.files.get(model.atlas).text(),legacy=model.version.startsWith('3.8.'),is43=model.version.startsWith('4.3.');
   let atlas=legacy?new ns.TextureAtlas(atlasText,()=>({setFilters(){},setWraps(){},getImage:()=>({width:1,height:1})})):new ns.TextureAtlas(atlasText);
   let disposed=false,tools,lastView,lastFrame;const textures=[];
   const dispose=()=>{if(disposed)return;disposed=true;for(const texture of textures)texture.dispose();renderer.dispose();try{gl.getExtension('WEBGL_lose_context')?.loseContext();}catch{}};
   try{
+    const linearFilter=ns.TextureFilter?.Linear??9729;
     const pageTextures=new Map();for(let i=0;i<atlas.pages.length;i++){
       const page=atlas.pages[i],file=bundle.resolve(model.atlas,page.name);onProgress('正在读取贴图 '+(i+1)+' / '+atlas.pages.length);
       const img=await image(bundle.url(file),signal);check(signal);
-      const texture=new ns.GLTexture(mgl,img);textures.push(texture);pageTextures.set(page.name,texture);if(!legacy){page.texture=texture;page.setTexture(texture);}
+      const texture=new ns.GLTexture(mgl,img,false);textures.push(texture);pageTextures.set(page.name,texture);if(!legacy){page.texture=texture;page.setTexture(texture);}
+      try{texture.setFilters(linearFilter,linearFilter);}catch{}
     }
-    if(legacy){atlas=new ns.TextureAtlas(atlasText,name=>pageTextures.get(name));for(const page of atlas.pages)page.pma=true;}
+    if(legacy){atlas=new ns.TextureAtlas(atlasText,name=>pageTextures.get(name));for(const page of atlas.pages){page.pma=true;try{page.texture?.setFilters(linearFilter,linearFilter);}catch{}}}
     const loader=new ns.AtlasAttachmentLoader(atlas),reader=model.format==='json'?new ns.SkeletonJson(loader):new ns.SkeletonBinary(loader);
-    const data=reader.readSkeletonData(model.format==='json'?model.json:new Uint8Array(await bundle.files.get(model.path).arrayBuffer()));check(signal);
-    const skeleton=new ns.Skeleton(data);skeleton.setToSetupPose();
+    const skeletonInput=model.format==='json'?(K.sanitizeSpineJson?K.sanitizeSpineJson(structuredClone(model.json)):model.json):new Uint8Array(await bundle.files.get(model.path).arrayBuffer());
+    const data=reader.readSkeletonData(skeletonInput);check(signal);
+    const skeleton=new ns.Skeleton(data);
+    if(typeof skeleton.setToSetupPose==='function')skeleton.setToSetupPose();else skeleton.setupPose?.();
     // 若存在非 default 皮肤（如默认表情皮肤），自动应用以免角色无脸
     const nonDefaultSkins=data.skins.filter(s=>s.name&&s.name!=='default');
     if(nonDefaultSkins.length){
       const initSkin=nonDefaultSkins.find(s=>/^(normal|default_?1|idle|face_?0?1|0?1|a|happy|smile|stand)/i.test(s.name))||nonDefaultSkins[0];
-      try{skeleton.setSkinByName(initSkin.name);skeleton.setSlotsToSetupPose();}catch{}
+      try{skeleton.setSkinByName(initSkin.name);if(typeof skeleton.setSlotsToSetupPose==='function')skeleton.setSlotsToSetupPose();else skeleton.setupPose?.();}catch{}
     }
     const state=new ns.AnimationState(new ns.AnimationStateData(data));state.data.defaultMix=.15;
     const animations=data.animations.map(a=>({name:a.name,duration:a.duration}));
@@ -55,14 +59,23 @@ export async function loadSpine(bundle,model,canvas,signal,onProgress){
     const matteSaved=[];
     for(const slot of skeleton.slots){
       const sname=slot?.data?.name||'';
-      if(matteRe.test(sname)&&slot.attachment){
-        matteSaved.push([slot,slot.attachment,slot.color.a]);
-        slot.setAttachment(null);
+      const spose=slot.appliedPose||slot.pose||slot;
+      const satt=spose.attachment??slot.attachment;
+      if(matteRe.test(sname)&&satt){
+        const sc=spose.color||slot.color;
+        matteSaved.push([slot,satt,sc?sc.a:1]);
+        if(typeof slot.setAttachment==='function')slot.setAttachment(null);
+        else if(slot.pose)slot.pose.attachment=null;
       }
     }
     let bounds=K.measureBounds(skeleton,ns);
     if(!bounds||![bounds.minX,bounds.minY,bounds.maxX,bounds.maxY].every(Number.isFinite)||bounds.maxX-bounds.minX<1||bounds.maxY-bounds.minY<1){
-      for(const [slot,att,a] of matteSaved){slot.setAttachment(att);slot.color.a=a;}
+      for(const [slot,att,a] of matteSaved){
+        if(typeof slot.setAttachment==='function')slot.setAttachment(att);
+        else if(slot.pose)slot.pose.attachment=att;
+        const sc=(slot.appliedPose||slot.pose||slot).color;
+        if(sc)sc.a=a;
+      }
       bounds=K.measureBounds(skeleton,ns);
     }
     if(!bounds||![bounds.minX,bounds.minY,bounds.maxX,bounds.maxY].every(Number.isFinite))throw Error('模型没有可显示的部件');
@@ -72,15 +85,17 @@ export async function loadSpine(bundle,model,canvas,signal,onProgress){
     // from stage pan/zoom. Apply the same pose delta in both directions.
     const joint=skeleton.findBone('jt'),actor=skeleton.findBone('all2');
     const camera=joint?.parent?.data?.name==='jt1' ? (actor?.parent===joint?actor:joint) : null;
-    const reference=camera && {a:camera.a,b:camera.b,c:camera.c,d:camera.d,
-      worldX:camera.worldX,worldY:camera.worldY};
+    const camPose=camera&&(camera.appliedPose||camera);
+    const reference=camPose && {a:camPose.a,b:camPose.b,c:camPose.c,d:camPose.d,
+      worldX:camPose.worldX,worldY:camPose.worldY};
     function transformPoint(point,from,to){
-      if(!from||!to)return point;
-      const det=from.a*from.d-from.b*from.c;
+      const f=from&&(from.appliedPose||from),t=to&&(to.appliedPose||to);
+      if(!f||!t)return point;
+      const det=f.a*f.d-f.b*f.c;
       if(!Number.isFinite(det)||Math.abs(det)<1e-8)return null;
-      const x=point.x-from.worldX,y=point.y-from.worldY;
-      const u=(from.d*x-from.b*y)/det,v=(from.a*y-from.c*x)/det;
-      return {x:to.a*u+to.b*v+to.worldX,y:to.c*u+to.d*v+to.worldY};
+      const x=point.x-f.worldX,y=point.y-f.worldY;
+      const u=(f.d*x-f.b*y)/det,v=(f.a*y-f.c*x)/det;
+      return {x:t.a*u+t.b*v+t.worldX,y:t.c*u+t.d*v+t.worldY};
     }
     function projectCamera(x,y){
       const p=transformPoint({x,y},reference,camera);
@@ -128,16 +143,16 @@ export async function loadSpine(bundle,model,canvas,signal,onProgress){
         }catch{return null;}
       },
       setTools(value){tools=value;},dispose,
-      play(name,loop=true){if(!data.findAnimation(name))throw Error('动画不存在');state.setAnimation(0,name,loop);},
-      loop(value){const track=state.getCurrent(0);if(track)track.loop=value;},
-      seek(time){const track=state.getCurrent(0);if(track){track.trackTime=Math.max(0,Math.min(track.animation.duration,time));track.animationLast=track.nextAnimationLast=track.trackTime;state.apply(skeleton);skeleton.updateWorldTransform(ns.Physics?.pose);}},
-      skin(name){skeleton.setSkinByName(name);skeleton.setSlotsToSetupPose();state.apply(skeleton);skeleton.updateWorldTransform(ns.Physics?.pose);const next=K.measureBounds(skeleton,ns);if(next&&next.maxX>next.minX&&next.maxY>next.minY)bounds=next;},
-      playback(){const t=state.getCurrent(0),d=t?.animation.duration||0;return {name:t?.animation.name||'',duration:d,time:d?(t.loop?t.trackTime%d:Math.min(d,t.trackTime)):0,loop:t?.loop??true};},
-      render(dt,view){if(disposed)return;lastView=view;const {w,h,density}=resize(canvas);lastFrame=stageFrame(canvas);gl.viewport(0,0,canvas.width,canvas.height);tools?.before();if(view.playing){state.update(dt*view.speed);skeleton.update?.(dt*view.speed);}state.apply(skeleton);skeleton.updateWorldTransform(ns.Physics?.update);tools?.after();
+      play(name,loop=true){if(!data.findAnimation(name))throw Error('动画不存在');state.setAnimation(0,name,loop);if(!loop&&first?.name&&first.name!==name)state.addAnimation(0,first.name,true,0);},
+      loop(value){const track=typeof state.getCurrent==='function'?state.getCurrent(0):state.tracks?.[0];if(track)track.loop=value;},
+      seek(time){const track=typeof state.getCurrent==='function'?state.getCurrent(0):state.tracks?.[0];if(track){track.trackTime=Math.max(0,Math.min(track.animation.duration,time));track.animationLast=track.nextAnimationLast=track.trackTime;state.apply(skeleton);skeleton.updateWorldTransform(ns.Physics?.pose);}},
+      skin(name){skeleton.setSkinByName(name);if(typeof skeleton.setSlotsToSetupPose==='function')skeleton.setSlotsToSetupPose();else skeleton.setupPose?.();state.apply(skeleton);skeleton.updateWorldTransform(ns.Physics?.pose);const next=K.measureBounds(skeleton,ns);if(next&&next.maxX>next.minX&&next.maxY>next.minY)bounds=next;},
+      playback(){const t=typeof state.getCurrent==='function'?state.getCurrent(0):state.tracks?.[0],d=t?.animation.duration||0;return {name:t?.animation.name||'',duration:d,time:d?(t.loop?t.trackTime%d:Math.min(d,t.trackTime)):0,loop:t?.loop??true};},
+      render(dt,view){if(disposed)return;lastView=view;const {w,h,density}=resize(canvas,maxBuffer);lastFrame=stageFrame(canvas);gl.viewport(0,0,canvas.width,canvas.height);tools?.before();if(view.playing){state.update(dt*view.speed);skeleton.update?.(dt*view.speed);}state.apply(skeleton);skeleton.updateWorldTransform(ns.Physics?.update);tools?.after();
         const a=world(w/2,h/2),b=world(w/2+1,h/2);renderer.camera.setViewport(canvas.width,canvas.height);renderer.camera.zoom=(b.x-a.x)/density;renderer.camera.position.set(a.x,a.y,0);renderer.camera.update();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
             const custom=K.crop.stageFrame();
             if(custom){const scale=density/(b.x-a.x);K.crop.clipGL(gl,canvas,custom,scale,-a.x*scale,-a.y*scale);}
-            try{renderer.begin();renderer.drawSkeleton(skeleton,!!atlas.pages[0]?.pma);renderer.end();}finally{if(custom)gl.disable(gl.SCISSOR_TEST);}},
+            try{renderer.begin();if(is43)renderer.drawSkeleton(skeleton);else renderer.drawSkeleton(skeleton,!!atlas.pages[0]?.pma);renderer.end();}finally{if(custom)gl.disable(gl.SCISSOR_TEST);}},
       capture(animation){return window.createInteractionSpineCapture({layers,ns,canvas,renderer,gl,editor,animation,restore:()=>api.render(0,lastView)});},
     };return api;
   }catch(error){dispose();throw error;}
@@ -155,7 +170,8 @@ export async function loadLive2D(bundle,model,canvas,signal,onProgress){
   // Local imports do not infer game voice rules or start sound on their own.
   for(const motions of Object.values(data.FileReferences.Motions||{}))for(const motion of motions)delete motion.Sound;
   const app=new PIXI.Application({view:canvas,width:1,height:1,autoStart:false,antialias:true,backgroundAlpha:0,resolution:1,autoDensity:false,preserveDrawingBuffer:true});
-  let live,disposed=false,tools,lastView,current='',loop=true,fittingBounds;
+  let live,disposed=false,tools,lastView,current='',loop=true,fittingBounds,idleName='',returningIdle=false,capturing=false;
+  const liveMaxBuffer=(()=>{const gl=app.renderer?.gl;return gl?Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||4096,gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096,8192):4096;})();
   // The bundled Cubism adapter releases its native Moc on internalModel destroy.
   const dispose=()=>{if(disposed)return;disposed=true;const gl=app.renderer?.gl;try{live?.destroy({children:true,texture:true,baseTexture:true});app.destroy(false,{children:true,texture:true,baseTexture:true});}catch{}try{gl?.getExtension('WEBGL_lose_context')?.loseContext();}catch{}};
   try{
@@ -290,12 +306,14 @@ export async function loadLive2D(bundle,model,canvas,signal,onProgress){
       loop(value){loop=value;for(const item of queue?._motions||[])item._motion?.setIsLoop(value);},
       playback(){const item=[...(queue?._motions||[])].reverse().find(i=>!i.isFinished()&&i._motion),duration=animations.find(a=>a.name===current)?.duration||item?._motion?.getLoopDuration?.()||0,elapsed=item?.isStarted()?Math.max(0,item.getStateTime()-item.getStartTime()):0;return {name:current,duration,time:duration?(loop?elapsed%duration:Math.min(duration,elapsed)):0,loop};},
       seek(seconds,delta=0){const item=[...(queue?._motions||[])].reverse().find(i=>!i.isFinished()&&i._motion);if(!item)return;const time=Math.max(0,Math.min(api.playback().duration-.0001,seconds)),clock=live.elapsedTime/1000;item.setStartTime(clock-time);item.setFadeInStartTime(clock-time);item.setEndTime(loop?-1:clock-time+api.playback().duration);item.setIsFinished(false);item.setLastCheckEventSeconds(clock);internal.update(delta*1000,live.elapsedTime);live.deltaTime=0;app.render();},
-      render(dt,view){if(disposed)return;lastView=view;tools?.before();const {w,h}=resize(canvas);app.renderer.resolution=Math.min(2,devicePixelRatio||1);if(app.renderer.screen.width!==w||app.renderer.screen.height!==h)app.renderer.resize(w,h);const f=stageFrame(canvas),custom=K.crop.stageFrame(),fit=custom ? {width:custom.maxX-custom.minX,height:custom.maxY-custom.minY,x:(custom.minX+custom.maxX)/2,y:(custom.minY+custom.maxY)/2} : fittingBounds||=K.live2DViewBounds(internal,natural,data.HitAreas?.map(a=>a.Id)||[]),scale=(K.stageFitScale?K.stageFitScale(f.width,f.height,fit.width,fit.height,{containPadding:.92,coverMinAspect:1.15,hasBackdrop:fit.hasBackdrop===true}):Math.min(f.width/fit.width,f.height/fit.height)*.92)*view.zoom;if(custom){const left=f.left+f.width/2+view.x-fit.width*scale/2,top=f.top+f.height/2+view.y-fit.height*scale/2;
+      render(dt,view){if(disposed)return;lastView=view;tools?.before();const {w,h,density}=resize(canvas,liveMaxBuffer);if(app.renderer.resolution!==density){app.renderer.resolution=density;app.renderer.resize(w,h);}else if(app.renderer.screen.width!==w||app.renderer.screen.height!==h){app.renderer.resize(w,h);}const f=stageFrame(canvas),custom=K.crop.stageFrame(),fit=custom ? {width:custom.maxX-custom.minX,height:custom.maxY-custom.minY,x:(custom.minX+custom.maxX)/2,y:(custom.minY+custom.maxY)/2} : fittingBounds||=K.live2DViewBounds(internal,natural,data.HitAreas?.map(a=>a.Id)||[]),scale=(K.stageFitScale?K.stageFitScale(f.width,f.height,fit.width,fit.height,{containPadding:.92,coverMinAspect:1.15,hasBackdrop:fit.hasBackdrop===true}):Math.min(f.width/fit.width,f.height/fit.height)*.92)*view.zoom;if(custom){const left=f.left+f.width/2+view.x-fit.width*scale/2,top=f.top+f.height/2+view.y-fit.height*scale/2;
           const clip=`inset(${top}px ${w-left-fit.width*scale}px ${h-top-fit.height*scale}px ${left}px)`;
           if(canvas.style.clipPath!==clip)canvas.style.clipPath=clip;
         }else if(canvas.style.clipPath)canvas.style.removeProperty('clip-path');
-        live.scale.set(scale);live.position.set(f.left+f.width/2+view.x+(natural.width/2-fit.x)*scale,f.top+f.height/2+view.y+(natural.height/2-fit.y)*scale);editor.applyParameters();if(view.playing)live.update(dt*1000*view.speed);app.render();},
+        live.scale.set(scale);live.position.set(f.left+f.width/2+view.x+(natural.width/2-fit.x)*scale,f.top+f.height/2+view.y+(natural.height/2-fit.y)*scale);editor.applyParameters();if(view.playing)live.update(dt*1000*view.speed);app.render();
+        if(view.playing&&!capturing&&!loop&&idleName&&current!==idleName&&!returningIdle){const active=(queue?._motions||[]).some(i=>i&&!i.isFinished());if(!active){returningIdle=true;const curSerial=playSerial;Promise.resolve(api.play(idleName,true)).catch(()=>{}).finally(()=>{if(playSerial===curSerial||current===idleName)returningIdle=false;});}}},
       capture(){
+        capturing=true;
         const hit=new Set(data.HitAreas?.map(a=>a.Id)||[]);
         const measure=()=>{const bounds={minX:Infinity,minY:Infinity,maxX:-Infinity,maxY:-Infinity};
         for(let i=0;i<core.drawables.ids.length;i++){
@@ -340,11 +358,12 @@ export async function loadLive2D(bundle,model,canvas,signal,onProgress){
           if(size.fullFrame){app.renderer.resolution=1;app.renderer.resize(size.width,size.height);live.pivot.set(0,0);live.scale.set(size.scale);live.position.set(size.width/2-size.centerX*size.scale,size.height/2-size.centerY*size.scale);}
           else{app.renderer.resolution=size.width/Math.max(1,canvas.clientWidth);app.renderer.resize(canvas.clientWidth,canvas.clientHeight);}
           if(time!==null)advance(time);else app.render();return canvas;
-        },measure(time){tools?.before();advance(time);return measure();},rewind,dispose(){rewind();live.pivot.set(transform.px,transform.py);live.scale.set(transform.sx,transform.sy);live.position.set(transform.x,transform.y);app.renderer.resolution=resolution;app.renderer.resize(canvas.clientWidth,canvas.clientHeight);api.render(0,lastView);}};
+        },measure(time){tools?.before();advance(time);return measure();},rewind,dispose(){capturing=false;rewind();live.pivot.set(transform.px,transform.py);live.scale.set(transform.sx,transform.sy);live.position.set(transform.x,transform.y);app.renderer.resolution=resolution;app.renderer.resize(canvas.clientWidth,canvas.clientHeight);api.render(0,lastView);}};
       },
     };
     // Export order can place an alternate state (idle13) before the base pose.
     const first=animations.find(a=>/^idle$/i.test(a.name))||animations.find(a=>/^idle/i.test(a.name))||animations[0];
+    idleName=first?.name||'';
     if(first)await api.play(first.name,true);
     return api;
   }catch(error){dispose();throw error;}

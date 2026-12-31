@@ -15,10 +15,10 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: System.Reflection.AssemblyTitle("ArtHub")]
 [assembly: System.Reflection.AssemblyProduct("ArtHub")]
-[assembly: System.Reflection.AssemblyDescription("ArtHub 1.0 正式版")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0 正式版")]
+[assembly: System.Reflection.AssemblyDescription("ArtHub 1.0.1 正式版")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1 正式版")]
 
 namespace ArtHubOffline
 {
@@ -98,7 +98,22 @@ namespace ArtHubOffline
                 return;
             }
 
-            WaitHealthy(_port, 8000);
+            if (!WaitHealthy(_port, 8000))
+            {
+                try
+                {
+                    File.AppendAllText(Path.Combine(baseDir, "shell-error.log"),
+                        string.Format("[{0:O}] WaitHealthy timeout on port {1}\r\n", DateTime.Now, _port));
+                }
+                catch { }
+                MessageBox.Show(
+                    string.Format("本地服务启动超时（端口 {0} 无响应），请检查是否被防火墙或安全软件拦截。", _port),
+                    "ArtHub",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                StopServer();
+                return;
+            }
 
             try
             {
@@ -274,7 +289,7 @@ namespace ArtHubOffline
             }
         }
 
-        private static void WaitHealthy(int port, int timeoutMs)
+        private static bool WaitHealthy(int port, int timeoutMs)
         {
             string url = string.Format("http://127.0.0.1:{0}/__health", port);
             int waited = 0;
@@ -290,7 +305,7 @@ namespace ArtHubOffline
                     {
                         if ((int)resp.StatusCode == 200)
                         {
-                            return;
+                            return true;
                         }
                     }
                 }
@@ -301,6 +316,7 @@ namespace ArtHubOffline
                 Thread.Sleep(step);
                 waited += step;
             }
+            return false;
         }
 
         public static List<string> GetLanAddresses()
@@ -387,6 +403,9 @@ namespace ArtHubOffline
         private WebView2 _webView;
         private CoreWebView2Environment _env;
         private bool _webViewReady = false;
+        private bool _gpuFallbackTried = false;
+        private bool _udfFallbackTried = false;
+        private int _navRetryCount = 0;
 
         private string _displayMode = "windowed-borderless";
         private bool _alwaysOnTop = false;
@@ -764,13 +783,82 @@ namespace ArtHubOffline
             }
         }
 
-        private void InitWebView()
+        private static void LogShellError(string context, Exception ex)
+        {
+            string line = string.Format("[{0:O}] {1}: {2}\r\n", DateTime.Now, context, ex == null ? "unknown" : ex.ToString());
+            try
+            {
+                File.AppendAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "shell-error.log"), line, new UTF8Encoding(false));
+                return;
+            }
+            catch { }
+            try
+            {
+                string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArtHubOfflineWebUI");
+                if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+                File.AppendAllText(Path.Combine(dir, "shell-error.log"), line, new UTF8Encoding(false));
+            }
+            catch { }
+        }
+
+        private void RecreateWebViewControl()
         {
             try
             {
-                string udf = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "ArtHubOfflineWebUI", "WebView2");
+                if (_webView != null)
+                {
+                    Controls.Remove(_webView);
+                    _webView.Dispose();
+                }
+            }
+            catch { }
+            _webViewReady = false;
+            _webView = new WebView2();
+            _webView.Dock = DockStyle.Fill;
+            _webView.DefaultBackgroundColor = Color.FromArgb(20, 20, 20);
+            Controls.Add(_webView);
+        }
+
+        private void ShowWebViewFatalError(Exception ex)
+        {
+            string detail = ex != null ? ex.Message : "未知错误";
+            bool missingRuntime = ex is WebView2RuntimeNotFoundException
+                || (detail != null && (detail.IndexOf("WebView2", StringComparison.OrdinalIgnoreCase) >= 0 && detail.IndexOf("not found", StringComparison.OrdinalIgnoreCase) >= 0));
+            if (missingRuntime)
+            {
+                DialogResult res = MessageBox.Show(
+                    "未检测到 Microsoft Edge WebView2 运行时，无法渲染界面。\n\n点击「是」前往微软官网下载安装 WebView2 Runtime（Evergreen）后重新打开 ArtHub。",
+                    "ArtHub - 缺少 WebView2 运行时",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning);
+                if (res == DialogResult.Yes)
+                {
+                    try { Process.Start(new ProcessStartInfo("https://developer.microsoft.com/microsoft-edge/webview2/") { UseShellExecute = true }); }
+                    catch { }
+                }
+            }
+            else
+            {
+                MessageBox.Show(
+                    "WebView2 界面引擎初始化失败，已将详情写入 shell-error.log。\n\n错误信息：" + detail,
+                    "ArtHub - 启动异常",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void InitWebView()
+        {
+            InitWebView(false, false);
+        }
+
+        private void InitWebView(bool softwareRender, bool useTempUdf)
+        {
+            try
+            {
+                string udf = useTempUdf
+                    ? Path.Combine(Path.GetTempPath(), "ArtHubOfflineWebUI-WV2-" + Process.GetCurrentProcess().Id)
+                    : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArtHubOfflineWebUI", "WebView2");
 
                 try
                 {
@@ -779,14 +867,37 @@ namespace ArtHubOffline
                         Directory.CreateDirectory(udf);
                     }
                 }
-                catch
+                catch (Exception dirEx)
                 {
+                    LogShellError("CreateUdfDir", dirEx);
                 }
 
-                CoreWebView2Environment.CreateAsync(null, udf).ContinueWith(delegate (System.Threading.Tasks.Task<CoreWebView2Environment> t)
+                CoreWebView2EnvironmentOptions options = softwareRender
+                    ? new CoreWebView2EnvironmentOptions("--disable-gpu --disable-gpu-compositing")
+                    : null;
+
+                CoreWebView2Environment.CreateAsync(null, udf, options).ContinueWith(delegate (System.Threading.Tasks.Task<CoreWebView2Environment> t)
                 {
                     if (t.IsFaulted || t.Result == null)
                     {
+                        Exception ex = t.Exception != null ? t.Exception.GetBaseException() : new Exception("CoreWebView2Environment returned null");
+                        LogShellError("CreateAsync(sw=" + softwareRender + ",tempUdf=" + useTempUdf + ")", ex);
+                        try
+                        {
+                            this.BeginInvoke((MethodInvoker)delegate
+                            {
+                                if (!useTempUdf && !_udfFallbackTried && !(ex is WebView2RuntimeNotFoundException))
+                                {
+                                    _udfFallbackTried = true;
+                                    InitWebView(softwareRender, true);
+                                }
+                                else
+                                {
+                                    ShowWebViewFatalError(ex);
+                                }
+                            });
+                        }
+                        catch { }
                         return;
                     }
 
@@ -800,6 +911,29 @@ namespace ArtHubOffline
                             {
                                 _webView.EnsureCoreWebView2Async(_env).ContinueWith(delegate (System.Threading.Tasks.Task t2)
                                 {
+                                    if (t2.IsFaulted)
+                                    {
+                                        Exception ex2 = t2.Exception != null ? t2.Exception.GetBaseException() : new Exception("EnsureCoreWebView2Async failed");
+                                        LogShellError("EnsureCoreWebView2Async", ex2);
+                                        try
+                                        {
+                                            this.BeginInvoke((MethodInvoker)delegate
+                                            {
+                                                if (!useTempUdf && !_udfFallbackTried)
+                                                {
+                                                    _udfFallbackTried = true;
+                                                    RecreateWebViewControl();
+                                                    InitWebView(softwareRender, true);
+                                                }
+                                                else
+                                                {
+                                                    ShowWebViewFatalError(ex2);
+                                                }
+                                            });
+                                        }
+                                        catch { }
+                                        return;
+                                    }
                                     try
                                     {
                                         this.BeginInvoke((MethodInvoker)delegate
@@ -807,23 +941,29 @@ namespace ArtHubOffline
                                             OnWebViewCoreReady();
                                         });
                                     }
-                                    catch
+                                    catch (Exception uiEx)
                                     {
+                                        LogShellError("BeginInvoke OnWebViewCoreReady", uiEx);
                                     }
                                 });
                             }
-                            catch
+                            catch (Exception ensureEx)
                             {
+                                LogShellError("EnsureCoreWebView2Async invoke", ensureEx);
+                                ShowWebViewFatalError(ensureEx);
                             }
                         });
                     }
-                    catch
+                    catch (Exception invEx)
                     {
+                        LogShellError("BeginInvoke EnsureCoreWebView2Async", invEx);
                     }
                 });
             }
-            catch
+            catch (Exception ex)
             {
+                LogShellError("InitWebView", ex);
+                ShowWebViewFatalError(ex);
             }
         }
 
@@ -834,6 +974,7 @@ namespace ArtHubOffline
                 CoreWebView2 core = _webView.CoreWebView2;
                 if (core == null)
                 {
+                    LogShellError("OnWebViewCoreReady", new Exception("CoreWebView2 is null"));
                     return;
                 }
 
@@ -846,13 +987,50 @@ namespace ArtHubOffline
                 core.DownloadStarting += OnExportStarting;
                 core.WebMessageReceived += OnWebMessageReceived;
                 core.NavigationCompleted += OnNavigationCompleted;
+                core.ProcessFailed += OnProcessFailed;
 
                 _webViewReady = true;
+                _navRetryCount = 0;
 
                 core.Navigate(string.Format("http://127.0.0.1:{0}/", _port));
             }
-            catch
+            catch (Exception ex)
             {
+                LogShellError("OnWebViewCoreReady", ex);
+                ShowWebViewFatalError(ex);
+            }
+        }
+
+        private void OnProcessFailed(object sender, CoreWebView2ProcessFailedEventArgs e)
+        {
+            LogShellError("ProcessFailed", new Exception("Kind=" + e.ProcessFailedKind + ", Reason=" + e.Reason));
+            try
+            {
+                if (e.ProcessFailedKind == CoreWebView2ProcessFailedKind.GpuProcessExited
+                    || e.ProcessFailedKind == CoreWebView2ProcessFailedKind.BrowserProcessExited
+                    || e.ProcessFailedKind == CoreWebView2ProcessFailedKind.RenderProcessExited)
+                {
+                    if (!_gpuFallbackTried)
+                    {
+                        _gpuFallbackTried = true;
+                        this.BeginInvoke((MethodInvoker)delegate
+                        {
+                            RecreateWebViewControl();
+                            InitWebView(true, _udfFallbackTried);
+                        });
+                    }
+                    else if (_webView != null && _webView.CoreWebView2 != null)
+                    {
+                        this.BeginInvoke((MethodInvoker)delegate
+                        {
+                            try { _webView.CoreWebView2.Reload(); } catch { }
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogShellError("OnProcessFailed recovery", ex);
             }
         }
 
@@ -915,6 +1093,43 @@ namespace ArtHubOffline
         private void OnNavigationCompleted(object sender, CoreWebView2NavigationCompletedEventArgs e)
         {
             ApplyPaddingForState();
+            if (!e.IsSuccess && e.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
+            {
+                LogShellError("NavigationCompleted", new Exception("WebErrorStatus=" + e.WebErrorStatus + ", retry=" + _navRetryCount));
+                if (_navRetryCount < 3)
+                {
+                    _navRetryCount++;
+                    System.Windows.Forms.Timer retryTimer = new System.Windows.Forms.Timer();
+                    retryTimer.Interval = 600;
+                    retryTimer.Tick += delegate
+                    {
+                        retryTimer.Stop();
+                        retryTimer.Dispose();
+                        try
+                        {
+                            if (_webView != null && _webView.CoreWebView2 != null)
+                            {
+                                _webView.CoreWebView2.Navigate(string.Format("http://127.0.0.1:{0}/", _port));
+                            }
+                        }
+                        catch { }
+                    };
+                    retryTimer.Start();
+                    return;
+                }
+                try
+                {
+                    if (_webView != null && _webView.CoreWebView2 != null)
+                    {
+                        string url = string.Format("http://127.0.0.1:{0}/", _port);
+                        string html = "<!doctype html><html><head><meta charset='utf-8'><style>body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#141414;color:#efefef;font:14px/1.6 system-ui,sans-serif}.box{max-width:420px;padding:24px;border:1px solid #333;border-radius:12px;background:#1c1c1c}button{margin-top:14px;padding:8px 16px;border:0;border-radius:8px;background:#efaa75;color:#141414;font-weight:600;cursor:pointer}</style></head><body><div class='box'><h3 style='margin:0 0 8px'>页面加载失败</h3><div>本地服务连接异常（" + e.WebErrorStatus + "）。请确认防火墙未拦截本地回环端口。</div><button onclick=\"location.href='" + url + "'\">重新加载</button></div></body></html>";
+                        _webView.CoreWebView2.NavigateToString(html);
+                    }
+                }
+                catch { }
+                return;
+            }
+            _navRetryCount = 0;
             SendState();
         }
 

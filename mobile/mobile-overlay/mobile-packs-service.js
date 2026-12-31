@@ -537,9 +537,20 @@
       }
     });
 
+    function isAtlasName(name) {
+      var l = String(name || '').toLowerCase();
+      return l.endsWith('.atlas') || l.endsWith('.atlas.txt') || l.endsWith('.atlas.gz');
+    }
+
     function hasAtlasSibling(dir, stemLower) {
       var names = directNames[dir] || [];
-      return names.some(function (name) { return name.toLowerCase() === stemLower + '.atlas'; });
+      var exact = names.some(function (name) {
+        var l = name.toLowerCase();
+        return l === stemLower + '.atlas' || l === stemLower + '.atlas.txt' || l === stemLower + '.atlas.gz';
+      });
+      if (exact) return true;
+      var atlases = names.filter(isAtlasName);
+      return atlases.length === 1;
     }
 
     var byDir = Object.create(null);
@@ -553,10 +564,10 @@
         entryType = 'live2d'; priority = 4;
       } else if (/\.moc3$/.test(lower)) {
         entryType = 'live2d'; priority = 3;
-      } else if (/\.skel$/.test(lower)) {
+      } else if (/\.skel(\.(?:bytes|txt|gz))?$/.test(lower)) {
         entryType = 'spine'; priority = 3;
-      } else if (/\.json(\.gz)?$/.test(lower)) {
-        var stem = lower.replace(/\.gz$/, '').replace(/\.json$/, '');
+      } else if (/\.json(\.(?:txt|gz))?$/.test(lower)) {
+        var stem = lower.replace(/\.gz$/, '').replace(/\.txt$/, '').replace(/\.json$/, '');
         if (!CONFIG_NAME_RE.test(stem) && hasAtlasSibling(dir, stem)) {
           entryType = 'spine'; priority = 2;
         }
@@ -573,11 +584,32 @@
       };
     });
 
+    // 根目录存在模型入口时，仅排除「独立子模型目录」（不含仅有 .moc3 的子资产目录或 azurlane-interaction/assets 依赖树）
+    var independentSubDirs = Object.keys(byDir).filter(function (d) {
+      if (!d) return false;
+      var sub = byDir[d];
+      var dLow = d.toLowerCase();
+      if (/(?:^|\/)(?:azurlane-interaction\/)?assets\/live2d(?:\/|$)/.test(dLow)) return false;
+      if (sub.type === 'live2d' && sub.priority < 4) return false;
+      return true;
+    });
+
     var models = [];
     var usedIds = Object.create(null);
     Object.keys(byDir).forEach(function (dir) {
       var hit = byDir[dir];
-      var files = dir === '' ? (directNames[''] || []).slice() : (allUnder[dir] || []).slice();
+      var files;
+      if (dir === '') {
+        files = rels.filter(function (rel) {
+          for (var i = 0; i < independentSubDirs.length; i++) {
+            var sub = independentSubDirs[i];
+            if (rel === sub || rel.indexOf(sub + '/') === 0) return false;
+          }
+          return true;
+        });
+      } else {
+        files = (allUnder[dir] || []).slice();
+      }
       files.sort(function (a, b) { return a.localeCompare(b); });
       var id = 'm' + hash12(dir + '|' + hit.entry);
       if (usedIds[id]) {

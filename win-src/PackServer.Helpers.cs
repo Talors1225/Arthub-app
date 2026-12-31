@@ -4,6 +4,7 @@ using System.IO;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 
 namespace ArtHubOffline
@@ -414,6 +415,152 @@ namespace ArtHubOffline
             WriteJson(stream, status, payload);
         }
 
+        private static void CollectSpineAssets(string dir, HashSet<string> fileSet, string rootDir, List<string> target, int depth)
+        {
+            if (depth > 2 || target.Count >= 4000) { return; }
+            string[] files;
+            try { files = Directory.GetFiles(dir); }
+            catch (Exception) { files = new string[0]; }
+            if (depth > 0)
+            {
+                // 若子目录自身包含独立模型入口，不把它并入父模型
+                for (int i = 0; i < files.Length; i++)
+                {
+                    string fn = Path.GetFileName(files[i]);
+                    if (fn.EndsWith(".model3.json", StringComparison.OrdinalIgnoreCase)
+                        || fn.EndsWith(".skel", StringComparison.OrdinalIgnoreCase)
+                        || fn.EndsWith(".skel.bytes", StringComparison.OrdinalIgnoreCase)
+                        || fn.EndsWith(".skel.txt", StringComparison.OrdinalIgnoreCase)
+                        || fn.EndsWith(".skel.gz", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return;
+                    }
+                }
+            }
+            for (int s = 0; s < files.Length; s++)
+            {
+                string ext = Path.GetExtension(files[s]).ToLowerInvariant();
+                if (ext == ".png" || ext == ".jpg" || ext == ".jpeg" || ext == ".webp" || ext == ".mp3" || ext == ".ogg" || ext == ".wav" || ext == ".m4a" || ext == ".aac")
+                {
+                    AddFileIfPresent(fileSet, rootDir, target, files[s]);
+                }
+            }
+            if (depth < 2)
+            {
+                string[] subDirs;
+                try { subDirs = Directory.GetDirectories(dir); }
+                catch (Exception) { subDirs = new string[0]; }
+                for (int d = 0; d < subDirs.Length; d++)
+                {
+                    CollectSpineAssets(subDirs[d], fileSet, rootDir, target, depth + 1);
+                }
+            }
+        }
+
+        private static void WriteFileRange(NetworkStream stream, string filePath, string contentType, Dictionary<string, string> extraHeaders, string rangeHeader, bool noCache)
+        {
+            if (stream == null || string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
+            {
+                WriteSimpleHeaders(stream, 404, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("not found"), null);
+                return;
+            }
+            long fileLength;
+            try { fileLength = new FileInfo(filePath).Length; }
+            catch (Exception)
+            {
+                WriteSimpleHeaders(stream, 500, "text/plain; charset=utf-8", Encoding.UTF8.GetBytes("read error"), null);
+                return;
+            }
+
+            if (!string.IsNullOrEmpty(rangeHeader) && fileLength > 0)
+            {
+                Match m = Regex.Match(rangeHeader.Trim(), @"^bytes=(\d*)-(\d*)$", RegexOptions.IgnoreCase);
+                if (m.Success)
+                {
+                    long start = 0;
+                    long end = fileLength - 1;
+                    string s1 = m.Groups[1].Value;
+                    string s2 = m.Groups[2].Value;
+                    bool valid = true;
+                    if (s1.Length > 0 && s2.Length > 0)
+                    {
+                        if (!long.TryParse(s1, out start) || !long.TryParse(s2, out end)) { valid = false; }
+                    }
+                    else if (s1.Length > 0)
+                    {
+                        if (!long.TryParse(s1, out start)) { valid = false; }
+                    }
+                    else if (s2.Length > 0)
+                    {
+                        long suffix;
+                        if (!long.TryParse(s2, out suffix) || suffix <= 0) { valid = false; }
+                        else { start = Math.Max(0, fileLength - suffix); }
+                    }
+                    else { valid = false; }
+
+                    if (valid && start >= 0 && start < fileLength)
+                    {
+                        if (end >= fileLength) { end = fileLength - 1; }
+                        if (end >= start)
+                        {
+                            long sendLength = end - start + 1;
+                            StringBuilder sb = new StringBuilder();
+                            sb.Append("HTTP/1.1 206 Partial Content\r\n");
+                            sb.Append("Content-Type: ").Append(string.IsNullOrEmpty(contentType) ? "application/octet-stream" : contentType).Append("\r\n");
+                            sb.Append("Accept-Ranges: bytes\r\n");
+                            sb.Append("Content-Range: bytes ").Append(start).Append("-").Append(end).Append("/").Append(fileLength).Append("\r\n");
+                            sb.Append("Content-Length: ").Append(sendLength).Append("\r\n");
+                            sb.Append("Connection: close\r\n");
+                            sb.Append("Access-Control-Allow-Origin: *\r\n");
+                            if (noCache) { sb.Append("Cache-Control: no-store\r\n"); }
+                            if (extraHeaders != null)
+                            {
+                                foreach (KeyValuePair<string, string> pair in extraHeaders)
+                                {
+                                    if (string.IsNullOrEmpty(pair.Key)) { continue; }
+                                    sb.Append(pair.Key).Append(": ").Append(pair.Value == null ? "" : pair.Value).Append("\r\n");
+                                }
+                            }
+                            sb.Append("\r\n");
+                            byte[] head = Encoding.UTF8.GetBytes(sb.ToString());
+                            FileStream fs = null;
+                            try
+                            {
+                                fs = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+                                fs.Seek(start, SeekOrigin.Begin);
+                                stream.Write(head, 0, head.Length);
+                                byte[] buffer = new byte[64 * 1024];
+                                long remaining = sendLength;
+                                while (remaining > 0)
+                                {
+                                    int want = remaining > buffer.Length ? buffer.Length : (int)remaining;
+                                    int read = fs.Read(buffer, 0, want);
+                                    if (read <= 0) { break; }
+                                    stream.Write(buffer, 0, read);
+                                    remaining -= read;
+                                }
+                                stream.Flush();
+                            }
+                            catch (Exception) { }
+                            finally
+                            {
+                                if (fs != null) { try { fs.Close(); } catch (Exception) { } }
+                            }
+                            return;
+                        }
+                    }
+                }
+            }
+
+            Dictionary<string, string> merged = new Dictionary<string, string>();
+            merged["Accept-Ranges"] = "bytes";
+            if (extraHeaders != null)
+            {
+                foreach (KeyValuePair<string, string> pair in extraHeaders) { merged[pair.Key] = pair.Value; }
+            }
+            WriteFile(stream, filePath, contentType, merged, 0, -1, noCache);
+        }
+
         private static void WriteFile(NetworkStream stream, string filePath, string contentType, Dictionary<string, string> extraHeaders, long offset, long length, bool noCache)
         {
             if (stream == null || string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
@@ -577,6 +724,10 @@ namespace ArtHubOffline
             if (name.EndsWith(".json.gz", StringComparison.OrdinalIgnoreCase))
             {
                 return name.Substring(0, name.Length - ".json.gz".Length);
+            }
+            if (name.EndsWith(".json.txt", StringComparison.OrdinalIgnoreCase))
+            {
+                return name.Substring(0, name.Length - ".json.txt".Length);
             }
             if (name.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
             {

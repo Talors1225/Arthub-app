@@ -37,7 +37,7 @@
 
   const ENGINE_OPTIONS = [
     { value: 'auto', label: '自动识别（推荐）', desc: '按目录特征自动匹配 Spine / Live2D 引擎' },
-    { value: 'spine-standard', label: '通用 Spine 浏览', desc: '适用于常规 Spine 3.8 ~ 4.2 立绘与动画' },
+    { value: 'spine-standard', label: '通用 Spine 浏览', desc: '适用于常规 Spine 3.8 ~ 4.3 立绘与动画' },
     { value: 'live2d-standard', label: '通用 Live2D 浏览', desc: '适用于 Cubism 4 模型与动作预览' },
     { value: 'spine-multistage', label: '互动模式 1', desc: '支持点按、长按与拖动热区的多阶段互动' },
     { value: 'live2d-interactive', label: '互动模式 2', desc: '支持触摸热点、双形态切换与语音' },
@@ -837,7 +837,7 @@
   }
 
   function buildUpdatePane() {
-    const versionText = el('span', { id: 'offline-updater-version', text: 'ArtHub 1.0 正式版' });
+    const versionText = el('span', { id: 'offline-updater-version', text: 'ArtHub 1.0.1 正式版' });
     const patchBadge = el('span', { id: 'offline-updater-badge', class: 'offline-updater-badge', text: '热更新生效中' });
     patchBadge.hidden = true;
 
@@ -1002,7 +1002,7 @@
   function buildAboutPane() {
     return el('fieldset', { id: 'offline-about', class: 'settings-group' }, [
       el('legend', { text: '关于' }),
-      el('p', { class: 'settings-hint', text: 'ArtHub 1.0 正式版 · 在本设备上离线管理、播放和导出动态立绘。' }),
+      el('p', { class: 'settings-hint', text: 'ArtHub 1.0.1 正式版 · 在本设备上离线管理、播放和导出动态立绘。' }),
       el('div', { class: 'offline-about-links' }, [
         el('a', { class: 'offline-about-link', href: 'https://github.com/Talors1225/Arthub-app', target: '_blank', rel: 'noopener noreferrer', text: '开源仓库 (GitHub)' }),
       ]),
@@ -2131,7 +2131,7 @@
           el('div', { class: 'ah-drop-box' }, [
             el('div', { class: 'ah-drop-ico', html: UI_ICONS.upload }),
             el('strong', { text: '松手即可导入文件夹或 ZIP 资源包' }),
-            el('span', { text: '支持 Spine 3.8–4.2 与 Live2D Cubism 4，原文件保留在本地' }),
+            el('span', { text: '支持 Spine 3.8–4.3 与 Live2D Cubism 4，原文件保留在本地' }),
           ]),
         ]);
         document.body.appendChild(overlay);
@@ -2543,7 +2543,7 @@
             : '选择本地文件夹，或将文件夹拖到这里。原文件会保留在原处。',
         }),
         el('div', { class: 'ah-empty-tags' }, [
-          el('span', { text: 'Spine 3.8 – 4.2' }),
+          el('span', { text: 'Spine 3.8 – 4.3' }),
           el('span', { text: 'Live2D Cubism 4' }),
           el('span', { text: '语音与导出' }),
         ]),

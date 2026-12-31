@@ -12,9 +12,9 @@ namespace ArtHubOffline
 {
     internal static partial class PackServer
     {
-        private const int NativeVersionCode = 21;
-        private const string AppVersionString = "1.0 正式版";
-        private const string BuiltinWebVersion = "20261228.12";
+        private const int NativeVersionCode = 22;
+        private const string AppVersionString = "1.0.1 正式版";
+        private const string BuiltinWebVersion = "20261231.3";
 
         private static readonly string[] DefaultManifestUrls = new string[]
         {

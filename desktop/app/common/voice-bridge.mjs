@@ -2449,8 +2449,16 @@ export class VoicePlayer {
   }
 
   syncVolume() {
-    const vol = this.effectiveVolume;
-    if (this.gainNode) this.gainNode.gain.value = vol;
+    const vol = Math.min(0.98, this.effectiveVolume);
+    if (this.gainNode && this.ctx) {
+      const now = this.ctx.currentTime;
+      try {
+        this.gainNode.gain.cancelScheduledValues(now);
+        this.gainNode.gain.setTargetAtTime(vol, now, 0.008);
+      } catch {
+        this.gainNode.gain.value = vol;
+      }
+    }
     if (this.audioEl) this.audioEl.volume = vol;
     if (this.playingSubtitle) this.callbacks.onSubtitle?.(vol > 0 ? this.playingSubtitle : '');
   }
@@ -2465,10 +2473,25 @@ export class VoicePlayer {
   stop() {
     this.playSeq += 1;
     if (this.currentSource) {
-      this.currentSource.onended = null;
-      try { this.currentSource.stop(); } catch {}
-      try { this.currentSource.disconnect(); } catch {}
+      const oldSrc = this.currentSource;
       this.currentSource = null;
+      oldSrc.onended = null;
+      if (this.gainNode && this.ctx && this.ctx.state === 'running') {
+        const now = this.ctx.currentTime;
+        try {
+          this.gainNode.gain.cancelScheduledValues(now);
+          this.gainNode.gain.setValueAtTime(this.gainNode.gain.value, now);
+          this.gainNode.gain.linearRampToValueAtTime(0, now + 0.008);
+          oldSrc.stop(now + 0.01);
+        } catch {
+          try { oldSrc.stop(); } catch {}
+          try { oldSrc.disconnect(); } catch {}
+        }
+        setTimeout(() => { try { oldSrc.disconnect(); } catch {} }, 25);
+      } else {
+        try { oldSrc.stop(); } catch {}
+        try { oldSrc.disconnect(); } catch {}
+      }
     }
     if (this.audioEl) {
       const el = this.audioEl;
@@ -2523,11 +2546,18 @@ export class VoicePlayer {
       const { url, blob } = await this.resolveClipSource(clip);
       if (seq !== this.playSeq) return false;
 
-      // 优先使用 Web Audio API（低延迟且支持 WebView 音量控制）
-      const playedWebAudio = await this.tryWebAudio(url, blob, seq);
+      // 优先使用原生 HTMLAudioElement 流式播放，避免 WebView/WebAudio 对非常规 OGG/WAV 重采样产生底噪或电流声；
+      // 仅在元素播放失败时回落到带淡入淡出和限幅保护的 Web Audio API。
+      let played = false;
+      try {
+        await this.playViaElement(url, seq);
+        played = true;
+      } catch {
+        if (seq !== this.playSeq) return false;
+        played = await this.tryWebAudio(url, blob, seq);
+      }
       if (seq !== this.playSeq) return false;
-      if (!playedWebAudio) await this.playViaElement(url, seq);
-      if (seq !== this.playSeq) return false;
+      if (!played) throw new Error('浏览器无法解码此音频文件');
       // Neither a highlighted row nor a pending decode is a playback start.
       // Keep dialogue out of the generic hint, even if captions are disabled.
       this.playingSubtitle = voiceSubtitle(clip);
@@ -2549,8 +2579,19 @@ export class VoicePlayer {
       if (!this.ctx) {
         this.ctx = new AudioCtx();
         this.gainNode = this.ctx.createGain();
-        this.gainNode.gain.value = this.effectiveVolume;
-        this.gainNode.connect(this.ctx.destination);
+        this.gainNode.gain.value = 0;
+        if (typeof this.ctx.createDynamicsCompressor === 'function') {
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.value = -1;
+          comp.knee.value = 6;
+          comp.ratio.value = 12;
+          comp.attack.value = 0.002;
+          comp.release.value = 0.05;
+          this.gainNode.connect(comp);
+          comp.connect(this.ctx.destination);
+        } else {
+          this.gainNode.connect(this.ctx.destination);
+        }
       }
       if (this.ctx.state === 'suspended') await this.ctx.resume();
       let arrayBuf;
@@ -2570,7 +2611,15 @@ export class VoicePlayer {
       src.onended = () => {
         if (seq === this.playSeq && this.currentSource === src) this.stop();
       };
-      this.syncVolume();
+      const now = this.ctx.currentTime;
+      const targetVol = Math.min(0.98, this.effectiveVolume);
+      try {
+        this.gainNode.gain.cancelScheduledValues(now);
+        this.gainNode.gain.setValueAtTime(0, now);
+        this.gainNode.gain.linearRampToValueAtTime(targetVol, now + 0.008);
+      } catch {
+        this.gainNode.gain.value = targetVol;
+      }
       try { src.start(0); }
       catch {
         src.onended = null;
